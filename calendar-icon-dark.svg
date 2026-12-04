@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Department Calendar">
+  <title>Department Calendar</title>
+  <!--
+    Nederland Fire (NFPD) Department Calendar icon, dark-background variant.
+    Used on the navy calendar page header. Light backgrounds use calendar-icon.svg.
+    Midnight Navy #051633, Firetruck Red #AB1515, Chief Gold #FFCC00.
+    A thin Chief Gold ring around the calendar frame keeps the navy frame readable on navy.
+    Chief Gold is the brand gold for marks on navy (the header band and the site gold rule).
+    Bugle Gold #D9A400 is reserved for gold on light backgrounds and is not used here.
+    Andrew, Dec 3, 2026: gold outline on the navy header only; keep the current icon on light backgrounds.
+  -->
+  <defs>
+    <clipPath id="page-dark">
+      <rect x="16" y="20" width="96" height="100" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Chief Gold halo around the navy frame. -->
+  <rect x="8.2" y="12.2" width="111.6" height="115.6" rx="21.8" ry="21.8" fill="#FFCC00"/>
+
+  <!-- Calendar page -->
+  <rect x="16" y="20" width="96" height="100" rx="14" ry="14" fill="#FFFFFF"/>
+  <g clip-path="url(#page-dark)">
+    <rect x="16" y="20" width="96" height="32" fill="#051633"/>
+    <rect x="16" y="52" width="96" height="5" fill="#FFCC00"/>
+  </g>
+  <rect x="16" y="20" width="96" height="100" rx="14" ry="14" fill="none" stroke="#051633" stroke-width="5"/>
+
+  <!-- Firetruck Red Maltese cross -->
+  <path fill="#AB1515" d="M54.29,62.84 64,67.89 73.71,62.84 69.62,81.88 88.66,77.79 83.61,87.5 88.66,97.21 69.62,93.12 73.71,112.16 64,107.11 54.29,112.16 58.38,93.12 39.34,97.21 44.39,87.5 39.34,77.79 58.38,81.88 Z"/>
+
+  <!-- Chief Gold binder rings. The holes are open so the navy header shows through. -->
+  <path fill="#FFCC00" stroke="#051633" stroke-width="2.4" fill-rule="evenodd" d="
+    M42,6 a9,9 0 0 1 9,9 v14 a9,9 0 0 1-18,0 v-14 a9,9 0 0 1 9,-9 z
+    M42,10.6 a4.4,4.4 0 0 1 4.4,4.4 v14 a4.4,4.4 0 0 1-8.8,0 v-14 a4.4,4.4 0 0 1 4.4,-4.4 z"/>
+  <path fill="#FFCC00" stroke="#051633" stroke-width="2.4" fill-rule="evenodd" d="
+    M86,6 a9,9 0 0 1 9,9 v14 a9,9 0 0 1-18,0 v-14 a9,9 0 0 1 9,-9 z
+    M86,10.6 a4.4,4.4 0 0 1 4.4,4.4 v14 a4.4,4.4 0 0 1-8.8,0 v-14 a4.4,4.4 0 0 1 4.4,-4.4 z"/>
+</svg>
