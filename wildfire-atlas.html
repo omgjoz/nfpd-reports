@@ -4279,6 +4279,18 @@ return maplibregl$1;
     roseBtn.addEventListener('click', function () {
       if (locMode === 2) { stopOrient(); setLocMode(1); }
       setTargetBearing(0, false);
+      // Animated reset can stop 1-3 deg short of north; snap the settled bearing to exact 0.
+      setTimeout(function () {
+        if (!map) return;
+        var b = map.getBearing();
+        if (Math.abs(angDiff(0, b)) <= 8) {
+          if (bearingAnim) { cancelAnimationFrame(bearingAnim); bearingAnim = null; }
+          shownBearing = 0;
+          targetBearing = 0;
+          map.setBearing(0);
+          updateRose();
+        }
+      }, 700);
     });
   }
 
