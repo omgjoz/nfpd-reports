@@ -1233,6 +1233,8 @@ body.atlas-fs{overflow:hidden}
   }
 }
 
+.inputblock { margin-top: 8px; }
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -3780,6 +3782,8 @@ return maplibregl$1;
     h += '<label class="tglrow"><span>Terrain Hillshade</span><input type="checkbox" data-hillshade></label>';
     h += '<label class="tglrow"><span>40 ft Contours</span><input type="checkbox" data-contours></label>';
     h += '</div>';
+    h += '<button type="button" class="style-offline-row" id="style-offline"><span class="so-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg></span><span class="so-lbl">Offline Maps</span><span class="so-chev" aria-hidden="true">&#8250;</span></button>';
+    h += '<div class="inputblock" id="inputblock">';
     h += '<div class="toggles inputsettings">';
     h += '<label class="tglrow"><span>Invert scroll-wheel zoom</span><input type="checkbox" data-invert-scroll' + (invertScrollZoom ? ' checked' : '') + '></label>';
     h += '<label class="tglrow"><span>Zoom toward cursor</span><input type="checkbox" data-zoom-cursor' + (zoomTowardCursor ? ' checked' : '') + '></label>';
@@ -3790,8 +3794,9 @@ return maplibregl$1;
       ['Arrow keys', 'Pan'], ['+ / -', 'Zoom in / out'], ['N, or Ctrl / Cmd + 0', 'Reset North &amp; flat'],
       ['Ctrl / Cmd + F', 'Search'], ['L / M / Esc', 'Layers / Mapbook / Close']
     ].map(function (r) { return '<div class="inputref-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('') + '</div>';
-    h += '<button type="button" class="style-offline-row" id="style-offline"><span class="so-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg></span><span class="so-lbl">Offline Maps</span><span class="so-chev" aria-hidden="true">&#8250;</span></button>';
+    h += '</div>';
     p.innerHTML = h;
+    updateInputBlockVisibility();
     p.addEventListener('click', function (e) {
       var so = e.target.closest && e.target.closest('#style-offline');
       if (so) { toggleStylePanel(false); toggleOfflinePanel(true); return; }
@@ -6365,6 +6370,39 @@ return maplibregl$1;
     setFallbackFs(true);
   }
 })();
+
+
+  // ---------- Mouse, Trackpad & Keyboard section visibility ----------
+  // Shown on devices with a fine pointer or hover (desktop mouse/trackpad), or once a wheel or
+  // hardware key event is seen. Hidden on touch-only phones (coarse pointer, no hover).
+  var atlasSawExternalInput = false;
+  function atlasHasPointerOrKeyboard() {
+    if (atlasSawExternalInput) return true;
+    try {
+      return window.matchMedia('(pointer: fine)').matches || window.matchMedia('(hover: hover)').matches;
+    } catch (e) { return true; }
+  }
+  function updateInputBlockVisibility() {
+    var b = document.getElementById('inputblock');
+    if (b) b.style.display = atlasHasPointerOrKeyboard() ? '' : 'none';
+  }
+  function atlasNoteExternalInput() {
+    if (atlasSawExternalInput) return;
+    atlasSawExternalInput = true;
+    updateInputBlockVisibility();
+  }
+  window.addEventListener('wheel', atlasNoteExternalInput, { passive: true, capture: true });
+  window.addEventListener('keydown', function (e) {
+    if (typeof atlasTypingTarget === 'function' && atlasTypingTarget(e.target)) return;
+    atlasNoteExternalInput();
+  }, true);
+  try {
+    ['(pointer: fine)', '(hover: hover)'].forEach(function (q) {
+      var mq = window.matchMedia(q);
+      if (mq.addEventListener) mq.addEventListener('change', updateInputBlockVisibility);
+      else if (mq.addListener) mq.addListener(updateInputBlockVisibility);
+    });
+  } catch (e) {}
 
 </script>
 <script>(function(){var s=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);if(!s)return;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var href=a.getAttribute("href");if(!href||href.charAt(0)==="#"||/^(mailto:|tel:|javascript:)/i.test(href))return;var u;try{u=new URL(href,location.href);}catch(err){return;}if(u.origin!==location.origin)return;if((a.getAttribute("target")||"").toLowerCase()==="_blank"){e.preventDefault();location.href=u.href;}},true);})();</script>
