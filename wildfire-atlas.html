@@ -3782,6 +3782,7 @@ return maplibregl$1;
     h += '</div>';
     h += '<div class="toggles inputsettings">';
     h += '<label class="tglrow"><span>Invert scroll-wheel zoom</span><input type="checkbox" data-invert-scroll' + (invertScrollZoom ? ' checked' : '') + '></label>';
+    h += '<label class="tglrow"><span>Zoom toward cursor</span><input type="checkbox" data-zoom-cursor' + (zoomTowardCursor ? ' checked' : '') + '></label>';
     h += '</div>';
     h += '<div class="inputref"><div class="inputref-title">Mouse, Trackpad &amp; Keyboard</div>' + [
       ['Scroll wheel / trackpad', 'Zoom'], ['Drag', 'Pan'],
@@ -3812,6 +3813,7 @@ return maplibregl$1;
       if (e.target && e.target.hasAttribute('data-hillshade')) setHillshade(e.target.checked);
       if (e.target && e.target.hasAttribute('data-contours')) setContours(e.target.checked);
       if (e.target && e.target.hasAttribute('data-invert-scroll')) setInvertScrollZoom(e.target.checked);
+      if (e.target && e.target.hasAttribute('data-zoom-cursor')) setZoomTowardCursor(e.target.checked);
     });
     document.getElementById('stylepanel-close').addEventListener('click', function () { toggleStylePanel(false); });
   }
@@ -6196,6 +6198,12 @@ return maplibregl$1;
   // ---------- Mouse / trackpad / keyboard: invert scroll setting, Alt+drag tilt, Shift+drag rotate, shortcuts ----------
   var invertScrollZoom = false;
   try { invertScrollZoom = localStorage.getItem('nfpd_atlas_invert_scroll_zoom') === '1'; } catch (e) {}
+  var zoomTowardCursor = false;
+  try { zoomTowardCursor = localStorage.getItem('nfpd_atlas_zoom_toward_cursor') === '1'; } catch (e) {}
+  function setZoomTowardCursor(on) {
+    zoomTowardCursor = !!on;
+    try { localStorage.setItem('nfpd_atlas_zoom_toward_cursor', zoomTowardCursor ? '1' : '0'); } catch (e) {}
+  }
   function setInvertScrollZoom(on) {
     invertScrollZoom = !!on;
     try { localStorage.setItem('nfpd_atlas_invert_scroll_zoom', invertScrollZoom ? '1' : '0'); } catch (e) {}
@@ -6203,18 +6211,27 @@ return maplibregl$1;
   function installAtlasInputControls() {
     if (!map) return;
     var canvas = map.getCanvas();
-    // Inverted wheel zoom: handle it ourselves around the cursor and stop MapLibre's own wheel handler.
+    // Wheel zoom: by default zoom around the center of the screen. "Zoom toward cursor" uses the pointer.
+    // MapLibre's own wheel handler zooms around the pointer, so we only let it run when cursor zoom is on
+    // and the direction is not inverted; otherwise we handle the wheel ourselves.
     canvas.addEventListener('wheel', function (e) {
-      if (!invertScrollZoom) return;
+      if (zoomTowardCursor && !invertScrollZoom) return;
       e.preventDefault();
       e.stopPropagation();
       var d = e.deltaY;
       if (e.deltaMode === 1) d *= 40; else if (e.deltaMode === 2) d *= 800;
-      var dz = Math.max(-1.5, Math.min(1.5, d / 450));
+      // MapLibre default: wheel up (negative deltaY) zooms in.
+      var dz = Math.max(-1.5, Math.min(1.5, -d / 450));
+      if (invertScrollZoom) dz = -dz;
       if (!dz) return;
-      var rect = canvas.getBoundingClientRect();
-      var pt = [e.clientX - rect.left, e.clientY - rect.top];
-      map.easeTo({ zoom: map.getZoom() + dz, around: map.unproject(pt), duration: 0 });
+      var opts = { zoom: map.getZoom() + dz, duration: 0 };
+      if (zoomTowardCursor) {
+        var rect = canvas.getBoundingClientRect();
+        opts.around = map.unproject([e.clientX - rect.left, e.clientY - rect.top]);
+      } else {
+        opts.around = map.getCenter();
+      }
+      map.easeTo(opts);
     }, { passive: false, capture: true });
 
     // Alt / Option + left drag vertically = tilt; Shift + left drag horizontally = rotate.
