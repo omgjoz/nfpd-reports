@@ -1412,6 +1412,20 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .mapwrap:not(.is-night) .cl-editor .cl-shapes .cl-shp .cl-picker-shape{stroke:rgba(255,255,255,0.72)}
 .mapwrap:not(.is-night) .cl-editor .cl-shapes .cl-shp .cl-picker-shape.cl-picker-white{stroke:rgb(115,120,128)}
 
+/* Keep bottom tool bars, prompts, and detail sheets centered and compact on wide screens. */
+.mapbook-bar,.measure-card,.geom-bar,.route-card,.route-pick-banner{
+  max-width:min(520px,calc(100% - 24px));
+  box-sizing:border-box;
+}
+@media (min-width:585px) and (max-width:768px){
+  .mapwrap .gridpanel,.mapwrap .drawer,.mapwrap .offpanel,.mapwrap .stylepanel,.mapwrap .searchpanel{
+    max-width:560px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .route-origin-sheet{max-width:560px;margin-left:auto;margin-right:auto;}
+}
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
