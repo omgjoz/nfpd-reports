@@ -8818,12 +8818,26 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       });
     }
 
+    function isSelfRosterMember(rm) {
+      if (!isSignedIn() || !rm) return false;
+      var uid = String(rm.user_id || '').toLowerCase();
+      var em = String((rm.profiles && rm.profiles.email) || '').toLowerCase();
+      return uid === String(session.user.id).toLowerCase() ||
+        !!(em && session.user.email && em === String(session.user.email).toLowerCase());
+    }
+    function isSelfRosterId(userId) {
+      if (!isSignedIn()) return false;
+      if (String(userId || '').toLowerCase() === String(session.user.id).toLowerCase()) return true;
+      return rosterMembers.some(function (rm) { return rm.user_id === userId && isSelfRosterMember(rm); });
+    }
     function updateMemberRole(agencyId, userId, newRole) {
+      if (isSelfRosterId(userId)) return;
       fetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
         method: 'PATCH', headers: apiHeaders(), body: JSON.stringify({ role: newRole })
       }).then(function () { loadRoster(agencyId); });
     }
     function removeMember(agencyId, userId) {
+      if (isSelfRosterId(userId)) return;
       fetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
         method: 'DELETE', headers: apiHeaders()
       }).then(function () { loadRoster(agencyId); });
@@ -8974,7 +8988,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
         var adminAgencies = ms.filter(function (m) { return m.role === 'admin'; });
         if (adminAgencies.length) {
-          h += '<div class="ap-sec-title">District Roster</div>';
+          h += '<div class="ap-sec-title">Team Roster</div>';
           if (adminAgencies.length > 1) {
             h += '<label class="ap-field">Agency<select id="ap-roster-ag">' + adminAgencies.map(function (a) {
               return '<option value="' + esc(a.agencyId) + '"' + (a.agencyId === rosterAgencyId ? ' selected' : '') + '>' + esc(a.agencyName) + '</option>';
@@ -8984,14 +8998,36 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
             h += '<p class="ap-note">Loading roster…</p>';
           } else {
             h += '<div class="ap-card">';
-            rosterMembers.forEach(function (rm) {
+            var teamAgencyId = rosterAgencyId || adminAgencies[0].agencyId;
+            var existingSelf = rosterMembers.find(function (rm) { return isSelfRosterMember(rm); });
+            var selfRole = existingSelf ? existingSelf.role : ((adminAgencies.find(function (a) { return a.agencyId === teamAgencyId; }) || adminAgencies[0]).role);
+            var selfProfile = (existingSelf && existingSelf.profiles) || {};
+            var selfMember = {
+              user_id: session.user.id,
+              role: selfRole,
+              profiles: {
+                display_name: selfProfile.display_name || displayName(),
+                email: selfProfile.email || session.user.email || ''
+              }
+            };
+            var rosterName = function (rm) {
               var p = rm.profiles || {};
-              var nm = p.display_name || (p.email ? p.email.split('@')[0] : rm.user_id.slice(0, 8));
-              var isSelf = rm.user_id === session.user.id;
+              return p.display_name || (p.email ? p.email.split('@')[0] : String(rm.user_id || '').slice(0, 8));
+            };
+            var otherMembers = rosterMembers.filter(function (rm) { return !isSelfRosterMember(rm); }).sort(function (a, b) {
+              return rosterName(a).localeCompare(rosterName(b), undefined, { sensitivity: 'base' });
+            });
+            [selfMember].concat(otherMembers).forEach(function (rm) {
+              var p = rm.profiles || {};
+              var nm = rosterName(rm);
+              var isSelf = isSelfRosterMember(rm);
+              var role = rm.role || 'viewer';
               h += '<div class="ap-roster-row"><div class="ap-roster-info"><div class="ap-roster-name">' + esc(nm) + (isSelf ? ' (You)' : '') + '</div><div class="ap-roster-email">' + esc(p.email || '') + '</div></div>' +
-                '<select class="ap-role-sel" data-rm-role="' + esc(rm.user_id) + '"' + (isSelf ? ' disabled' : '') + '>' +
-                ['admin', 'editor', 'viewer'].map(function (r) { return '<option value="' + r + '"' + (rm.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') +
-                '</select>' + (!isSelf ? '<button type="button" class="ap-rm" data-rm-del="' + esc(rm.user_id) + '" title="Remove">&times;</button>' : '') + '</div>';
+                (isSelf
+                  ? '<span class="ap-badge">' + esc(role.charAt(0).toUpperCase() + role.slice(1)) + '</span>'
+                  : '<select class="ap-role-sel" data-rm-role="' + esc(rm.user_id) + '">' +
+                    ['admin', 'editor', 'viewer'].map(function (r) { return '<option value="' + r + '"' + (role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') +
+                    '</select><button type="button" class="ap-rm" data-rm-del="' + esc(rm.user_id) + '" title="Remove">&times;</button>') + '</div>';
             });
             rosterInvites.forEach(function (inv) {
               h += '<div class="ap-roster-row"><div class="ap-roster-info"><div class="ap-roster-name">' + esc(inv.email) + '</div><div class="ap-roster-email">Pending invite · ' + esc(inv.role) + '</div></div><button type="button" class="ap-rm" data-inv-del="' + esc(inv.id) + '" title="Cancel invite">&times;</button></div>';
