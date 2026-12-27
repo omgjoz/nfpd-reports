@@ -1689,7 +1689,7 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .drawer .cl-sec .cl-layer-item > .cl-row { width: 100%; box-sizing: border-box; }
 .drawer .cl-sec .cl-ico { color: #E2E8F0; }
 .drawer .cl-sec .cl-ico-del { color: #FCA5A5; }
-.drawer .cl-sec .cl-group-hd { opacity: .9; }
+.drawer .cl-sec .cl-group-hd, .drawer .map-layers-hd { opacity: .9; }
 .drawer .cl-sec .cl-newrow input { background: #FFFFFF; color: #051633; }
 .drawer .cl-sec .cl-newrow input::placeholder { color: #526074; opacity: 1; }
 .drawer .cl-sec .cl-newrow .cl-pill { flex: none; }
@@ -1734,7 +1734,8 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .ap-name-edit input { flex: 1; min-width: 0; padding: 6px 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #fff; font-size: 14px; font-weight: 600; outline: none; }
 .ap-name-save { padding: 6px 10px; border-radius: 9px; border: 0; background: rgba(10,132,255,0.22); color: #60B4FF; font-weight: 600; font-size: 12px; cursor: pointer; }
 .ap-name-cancel { padding: 6px 8px; border-radius: 9px; border: 0; background: transparent; color: #CBD5E1; font-size: 12px; cursor: pointer; }
-.ap-sync-stamp { color: #94A3B8; font-weight: 500; }
+.ap-sync-stamp { display: block; color: #94A3B8; font-size: 11.5px; font-weight: 400; line-height: 1.25; white-space: normal; overflow: visible; text-overflow: clip; }
+.ap-sync-lines { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; line-height: 1.25; }
 
 /* Collapsible bundled base-map groups in Layers & Legend */
 .drawer .base-layer-group{margin:8px 0;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden}
@@ -1989,6 +1990,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.1.1';
+  var ATLAS_BUILD = '8';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -4667,6 +4669,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     DEFS.forEach(function (def) { if (groups.indexOf(def.group) < 0) groups.push(def.group); });
     var h = '<div class="dtop"><div class="dhead"><strong>Layers &amp; Legend</strong><button type="button" class="close" id="drawer-close" aria-label="Close layers">&times;</button></div>' +
       '<div class="dbtns"><button type="button" class="btn alt" id="lyr-default">Default</button><button type="button" class="btn alt" id="lyr-all">All</button><button type="button" class="btn alt" id="lyr-none">None</button></div></div><div class="dscroll">';
+    h += '<div class="cl-group-hd map-layers-hd"><span>Map Layers</span></div>';
     groups.forEach(function (g, gi) {
       var groupDefs = DEFS.filter(function (def) { return def.group === g; });
       var active = groupDefs.filter(function (def) { return !!state[def.id]; }).length;
@@ -6623,7 +6626,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var canShareTeam = (!l.kind || l.kind === 'personal') && editableAgencies.length > 0;
       var showShared = l.kind === 'team' && (clSharedFromMyPersonal(l) || clCanUnshare(l));
       var sharedBtn = showShared
-        ? '<button type="button" class="cl-share-team is-shared" data-cl-unshare="' + esc(l.id) + '"' + (clCanUnshare(l) ? '' : ' disabled') + ' aria-label="' + (clCanUnshare(l) ? 'Shared with team. Stop sharing ' : 'Shared with team: ') + esc(l.name) + '">' + teamIco + '<span>Shared with Team</span></button>'
+        ? '<button type="button" class="cl-share-team is-shared" data-cl-unshare="' + esc(l.id) + '"' + (clCanUnshare(l) ? '' : ' disabled') + ' aria-label="' + (clCanUnshare(l) ? 'Shared with team. Stop sharing ' : 'Shared with team: ') + esc(l.name) + '">' + teamIco + '<span>Shared</span></button>'
         : '';
       return '<div class="cl-layer-item"><div class="lrow cl-row" data-cl-row="' + esc(l.id) + '"><label class="cl-rowmain"><input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></label><span class="cnt">' + n + '</span>' +
         lockBtn +
@@ -9423,7 +9426,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         var syncTxt = syncBusy ? 'Syncing…' : (queue.length ? ('Offline · ' + queue.length + ' changes waiting') : (meta.lastSyncedAt ? 'Synced' : 'Ready to sync'));
         var syncStamp = (!syncBusy && !queue.length && meta.lastSyncedAt) ? shortSyncStamp(meta.lastSyncedAt) : '';
         var syncWarn = !!(syncBusy || queue.length || !navigator.onLine);
-        h += '<div class="ap-card ap-syncbar"><span class="ap-sync-status ' + (syncWarn ? 'warn' : 'ok') + '"><span class="ap-sync-dot" aria-hidden="true"></span>' + esc(syncTxt) + (syncStamp ? '<span class="ap-sync-stamp"> · ' + esc(syncStamp) + '</span>' : '') + '</span><button type="button" class="ap-syncbtn" id="ap-syncnow"' + (syncBusy ? ' disabled' : '') + '>Sync Now</button></div>';
+        h += '<div class="ap-card ap-syncbar"><span class="ap-sync-status ' + (syncWarn ? 'warn' : 'ok') + '"><span class="ap-sync-dot" aria-hidden="true"></span>' + (syncStamp ? '<span class="ap-sync-lines"><span>' + esc(syncTxt) + '</span><span class="ap-sync-stamp">' + esc(syncStamp) + '</span></span>' : esc(syncTxt)) + '</span><button type="button" class="ap-syncbtn" id="ap-syncnow"' + (syncBusy ? ' disabled' : '') + '>Sync Now</button></div>';
 
         var adminAgencies = ms.filter(function (m) { return m.role === 'admin'; });
         if (adminAgencies.length) {
@@ -9477,7 +9480,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         }
         h += '<button type="button" class="ap-btn ap-btn-red" id="ap-signout">Sign Out</button>';
       }
-      h += '<div class="ap-footer">Wildfire Atlas v' + ATLAS_VERSION + ' &middot; IamIT, LLC</div>';
+      h += '<div class="ap-footer">Wildfire Atlas v' + ATLAS_VERSION + ' (' + ATLAS_BUILD + ') &middot; IamIT, LLC</div>';
       accPanel.innerHTML = h;
 
       var cl = document.getElementById('ap-close'); if (cl) cl.onclick = closeAccountPanel;
