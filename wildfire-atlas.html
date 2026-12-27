@@ -1657,6 +1657,60 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 /* Route start-point picker sits at the bottom like the other bottom bars */
 .route-pick-banner { top: auto !important; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
 
+/* Personal and team layer creation and sharing */
+.cl-newform { display: flex; flex-direction: column; gap: 7px; margin: 6px 0 10px; padding: 9px; border: 1px solid rgba(127,127,127,.28); border-radius: 12px; box-sizing: border-box; }
+.cl-newform .cl-newrow { margin: 0; align-items: center; }
+.cl-newform .cl-select { margin: 0; }
+.cl-scope { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(127,127,127,.14); }
+.cl-scope-btn { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 5px 10px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #4DA6FF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.cl-scope-btn { color: #F1F5F9; }
+.mapwrap:not(.is-night) .cl-scope-btn { color: #051633; }
+.cl-scope-btn.sel { background: rgba(10,132,255,.17); color: #4DA6FF; border-color: rgba(10,132,255,.32); box-shadow: inset 0 0 0 1px rgba(10,132,255,.16), 0 0 10px rgba(10,132,255,.12); }
+.mapwrap:not(.is-night) .cl-scope-btn.sel { background: rgba(10,132,255,.15); color: #0062E6; border-color: rgba(0,102,238,.32); }
+.cl-scope-btn:focus-visible, .cl-share-team:focus-visible { outline: 2px solid #0A84FF; outline-offset: 1px; }
+.cl-scope-note { font-size: 11.5px; opacity: .75; overflow-wrap: anywhere; }
+.cl-layer-item { min-width: 0; }
+.cl-layer-item .cl-row { min-width: 0; }
+.cl-layer-item .cl-rowmain input { flex: none; }
+.cl-layer-item .cnt { flex: none; }
+.cl-share-team { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; margin: -3px 0 5px 24px; padding: 3px 7px; border: 0; border-radius: 999px; background: transparent; color: #4DA6FF; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.3; cursor: pointer; white-space: nowrap; }
+.cl-share-team:hover { background: rgba(10,132,255,.14); }
+.mapwrap:not(.is-night) .cl-share-team { color: #0062E6; }
+.cl-new-incident { align-self: flex-start; margin: 0; padding-left: 2px; }
+.cl-group-hd { gap: 8px; flex-wrap: wrap; }
+.cl-group-hd > span { min-width: 0; overflow-wrap: anywhere; }
+.cl-head { flex-wrap: wrap; }
+.cl-head-acts { flex: none; }
+/* Layers & Legend uses dark glass in both Day and Night Mode. */
+.drawer .cl-sec .cl-scope-btn { color: #F1F5F9; }
+.drawer .cl-sec .cl-scope-btn.sel { background: rgba(10,132,255,.20); color: #60B4FF; border-color: rgba(77,166,255,.55); box-shadow: inset 0 0 0 1px rgba(10,132,255,.18), 0 0 10px rgba(10,132,255,.28); }
+.drawer .cl-sec .cl-share-team { color: #60B4FF; align-self: flex-start; }
+.drawer .cl-sec .cl-layer-item { display: flex; flex-direction: column; }
+.drawer .cl-sec .cl-layer-item > .cl-row { width: 100%; box-sizing: border-box; }
+.drawer .cl-sec .cl-ico { color: #E2E8F0; }
+.drawer .cl-sec .cl-ico-del { color: #FCA5A5; }
+.drawer .cl-sec .cl-group-hd { opacity: .9; }
+.drawer .cl-sec .cl-newrow input { background: #FFFFFF; color: #051633; }
+.drawer .cl-sec .cl-newrow input::placeholder { color: #526074; opacity: 1; }
+.drawer .cl-sec .cl-newrow .cl-pill { flex: none; }
+/* Keep each personal layer and its Share to Team action in one visual row. */
+.drawer .cl-sec .cl-layer-item { border-bottom: 1px solid rgba(255,255,255,.12); }
+.drawer .cl-sec .cl-layer-item > .lrow.cl-row { border-bottom: 0 !important; }
+.drawer .cl-sec .cl-layer-item > .cl-share-team { margin: -5px 0 5px 22px; }
+
+
+/* In-app confirmation alert (Team Roster remove / cancel invite) */
+.atlas-confirm-backdrop { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.38); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.atlas-confirm { width: min(300px, 100%); box-sizing: border-box; border-radius: 16px; overflow: hidden; text-align: center; color: #F8FAFC; background: rgba(28,34,46,0.92); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 18px 44px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); font-family: system-ui, -apple-system, sans-serif; }
+.atlas-confirm-title { font-size: 16px; font-weight: 700; padding: 18px 16px 4px; }
+.atlas-confirm-msg { font-size: 13px; line-height: 1.4; padding: 0 16px 16px; color: rgba(226,232,240,0.88); overflow-wrap: anywhere; }
+.atlas-confirm-acts { display: flex; border-top: 1px solid rgba(255,255,255,0.14); }
+.atlas-confirm-btn { flex: 1 1 0; min-height: 44px; border: 0; background: transparent; color: #60B4FF; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.atlas-confirm-btn + .atlas-confirm-btn { border-left: 1px solid rgba(255,255,255,0.14); }
+.atlas-confirm-btn.danger { color: #FF6B63; font-weight: 600; }
+.atlas-confirm-btn:hover { background: rgba(255,255,255,0.06); }
+.atlas-confirm-btn:focus-visible { outline: 2px solid #0A84FF; outline-offset: -2px; }
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -5952,6 +6006,43 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   }
 
 
+  // Clean in-app confirmation modal (matches the native alert used for deleting a layer/pin).
+  function atlasConfirm(opts) {
+    return new Promise(function (resolve) {
+      var prev = document.getElementById('atlas-confirm');
+      if (prev) prev.remove();
+      var wrap = document.createElement('div');
+      wrap.id = 'atlas-confirm';
+      wrap.className = 'atlas-confirm-backdrop';
+      wrap.innerHTML = '<div class="atlas-confirm" role="alertdialog" aria-modal="true" aria-labelledby="atlas-confirm-title">' +
+        '<div class="atlas-confirm-title" id="atlas-confirm-title"></div>' +
+        '<div class="atlas-confirm-msg"></div>' +
+        '<div class="atlas-confirm-acts"><button type="button" class="atlas-confirm-btn" data-ac="cancel"></button><button type="button" class="atlas-confirm-btn danger" data-ac="ok"></button></div>' +
+        '</div>';
+      wrap.querySelector('.atlas-confirm-title').textContent = opts.title || '';
+      wrap.querySelector('.atlas-confirm-msg').textContent = opts.message || '';
+      wrap.querySelector('[data-ac=cancel]').textContent = opts.cancelLabel || 'Cancel';
+      wrap.querySelector('[data-ac=ok]').textContent = opts.confirmLabel || 'OK';
+      function done(ok) {
+        document.removeEventListener('keydown', onKey, true);
+        wrap.remove();
+        resolve(ok);
+      }
+      function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+        else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); done(true); }
+      }
+      wrap.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-ac]') : null;
+        if (b) { done(b.getAttribute('data-ac') === 'ok'); return; }
+        if (e.target === wrap) done(false);
+      });
+      document.addEventListener('keydown', onKey, true);
+      document.body.appendChild(wrap);
+      wrap.querySelector('[data-ac=cancel]').focus();
+    });
+  }
+
   // ---------- Custom Layers (pins, lines, shapes + edit + share/export + import .geojson) PBC66 ----------
   var CL_KEY = 'nfpd_atlas_custom_v1';
   var CL_COLORS = [
@@ -6307,14 +6398,55 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var role = window.AtlasSync ? window.AtlasSync.roleForAgency(l.agencyId) : null;
     return role === 'admin';
   }
+  function clEditableAgencies() {
+    var sync = window.AtlasSync;
+    if (!sync || !sync.isSignedIn()) return [];
+    return sync.getMemberships().filter(function (m) { return m.role === 'admin' || m.role === 'editor'; });
+  }
+  function clActiveTeamAgency() {
+    var editable = clEditableAgencies();
+    var selected = window.AtlasSync && window.AtlasSync.getActiveAgencyId ? window.AtlasSync.getActiveAgencyId() : null;
+    return editable.filter(function (m) { return m.agencyId === selected; })[0] || editable[0] || null;
+  }
+  function clShareToTeam(id) {
+    var l = clLayerById(id);
+    var agency = clActiveTeamAgency();
+    if (!l || (l.kind && l.kind !== 'personal') || !agency || !window.AtlasSync) return;
+    if (!window.confirm('Share "' + l.name + '" and all of its items with ' + agency.agencyName + '?')) return;
+    // Recheck in case the signed-in account changed.
+    agency = clActiveTeamAgency();
+    l = clLayerById(id);
+    if (!l || (l.kind && l.kind !== 'personal') || !agency) return;
+    l.kind = 'team';
+    l.agencyId = agency.agencyId;
+    l.agencyName = agency.agencyName;
+    l.updatedAt = clNow();
+    clSave();
+    window.AtlasSync.queueLayerWithFeatures(l, clFeats.filter(function (f) { return f.layerId === l.id; }));
+    clRender(); clRenderDrawer();
+  }
+
   function clRenderDrawer() {
     var sec = document.getElementById('cl-sec');
     if (!sec) return;
+    var previousInput = document.getElementById('cl-newname');
+    var previousValue = previousInput ? previousInput.value : '';
+    var previousFocused = !!previousInput && document.activeElement === previousInput;
+    var previousStart = previousFocused ? previousInput.selectionStart : null;
+    var previousEnd = previousFocused ? previousInput.selectionEnd : null;
     var shareIco = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>';
     var delIco = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/></svg>';
     var sync = window.AtlasSync;
-    var memberships = sync ? sync.getMemberships() : [];
-    var editableAgencies = memberships.filter(function (m) { return m.role === 'admin' || m.role === 'editor'; });
+    var memberships = sync && sync.isSignedIn() ? sync.getMemberships() : [];
+    var editableAgencies = clEditableAgencies();
+    if (clNewOpen && clNewKind !== 'personal') {
+      var chosen = editableAgencies.filter(function (m) { return m.agencyId === clNewAgencyId; })[0];
+      if (!chosen) {
+        var activeAgency = clActiveTeamAgency();
+        clNewAgencyId = activeAgency ? activeAgency.agencyId : null;
+        if (!activeAgency) clNewKind = 'personal';
+      }
+    }
     var activeLayers = clLayers.filter(function (l) { return l.status !== 'archived'; });
     var incidents = activeLayers.filter(function (l) { return l.kind === 'incident'; });
     var teamLayers = activeLayers.filter(function (l) { return l.kind === 'team'; });
@@ -6328,50 +6460,80 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var lockBtn = (l.kind === 'team' || l.kind === 'incident') && isAdmin
         ? '<button type="button" class="cl-ico" data-cl-lock="' + esc(l.id) + '" aria-label="' + (l.locked ? 'Unlock ' : 'Lock ') + esc(l.name) + '" title="' + (l.locked ? 'Unlock layer' : 'Lock layer') + '">' + (l.locked ? '&#128275;' : '&#128274;') + '</button>'
         : '';
-      return '<div class="lrow cl-row" data-cl-row="' + esc(l.id) + '"><label class="cl-rowmain"><input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></label><span class="cnt">' + n + '</span>' +
+      var teamIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+      var canShareTeam = (!l.kind || l.kind === 'personal') && editableAgencies.length > 0;
+      return '<div class="cl-layer-item"><div class="lrow cl-row" data-cl-row="' + esc(l.id) + '"><label class="cl-rowmain"><input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></label><span class="cnt">' + n + '</span>' +
         lockBtn +
         '<button type="button" class="cl-ico" data-cl-share="' + esc(l.id) + '" aria-label="Share or export ' + esc(l.name) + '" title="Share / Export">' + shareIco + '</button>' +
-        (canDel ? '<button type="button" class="cl-ico cl-ico-del" data-cl-del="' + esc(l.id) + '" aria-label="Delete ' + esc(l.name) + '" title="Delete">' + delIco + '</button>' : '') + '</div>';
+        (canDel ? '<button type="button" class="cl-ico cl-ico-del" data-cl-del="' + esc(l.id) + '" aria-label="Delete ' + esc(l.name) + '" title="Delete">' + delIco + '</button>' : '') + '</div>' +
+        (canShareTeam ? '<button type="button" class="cl-share-team" data-cl-team="' + esc(l.id) + '" aria-label="Share ' + esc(l.name) + ' to team">' + teamIco + '<span>Share to Team</span></button>' : '') + '</div>';
     }
 
     var h = '<div class="cl-head"><h3>Field Pins &amp; Layers</h3><span class="cl-head-acts"><button type="button" class="cl-pill" id="cl-new">+ New</button><button type="button" class="cl-pill" id="cl-import">Import</button></span></div>';
     if (clNewOpen) {
       var agOpts = editableAgencies.length > 1 && clNewKind !== 'personal'
-        ? '<select id="cl-newagency" class="cl-select" style="margin-bottom:6px">' + editableAgencies.map(function (m) {
+        ? '<select id="cl-newagency" class="cl-select" aria-label="Team">' + editableAgencies.map(function (m) {
             return '<option value="' + esc(m.agencyId) + '"' + (m.agencyId === clNewAgencyId ? ' selected' : '') + '>' + esc(m.agencyName) + '</option>';
           }).join('') + '</select>'
         : '';
       var ph = clNewKind === 'incident' ? 'Incident name' : (clNewKind === 'team' ? 'Team layer name' : 'Personal layer name');
-      h += agOpts + '<div class="cl-newrow"><input type="text" id="cl-newname" maxlength="60" placeholder="' + ph + '" aria-label="New layer name"><button type="button" class="cl-pill" id="cl-newok">Add</button></div>';
-    }
-
-    if (incidents.length || editableAgencies.length) {
-      h += '<div class="cl-group-hd"><span>Incidents</span>' + (editableAgencies.length ? '<button type="button" class="cl-pill" id="cl-new-inc">+ New Incident</button>' : '') + '</div>';
-      if (incidents.length) incidents.forEach(function (l) { h += rowHtml(l); });
-      else h += '<div class="cl-agency-hd">No active incidents</div>';
-    }
-
-    if (teamLayers.length || memberships.length) {
-      h += '<div class="cl-group-hd"><span>Team Layers</span>' + (editableAgencies.length ? '<button type="button" class="cl-pill" id="cl-new-team">+ Team</button>' : '') + '</div>';
-      if (memberships.length > 1) {
-        memberships.forEach(function (m) {
-          var agLayers = teamLayers.filter(function (l) { return l.agencyId === m.agencyId; });
-          h += '<div class="cl-agency-hd">' + esc(m.agencyName) + ' (' + esc(m.role) + ')</div>';
-          if (agLayers.length) agLayers.forEach(function (l) { h += rowHtml(l); });
-          else h += '<div class="cl-agency-hd" style="opacity:0.5">No team layers yet</div>';
-        });
-      } else if (teamLayers.length) {
-        teamLayers.forEach(function (l) { h += rowHtml(l); });
-      } else {
-        h += '<div class="cl-agency-hd">No team layers yet</div>';
+      h += '<div class="cl-newform"><div class="cl-newrow"><input type="text" id="cl-newname" maxlength="60" placeholder="' + ph + '" aria-label="New layer name"><button type="button" class="cl-pill" id="cl-newok">Add</button><button type="button" class="cl-ico" id="cl-newcancel" aria-label="Cancel new layer" title="Cancel">&times;</button></div>';
+      if (editableAgencies.length) {
+        h += '<div class="cl-scope" role="group" aria-label="Layer visibility scope">' +
+          ['personal', 'team'].map(function (scope) {
+            var selected = clNewKind === scope;
+            return '<button type="button" class="cl-scope-btn' + (selected ? ' sel' : '') + '" data-cl-scope="' + scope + '" aria-pressed="' + selected + '">' + (scope === 'personal' ? 'Personal' : 'Team') + '</button>';
+          }).join('') + '</div>';
+        h += agOpts;
+        if (clNewKind !== 'personal' && editableAgencies.length === 1) {
+          h += '<div class="cl-scope-note">Shared with ' + esc(editableAgencies[0].agencyName) + '</div>';
+        }
+        if (clNewKind === 'incident') {
+          h += '<div class="cl-scope-note">Creating an incident layer</div>';
+        } else {
+          h += '<button type="button" class="cl-share-team cl-new-incident" id="cl-new-inc">+ New Incident</button>';
+        }
       }
+      h += '</div>';
     }
+
+    if (incidents.length) {
+      h += '<div class="cl-group-hd"><span>Incidents</span>' + (editableAgencies.length ? '<button type="button" class="cl-pill" id="cl-new-inc-group">+ New Incident</button>' : '') + '</div>';
+      incidents.forEach(function (l) { h += rowHtml(l); });
+    }
+
+    var agencyIds = memberships.map(function (m) { return m.agencyId; });
+    teamLayers.forEach(function (l) {
+      var id = l.agencyId || '';
+      if (agencyIds.indexOf(id) < 0) agencyIds.push(id);
+    });
+    agencyIds.forEach(function (id) {
+      var group = teamLayers.filter(function (l) { return (l.agencyId || '') === id; });
+      var membership = memberships.filter(function (m) { return m.agencyId === id; })[0];
+      var cached = group.filter(function (l) { return !!l.agencyName; })[0];
+      var name = membership ? membership.agencyName : (cached ? cached.agencyName : '');
+      h += '<div class="cl-group-hd"><span>' + esc(name ? 'Team Layers (' + name + ')' : 'Team Layers') + '</span></div>';
+      if (group.length) group.forEach(function (l) { h += rowHtml(l); });
+      else h += '<div class="cl-agency-hd">No team layers yet</div>';
+    });
 
     h += '<div class="cl-group-hd"><span>Personal Layers</span></div>';
-    personalLayers.forEach(function (l) { h += rowHtml(l); });
+    if (personalLayers.length) personalLayers.forEach(function (l) { h += rowHtml(l); });
+    else h += '<div class="cl-agency-hd">No personal layers yet</div>';
 
     sec.innerHTML = h;
-    if (clNewOpen) { var inp = document.getElementById('cl-newname'); if (inp) inp.focus(); }
+    if (clNewOpen) {
+      var inp = document.getElementById('cl-newname');
+      if (inp) {
+        inp.value = previousValue;
+        if (!previousInput || previousFocused) {
+          inp.focus();
+          if (previousFocused && previousStart !== null) {
+            try { inp.setSelectionRange(previousStart, previousEnd); } catch (e) {}
+          }
+        }
+      }
+    }
   }
   function clDeleteLayer(id) {
     var l = clLayerById(id); if (!l) return;
@@ -6392,7 +6554,18 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var t = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!t) return;
       if (t.id === 'cl-new') { clNewKind = 'personal'; clNewAgencyId = null; clNewOpen = !clNewOpen; clRenderDrawer(); return; }
-      if (t.id === 'cl-new-inc') { var ms = window.AtlasSync ? window.AtlasSync.getMemberships().filter(function(m){return m.role==='admin'||m.role==='editor';}) : []; clNewKind = 'incident'; clNewAgencyId = ms[0] ? ms[0].agencyId : null; clNewOpen = true; clRenderDrawer(); return; }
+      var scope = t.getAttribute('data-cl-scope');
+      if (scope) {
+        clNewKind = scope;
+        var currentAgency = clActiveTeamAgency();
+        var agencySelect = document.getElementById('cl-newagency');
+        clNewAgencyId = scope === 'team' ? (agencySelect ? agencySelect.value : (clNewAgencyId || (currentAgency ? currentAgency.agencyId : null))) : null;
+        clRenderDrawer();
+        return;
+      }
+      if (t.id === 'cl-newcancel') { clNewOpen = false; clNewKind = 'personal'; clNewAgencyId = null; clRenderDrawer(); return; }
+      var teamShare = t.getAttribute('data-cl-team'); if (teamShare) { clShareToTeam(teamShare); return; }
+      if (t.id === 'cl-new-inc' || t.id === 'cl-new-inc-group') { var ms = window.AtlasSync ? window.AtlasSync.getMemberships().filter(function(m){return m.role==='admin'||m.role==='editor';}) : []; clNewKind = 'incident'; clNewAgencyId = ms[0] ? ms[0].agencyId : null; clNewOpen = true; clRenderDrawer(); return; }
       if (t.id === 'cl-new-team') { var ms2 = window.AtlasSync ? window.AtlasSync.getMemberships().filter(function(m){return m.role==='admin'||m.role==='editor';}) : []; clNewKind = 'team'; clNewAgencyId = ms2[0] ? ms2[0].agencyId : null; clNewOpen = true; clRenderDrawer(); return; }
       var lk = t.getAttribute('data-cl-lock'); if (lk) { var ll = clLayerById(lk); if (ll && clIsAdminForLayer(ll)) { ll.locked = !ll.locked; ll.updatedAt = clNow(); clSave(); clRenderDrawer(); if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(ll); } return; }
       if (t.id === 'cl-newok') { clCommitNew(); return; }
@@ -6405,6 +6578,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       if (e.target && e.target.id === 'cl-newname' && e.key === 'Escape') { clNewOpen = false; clRenderDrawer(); }
     });
     d.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'cl-newagency') { clNewAgencyId = e.target.value; return; }
       var id = e.target && e.target.getAttribute && e.target.getAttribute('data-cl-vis');
       if (!id) return;
       var l = clLayerById(id); if (!l) return;
@@ -6417,19 +6591,32 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var inp = document.getElementById('cl-newname');
     var nm = inp ? inp.value.trim() : '';
     if (nm) {
+      var kind = clNewKind || 'personal';
       var agSel = document.getElementById('cl-newagency');
-      var agId = clNewKind === 'personal' ? null : (agSel ? agSel.value : clNewAgencyId);
+      var agId = null;
       var agName = '';
-      if (agId && window.AtlasSync) {
-        var mm = window.AtlasSync.getMemberships().filter(function (m) { return m.agencyId === agId; })[0];
-        if (mm) agName = mm.agencyName;
+      if (kind !== 'personal') {
+        var requested = agSel ? agSel.value : clNewAgencyId;
+        var editable = clEditableAgencies();
+        var mm = editable.filter(function (m) { return m.agencyId === requested; })[0] || (!requested ? clActiveTeamAgency() : null);
+        if (!mm) {
+          window.alert('You need Admin or Editor access to create a team layer.');
+          return;
+        }
+        agId = mm.agencyId;
+        agName = mm.agencyName;
       }
-      var l = { id: clUuid(), name: nm.slice(0, 60), visible: true, createdAt: clNow(), kind: clNewKind || 'personal', agencyId: agId, agencyName: agName, status: 'active', locked: false, updatedAt: clNow() };
+      var l = { id: clUuid(), name: nm.slice(0, 60), visible: true, createdAt: clNow(), kind: kind, agencyId: agId, agencyName: agName, status: 'active', locked: false, updatedAt: clNow() };
       clLayers.push(l);
-      if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(l);
+      clSave();
+      if (window.AtlasSync) {
+        window.AtlasSync.queueUpsertLayer(l);
+        window.AtlasSync.syncNow();
+      }
     }
     clNewOpen = false;
     clNewKind = 'personal';
+    clNewAgencyId = null;
     clSave(); clRenderDrawer();
   }
 
@@ -8603,10 +8790,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       });
     }
 
+    var syncAgain = false;
     function flushQueue() {
       if (!queue.length) return Promise.resolve();
       var remaining = [];
-      return queue.reduce(function (p, op) {
+      var snapshot = queue.slice();
+      var flushUser = session && session.user ? session.user.id : null;
+      return snapshot.reduce(function (p, op) {
         return p.then(function () {
           var url, method, body, extra = {};
           if (op.type === 'upsertLayer') {
@@ -8631,12 +8821,25 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
           }).catch(function () { remaining.push(op); });
         });
       }, Promise.resolve()).then(function () {
-        queue = remaining;
+        if (!isSignedIn() || session.user.id !== flushUser) return;
+        var added = queue.filter(function (op) { return snapshot.indexOf(op) < 0; });
+        queue = remaining.concat(added);
+        if (added.length) syncAgain = true;
         saveState();
       });
     }
 
+    function finishSyncCycle() {
+      syncBusy = false;
+      if (syncAgain) {
+        syncAgain = false;
+        if (isSignedIn() && queue.length && navigator.onLine) {
+          setTimeout(function () { syncNow(); }, 0);
+        }
+      }
+    }
     function syncNow() {
+      if (syncBusy && isSignedIn()) syncAgain = true;
       if (!isConfigured() || !isSignedIn() || syncBusy) return Promise.resolve();
       if (!navigator.onLine) { updateToolsUI(); renderAccountPanel(); return Promise.resolve(); }
       syncBusy = true; syncError = '';
@@ -8663,7 +8866,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         meta.memberships.forEach(function (m) { agNameById[m.agencyId] = m.agencyName; });
 
         // Merge remote layers with local visibility preference
+        if (!isSignedIn()) { finishSyncCycle(); return; }
+        var pendingLayers = {};
+        var pendingFeatures = {};
+        queue.forEach(function (op) {
+          if (op.type === 'upsertLayer' || op.type === 'deleteLayer') pendingLayers[op.id] = true;
+          if (op.type === 'upsertFeature' || op.type === 'softDeleteFeature') pendingFeatures[op.id] = true;
+        });
         remLayers.forEach(function (rl) {
+          if (pendingLayers[rl.id]) return;
           var ex = clLayerById(rl.id);
           var vis = ex ? ex.visible : true;
           var obj = {
@@ -8680,6 +8891,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
         // Merge remote features (LWW by updated_at + soft delete)
         remFeats.forEach(function (rf) {
+          if (pendingFeatures[rf.id] || pendingLayers[rf.layer_id]) return;
           var exIdx = -1;
           for (var i = 0; i < clFeats.length; i++) if (clFeats[i].id === rf.id) { exIdx = i; break; }
           if (rf.deleted_at) {
@@ -8700,10 +8912,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         meta.lastSyncedAt = clNow();
         saveState();
         clSave(); clRender(); clRenderDrawer();
-        syncBusy = false;
+        finishSyncCycle();
         updateToolsUI(); renderAccountPanel();
       }).catch(function (err) {
-        syncBusy = false;
+        finishSyncCycle();
         syncError = (err && err.message) ? err.message : 'Sync failed';
         updateToolsUI(); renderAccountPanel();
       });
@@ -9076,10 +9288,33 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         sel.onchange = function () { updateMemberRole(rosterAgencyId, sel.getAttribute('data-rm-role'), sel.value); };
       });
       Array.prototype.forEach.call(accPanel.querySelectorAll('[data-rm-del]'), function (btn) {
-        btn.onclick = function () { removeMember(rosterAgencyId, btn.getAttribute('data-rm-del')); };
+        btn.onclick = function () {
+          var uid = btn.getAttribute('data-rm-del');
+          var agId = rosterAgencyId;
+          var row = btn.closest('.ap-roster-row');
+          var nameEl = row ? row.querySelector('.ap-roster-name') : null;
+          var who = nameEl && nameEl.textContent.trim() ? nameEl.textContent.trim() : 'This member';
+          atlasConfirm({
+            title: 'Remove team member?',
+            message: who + " will lose access to this team's shared layers.",
+            confirmLabel: 'Remove',
+            cancelLabel: 'Cancel'
+          }).then(function (ok) { if (ok) removeMember(agId, uid); });
+        };
       });
       Array.prototype.forEach.call(accPanel.querySelectorAll('[data-inv-del]'), function (btn) {
-        btn.onclick = function () { deleteInvite(btn.getAttribute('data-inv-del')); };
+        btn.onclick = function () {
+          var invId = btn.getAttribute('data-inv-del');
+          var row = btn.closest('.ap-roster-row');
+          var nameEl = row ? row.querySelector('.ap-roster-name') : null;
+          var who = nameEl && nameEl.textContent.trim() ? nameEl.textContent.trim() : 'this email';
+          atlasConfirm({
+            title: 'Cancel pending invite?',
+            message: 'The invite for ' + who + " will be canceled and they won't be added to the team.",
+            confirmLabel: 'Cancel Invite',
+            cancelLabel: 'Keep Invite'
+          }).then(function (ok) { if (ok) deleteInvite(invId); });
+        };
       });
       var invBtn = document.getElementById('ap-inv-send');
       if (invBtn) invBtn.onclick = function () {
@@ -9139,6 +9374,20 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       queueUpsertLayer: queueUpsertLayer,
       queueDeleteLayer: queueDeleteLayer,
       queueUpsertFeature: queueUpsertFeature,
+      getActiveAgencyId: function () { return rosterAgencyId; },
+      queueLayerWithFeatures: function (l, features) {
+        if (!isSignedIn()) return;
+        // Queue the layer and its features together before starting a sync.
+        var wasBusy = syncBusy;
+        syncBusy = true;
+        try {
+          queueUpsertLayer(l);
+          features.forEach(function (f) { queueUpsertFeature(f); });
+        } finally {
+          syncBusy = wasBusy;
+        }
+        syncNow();
+      },
       queueSoftDeleteFeature: queueSoftDeleteFeature,
       syncNow: syncNow,
       openAccountPanel: openAccountPanel,
