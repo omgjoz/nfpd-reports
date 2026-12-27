@@ -1711,6 +1711,31 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .atlas-confirm-btn:hover { background: rgba(255,255,255,0.06); }
 .atlas-confirm-btn:focus-visible { outline: 2px solid #0A84FF; outline-offset: -2px; }
 
+/* Build 6: green "Shared with Team" toggle + two-line Team Layers header */
+.cl-share-team.is-shared { color: #15803D; }
+.cl-share-team.is-shared:hover { background: rgba(21,128,61,.12); }
+.mapwrap.is-night .cl-share-team.is-shared, .drawer .cl-sec .cl-share-team.is-shared { color: #6EE7B7; }
+.drawer .cl-sec .cl-share-team.is-shared:hover { background: rgba(110,231,183,.14); }
+.cl-share-team.is-shared:disabled { cursor: default; opacity: 1; }
+.cl-group-hd .cl-group-titles { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
+.cl-group-hd .cl-group-sub { display: block; text-transform: none; font-style: italic; font-weight: 500; font-size: 12px; letter-spacing: 0; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* Build 6: Account & Sync polish */
+.ap-badge { background: rgba(255,255,255,0.09); color: #CBD5E1; border: 1px solid rgba(255,255,255,0.16); }
+.ap-invite-row input { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); }
+.ap-invite-row input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px rgba(30,41,59,0.95) inset; -webkit-text-fill-color: #fff; }
+.ap-inv-rolewrap { position: relative; display: inline-flex; align-items: center; }
+.ap-inv-rolewrap select { appearance: none; -webkit-appearance: none; padding: 7px 22px 7px 9px; color: #60B4FF; font-weight: 600; cursor: pointer; }
+.ap-inv-chev { position: absolute; right: 7px; top: 50%; transform: translateY(-52%); pointer-events: none; font-size: 11px; color: #60B4FF; }
+.ap-name-row { display: flex; align-items: center; gap: 8px; }
+.ap-name-pencil { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.09); color: #CBD5E1; cursor: pointer; }
+.ap-name-pencil:hover { background: rgba(255,255,255,0.16); }
+.ap-name-edit { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.ap-name-edit input { flex: 1; min-width: 0; padding: 6px 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #fff; font-size: 14px; font-weight: 600; outline: none; }
+.ap-name-save { padding: 6px 10px; border-radius: 9px; border: 0; background: rgba(10,132,255,0.22); color: #60B4FF; font-weight: 600; font-size: 12px; cursor: pointer; }
+.ap-name-cancel { padding: 6px 8px; border-radius: 9px; border: 0; background: transparent; color: #CBD5E1; font-size: 12px; cursor: pointer; }
+.ap-sync-stamp { color: #94A3B8; font-weight: 500; }
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -2176,7 +2201,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     { id: 'fuel', key: 'fuel', group: 'Facilities and places', name: 'Retail Gas / Propane and Hazmat', kind: 'point', on: true, sprite: 'ico-fuel',
       swatch: '<svg width="28" height="18" viewBox="0 0 26 20"><g fill="#fff"><rect x="1.1" y="5.1" width="23.8" height="10.8" rx="5.4"/><rect x="10.7" y="1.7" width="4.6" height="5.6" rx="1.7"/><rect x="5.5" y="13.1" width="4.2" height="6"/><rect x="16.3" y="13.1" width="4.2" height="6"/></g><g fill="#1E293B"><rect x="2" y="6" width="22" height="9" rx="4.5"/><rect x="11.6" y="2.6" width="2.8" height="3.8" rx="0.8"/><rect x="6.4" y="14" width="2.4" height="4.2"/><rect x="17.2" y="14" width="2.4" height="4.2"/></g><rect x="2.9" y="6.9" width="20.2" height="7.2" rx="3.6" fill="#F8FAFC"/><rect x="6.2" y="6.9" width="1.8" height="7.2" fill="#DC2626"/><rect x="11.6" y="2.6" width="2.8" height="3.9" rx="0.8" fill="#DC2626"/></svg>',
       title: function (p) { return p.Name || p.Type; } },
-    { id: 'utility', key: 'utility', group: 'Facilities and places', name: 'Utility and Water Infrastructure', kind: 'point', on: true, spriteFn: function (p) {
+    { id: 'utility', key: 'utility', group: 'Facilities and places', name: 'Utility and Water Infrastructure', kind: 'point', on: false, spriteFn: function (p) {
         if (p.Type === 'Power plant' || p.Type === 'Electric substations') return 'ico-util-power';
         if (p.Type === 'Solid waste landfill facility') return 'ico-util-waste';
         var utilTxt = [p.Type, p.Name, p.NAME, p.Details, p.DETAILS].map(function (v) { return v == null ? '' : String(v); }).join(' ').toLowerCase();
@@ -6109,7 +6134,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     clLayers = []; clFeats = [];
     if (data && Array.isArray(data.layers)) {
       data.layers.forEach(function (l) {
-        if (l && l.id && l.name) clLayers.push({ id: String(l.id), name: String(l.name), visible: l.visible !== false, createdAt: l.createdAt || clNow(), kind: l.kind || 'personal', agencyId: l.agencyId || null, agencyName: l.agencyName || '', status: l.status || 'active', locked: !!l.locked, updatedAt: l.updatedAt || l.createdAt || clNow() });
+        if (l && l.id && l.name) clLayers.push({ id: String(l.id), name: String(l.name), visible: l.visible !== false, createdAt: l.createdAt || clNow(), kind: l.kind || 'personal', agencyId: l.agencyId || null, agencyName: l.agencyName || '', status: l.status || 'active', locked: !!l.locked, updatedAt: l.updatedAt || l.createdAt || clNow(), ownerUserId: l.ownerUserId ? String(l.ownerUserId).toLowerCase() : '' });
       });
       (Array.isArray(data.features) ? data.features : []).forEach(function (f) {
         if (!f || !Array.isArray(f.coords) || !f.coords.length) return;
@@ -6408,6 +6433,63 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var selected = window.AtlasSync && window.AtlasSync.getActiveAgencyId ? window.AtlasSync.getActiveAgencyId() : null;
     return editable.filter(function (m) { return m.agencyId === selected; })[0] || editable[0] || null;
   }
+  function clMyUserId() {
+    var sync = window.AtlasSync;
+    if (!sync || !sync.isSignedIn() || !sync.getUserId) return '';
+    return String(sync.getUserId() || '').toLowerCase();
+  }
+  // Team layer that this signed-in user shared from their own Personal layers.
+  function clSharedFromMyPersonal(l) {
+    var me = clMyUserId();
+    return !!me && !!l && l.kind === 'team' && !!l.ownerUserId && String(l.ownerUserId).toLowerCase() === me;
+  }
+  function clCanUnshare(l) {
+    var sync = window.AtlasSync;
+    if (!sync || !sync.isSignedIn() || !l || l.kind !== 'team') return false;
+    if (clIsAdminForLayer(l)) return true;
+    var role = sync.roleForAgency(l.agencyId);
+    return clSharedFromMyPersonal(l) && role === 'editor' && !l.locked;
+  }
+  function clAgencyLabel(l) {
+    var ms = window.AtlasSync && window.AtlasSync.isSignedIn() ? window.AtlasSync.getMemberships() : [];
+    var m = ms.filter(function (x) { return x.agencyId === l.agencyId; })[0];
+    if (m && m.agencySlug) return String(m.agencySlug).toUpperCase();
+    if (m && m.agencyName) return m.agencyName;
+    return l.agencyName || 'your team';
+  }
+  function clUnshareFromTeam(id) {
+    var l = clLayerById(id);
+    if (!l || !clCanUnshare(l) || !window.AtlasSync) return;
+    var label = clAgencyLabel(l);
+    atlasConfirm({
+      title: 'Stop sharing with ' + label + '?',
+      message: 'Teammates will no longer see this layer on their map.',
+      confirmLabel: 'Unshare',
+      cancelLabel: 'Cancel'
+    }).then(function (ok) {
+      if (!ok) return;
+      l = clLayerById(id);
+      if (!l || !clCanUnshare(l) || !window.AtlasSync) return;
+      var me = clMyUserId();
+      var owner = String(l.ownerUserId || '').toLowerCase() || me;
+      l.kind = 'personal';
+      l.agencyId = null;
+      l.agencyName = '';
+      l.ownerUserId = owner;
+      l.updatedAt = clNow();
+      var payload = Object.assign({}, l);
+      if (owner && me && owner !== me) {
+        // Returned to another user's Personal layers; it no longer belongs on this device.
+        clLayers = clLayers.filter(function (x) { return x.id !== id; });
+        clFeats = clFeats.filter(function (f) { return f.layerId !== id; });
+      }
+      clSave();
+      window.AtlasSync.queueUpsertLayer(payload);
+      window.AtlasSync.syncNow();
+      clRender(); clRenderDrawer();
+    });
+  }
+
   function clShareToTeam(id) {
     var l = clLayerById(id);
     var agency = clActiveTeamAgency();
@@ -6420,6 +6502,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     l.kind = 'team';
     l.agencyId = agency.agencyId;
     l.agencyName = agency.agencyName;
+    l.ownerUserId = clMyUserId();
     l.updatedAt = clNow();
     clSave();
     window.AtlasSync.queueLayerWithFeatures(l, clFeats.filter(function (f) { return f.layerId === l.id; }));
@@ -6449,8 +6532,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     var activeLayers = clLayers.filter(function (l) { return l.status !== 'archived'; });
     var incidents = activeLayers.filter(function (l) { return l.kind === 'incident'; });
-    var teamLayers = activeLayers.filter(function (l) { return l.kind === 'team'; });
-    var personalLayers = activeLayers.filter(function (l) { return !l.kind || l.kind === 'personal'; });
+    // A team layer shared from the current user's Personal layers stays under Personal Layers for its owner.
+    var teamLayers = activeLayers.filter(function (l) { return l.kind === 'team' && !clSharedFromMyPersonal(l); });
+    var personalLayers = activeLayers.filter(function (l) { return !l.kind || l.kind === 'personal' || clSharedFromMyPersonal(l); });
 
     function rowHtml(l) {
       var n = clCountIn(l.id);
@@ -6462,11 +6546,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         : '';
       var teamIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
       var canShareTeam = (!l.kind || l.kind === 'personal') && editableAgencies.length > 0;
+      var showShared = l.kind === 'team' && (clSharedFromMyPersonal(l) || clCanUnshare(l));
+      var sharedBtn = showShared
+        ? '<button type="button" class="cl-share-team is-shared" data-cl-unshare="' + esc(l.id) + '"' + (clCanUnshare(l) ? '' : ' disabled') + ' aria-label="' + (clCanUnshare(l) ? 'Shared with team. Stop sharing ' : 'Shared with team: ') + esc(l.name) + '">' + teamIco + '<span>Shared with Team</span></button>'
+        : '';
       return '<div class="cl-layer-item"><div class="lrow cl-row" data-cl-row="' + esc(l.id) + '"><label class="cl-rowmain"><input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></label><span class="cnt">' + n + '</span>' +
         lockBtn +
         '<button type="button" class="cl-ico" data-cl-share="' + esc(l.id) + '" aria-label="Share or export ' + esc(l.name) + '" title="Share / Export">' + shareIco + '</button>' +
         (canDel ? '<button type="button" class="cl-ico cl-ico-del" data-cl-del="' + esc(l.id) + '" aria-label="Delete ' + esc(l.name) + '" title="Delete">' + delIco + '</button>' : '') + '</div>' +
-        (canShareTeam ? '<button type="button" class="cl-share-team" data-cl-team="' + esc(l.id) + '" aria-label="Share ' + esc(l.name) + ' to team">' + teamIco + '<span>Share to Team</span></button>' : '') + '</div>';
+        (canShareTeam ? '<button type="button" class="cl-share-team" data-cl-team="' + esc(l.id) + '" aria-label="Share ' + esc(l.name) + ' to team">' + teamIco + '<span>Share to Team</span></button>' : '') + sharedBtn + '</div>';
     }
 
     var h = '<div class="cl-head"><h3>Field Pins &amp; Layers</h3><span class="cl-head-acts"><button type="button" class="cl-pill" id="cl-new">+ New</button><button type="button" class="cl-pill" id="cl-import">Import</button></span></div>';
@@ -6512,7 +6600,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var membership = memberships.filter(function (m) { return m.agencyId === id; })[0];
       var cached = group.filter(function (l) { return !!l.agencyName; })[0];
       var name = membership ? membership.agencyName : (cached ? cached.agencyName : '');
-      h += '<div class="cl-group-hd"><span>' + esc(name ? 'Team Layers (' + name + ')' : 'Team Layers') + '</span></div>';
+      h += '<div class="cl-group-hd cl-group-hd-team"><span class="cl-group-titles"><span>Team Layers</span>' + (name ? '<span class="cl-group-sub">' + esc(name) + '</span>' : '') + '</span></div>';
       if (group.length) group.forEach(function (l) { h += rowHtml(l); });
       else h += '<div class="cl-agency-hd">No team layers yet</div>';
     });
@@ -6565,6 +6653,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       }
       if (t.id === 'cl-newcancel') { clNewOpen = false; clNewKind = 'personal'; clNewAgencyId = null; clRenderDrawer(); return; }
       var teamShare = t.getAttribute('data-cl-team'); if (teamShare) { clShareToTeam(teamShare); return; }
+      var unshareBtn = t.getAttribute('data-cl-unshare'); if (unshareBtn) { clUnshareFromTeam(unshareBtn); return; }
       if (t.id === 'cl-new-inc' || t.id === 'cl-new-inc-group') { var ms = window.AtlasSync ? window.AtlasSync.getMemberships().filter(function(m){return m.role==='admin'||m.role==='editor';}) : []; clNewKind = 'incident'; clNewAgencyId = ms[0] ? ms[0].agencyId : null; clNewOpen = true; clRenderDrawer(); return; }
       if (t.id === 'cl-new-team') { var ms2 = window.AtlasSync ? window.AtlasSync.getMemberships().filter(function(m){return m.role==='admin'||m.role==='editor';}) : []; clNewKind = 'team'; clNewAgencyId = ms2[0] ? ms2[0].agencyId : null; clNewOpen = true; clRenderDrawer(); return; }
       var lk = t.getAttribute('data-cl-lock'); if (lk) { var ll = clLayerById(lk); if (ll && clIsAdminForLayer(ll)) { ll.locked = !ll.locked; ll.updatedAt = clNow(); clSave(); clRenderDrawer(); if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(ll); } return; }
@@ -8614,8 +8703,53 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var queue = [];
     var meta = { memberships: [], lastSyncedAt: null, profile: null };
     var syncBusy = false;
+    var layersFetchOk = false;
     var syncError = '';
     var syncNotice = '';
+    var syncNoticeTimer = null;
+    var editingDisplayName = false;
+    // Shows the "Signed in as …" notice briefly (about 3.5 s), then fades it out.
+    function showBriefSignInNotice(msg) {
+      syncNotice = msg;
+      if (syncNoticeTimer) clearTimeout(syncNoticeTimer);
+      syncNoticeTimer = setTimeout(function () {
+        syncNoticeTimer = null;
+        if (syncNotice !== msg) return;
+        var el = accPanel ? accPanel.querySelector('.ap-ok') : null;
+        if (el && el.textContent === msg) {
+          el.style.transition = 'opacity .4s ease';
+          el.style.opacity = '0';
+          setTimeout(function () { if (syncNotice === msg) { syncNotice = ''; renderAccountPanel(); } }, 420);
+        } else {
+          syncNotice = '';
+        }
+      }, 3500);
+    }
+    function shortSyncStamp(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleString(undefined, { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
+      } catch (e) { return d.toLocaleString(); }
+    }
+    function saveDisplayName(raw) {
+      var name = String(raw || '').trim().slice(0, 60);
+      if (!name || !isSignedIn() || !session.user) { editingDisplayName = false; renderAccountPanel(); return; }
+      fetch(baseUrl() + '/rest/v1/profiles?id=eq.' + encodeURIComponent(session.user.id), {
+        method: 'PATCH', headers: apiHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ display_name: name })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('Could not update your display name.');
+        meta.profile = Object.assign({}, meta.profile || {}, { display_name: name });
+        editingDisplayName = false;
+        syncError = '';
+        saveState();
+        if (rosterAgencyId) loadRoster(rosterAgencyId); else renderAccountPanel();
+        updateToolsUI();
+      }).catch(function () {
+        syncError = 'Could not update your display name. Check your connection and try again.';
+        renderAccountPanel();
+      });
+    }
     var authMode = 'password';
     var otpEmail = '';
     var otpSent = false;
@@ -8751,7 +8885,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         id: l.id,
         payload: {
           id: l.id,
-          owner_user_id: (!l.kind || l.kind === 'personal') ? session.user.id : null,
+          owner_user_id: (!l.kind || l.kind === 'personal') ? session.user.id : (l.ownerUserId || null),
           agency_id: l.agencyId || null,
           kind: l.kind || 'personal',
           name: l.name,
@@ -8852,7 +8986,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         return Promise.all([
           fetch(baseUrl() + '/rest/v1/profiles?id=eq.' + encodeURIComponent(session.user.id) + '&select=id,email,display_name', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
           fetch(baseUrl() + '/rest/v1/agency_members?user_id=eq.' + encodeURIComponent(session.user.id) + '&select=agency_id,role,title,agencies(id,name,slug,seat_limit)', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
-          fetch(baseUrl() + '/rest/v1/layers?select=*', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
+          fetch(baseUrl() + '/rest/v1/layers?select=*', { headers: apiHeaders() }).then(function (r) { layersFetchOk = r.ok; return r.ok ? r.json() : []; }),
           fetch(baseUrl() + '/rest/v1/layer_features?select=*', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; })
         ]);
       }).then(function (res) {
@@ -8883,7 +9017,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
             kind: rl.kind || 'personal', agencyId: rl.agency_id || null,
             agencyName: rl.agency_id ? (agNameById[rl.agency_id] || 'Agency') : '',
             status: rl.status || 'active', locked: !!rl.locked,
-            updatedAt: rl.updated_at || clNow()
+            updatedAt: rl.updated_at || clNow(),
+            ownerUserId: rl.owner_user_id ? String(rl.owner_user_id).toLowerCase() : ''
           };
           if (ex) Object.assign(ex, obj);
           else clLayers.push(obj);
@@ -8909,6 +9044,18 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
           }
         });
 
+        if (layersFetchOk) {
+          // Shared layers the server no longer returns (a teammate stopped sharing or deleted them) leave this device.
+          var remoteIds = {};
+          remLayers.forEach(function (rl) { remoteIds[rl.id] = true; });
+          var goneLayers = {};
+          clLayers = clLayers.filter(function (l) {
+            var shared = l.kind === 'team' || l.kind === 'incident';
+            if (shared && !remoteIds[l.id] && !pendingLayers[l.id]) { goneLayers[l.id] = true; return false; }
+            return true;
+          });
+          clFeats = clFeats.filter(function (f) { return !goneLayers[f.layerId]; });
+        }
         meta.lastSyncedAt = clNow();
         saveState();
         clSave(); clRender(); clRenderDrawer();
@@ -8925,7 +9072,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       if (!r.ok || !j.access_token) throw new Error(j.msg || j.error_description || j.message || fallbackErr);
       session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at, user: j.user };
       otpSent = false;
-      syncNotice = 'Signed in as ' + ((j.user && j.user.email) || email);
+      showBriefSignInNotice('Signed in as ' + ((j.user && j.user.email) || email));
       saveState();
       updateToolsUI();
       renderAccountPanel();
@@ -9184,7 +9331,11 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         h += '<button type="button" class="ap-link-muted" id="ap-offline">Continue offline</button>';
       } else {
         var ms = getMemberships();
-        h += '<div class="ap-card"><div class="ap-user-name">' + esc(displayName()) + '</div><div class="ap-user-email">' + esc(session.user.email || '') + '</div>';
+        if (editingDisplayName) {
+          h += '<div class="ap-card"><div class="ap-name-edit"><input type="text" id="ap-name-input" maxlength="60" value="' + esc(displayName()) + '" aria-label="Display name"><button type="button" class="ap-name-save" id="ap-name-save">Save</button><button type="button" class="ap-name-cancel" id="ap-name-cancel">Cancel</button></div><div class="ap-user-email">' + esc(session.user.email || '') + '</div>';
+        } else {
+          h += '<div class="ap-card"><div class="ap-name-row"><span class="ap-user-name">' + esc(displayName()) + '</span><button type="button" class="ap-name-pencil" id="ap-name-edit" aria-label="Edit display name" title="Edit display name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div><div class="ap-user-email">' + esc(session.user.email || '') + '</div>';
+        }
         if (ms.length) {
           h += '<div class="ap-badges">' + ms.map(function (m) {
             return '<span class="ap-badge">' + esc(m.agencyName) + ' <span class="ap-badge-role">' + esc(m.role) + '</span></span>';
@@ -9194,9 +9345,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         }
         h += '</div>';
 
-        var syncTxt = syncBusy ? 'Syncing…' : (queue.length ? ('Offline · ' + queue.length + ' changes waiting') : (meta.lastSyncedAt ? 'Synced · Cached offline' : 'Ready to sync'));
+        var syncTxt = syncBusy ? 'Syncing…' : (queue.length ? ('Offline · ' + queue.length + ' changes waiting') : (meta.lastSyncedAt ? 'Synced' : 'Ready to sync'));
+        var syncStamp = (!syncBusy && !queue.length && meta.lastSyncedAt) ? shortSyncStamp(meta.lastSyncedAt) : '';
         var syncWarn = !!(syncBusy || queue.length || !navigator.onLine);
-        h += '<div class="ap-card ap-syncbar"><span class="ap-sync-status ' + (syncWarn ? 'warn' : 'ok') + '"><span class="ap-sync-dot" aria-hidden="true"></span>' + esc(syncTxt) + '</span><button type="button" class="ap-syncbtn" id="ap-syncnow"' + (syncBusy ? ' disabled' : '') + '>Sync Now</button></div>';
+        h += '<div class="ap-card ap-syncbar"><span class="ap-sync-status ' + (syncWarn ? 'warn' : 'ok') + '"><span class="ap-sync-dot" aria-hidden="true"></span>' + esc(syncTxt) + (syncStamp ? '<span class="ap-sync-stamp"> · ' + esc(syncStamp) + '</span>' : '') + '</span><button type="button" class="ap-syncbtn" id="ap-syncnow"' + (syncBusy ? ' disabled' : '') + '>Sync Now</button></div>';
 
         var adminAgencies = ms.filter(function (m) { return m.role === 'admin'; });
         if (adminAgencies.length) {
@@ -9244,7 +9396,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
             rosterInvites.forEach(function (inv) {
               h += '<div class="ap-roster-row"><div class="ap-roster-info"><div class="ap-roster-name">' + esc(inv.email) + '</div><div class="ap-roster-email">Pending invite · ' + esc(inv.role) + '</div></div><button type="button" class="ap-rm" data-inv-del="' + esc(inv.id) + '" title="Cancel invite">&times;</button></div>';
             });
-            h += '<div class="ap-invite-row"><input type="email" id="ap-inv-email" placeholder="Invite email"><select id="ap-inv-role"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="admin">Admin</option></select><button type="button" id="ap-inv-send">Invite</button></div>';
+            h += '<div class="ap-invite-row"><input type="email" id="ap-inv-email" placeholder="Invite email"><span class="ap-inv-rolewrap"><select id="ap-inv-role" aria-label="Invite role"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="admin">Admin</option></select><span class="ap-inv-chev" aria-hidden="true">&#9662;</span></span><button type="button" id="ap-inv-send">Invite</button></div>';
             h += '</div>';
           }
         }
@@ -9254,6 +9406,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       accPanel.innerHTML = h;
 
       var cl = document.getElementById('ap-close'); if (cl) cl.onclick = closeAccountPanel;
+      var ne = document.getElementById('ap-name-edit'); if (ne) ne.onclick = function () { editingDisplayName = true; renderAccountPanel(); var i = document.getElementById('ap-name-input'); if (i) { i.focus(); i.select(); } };
+      var ns = document.getElementById('ap-name-save'); if (ns) ns.onclick = function () { var i = document.getElementById('ap-name-input'); saveDisplayName(i ? i.value : ''); };
+      var nc = document.getElementById('ap-name-cancel'); if (nc) nc.onclick = function () { editingDisplayName = false; renderAccountPanel(); };
+      var ni = document.getElementById('ap-name-input'); if (ni) ni.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); saveDisplayName(ni.value); } else if (e.key === 'Escape') { e.preventDefault(); editingDisplayName = false; renderAccountPanel(); } };
       var off = document.getElementById('ap-offline'); if (off) off.onclick = closeAccountPanel;
       var mp = document.getElementById('ap-mode-pwd'); if (mp) mp.onclick = function () { authMode = 'password'; syncError = ''; syncNotice = ''; renderAccountPanel(); };
       var mc = document.getElementById('ap-mode-create'); if (mc) mc.onclick = function () { authMode = 'create'; syncError = ''; syncNotice = ''; renderAccountPanel(); };
@@ -9368,6 +9524,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     window.AtlasSync = {
       isConfigured: isConfigured,
       isSignedIn: isSignedIn,
+      getUserId: function () { return session && session.user ? session.user.id : ''; },
       displayName: displayName,
       getMemberships: getMemberships,
       roleForAgency: roleForAgency,
