@@ -1496,7 +1496,7 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 18px; padding: 16px;
+  border-radius: 18px; padding: 18px 18px 28px;
   box-shadow: 0 18px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
   color: #F8FAFC;
   font-family: system-ui, -apple-system, sans-serif;
@@ -1507,8 +1507,8 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .ap-x { background: rgba(255,255,255,0.1); border: 0; color: #F8FAFC; width: 30px; height: 30px; border-radius: 999px; font-size: 18px; cursor: pointer; }
 .ap-note { font-size: 13px; line-height: 1.45; color: rgba(226,232,240,0.82); margin: 0 0 12px; }
 .ap-warn { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.38); color: #FDE68A; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; margin-bottom: 12px; }
-.ap-err { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.42); color: #FECACA; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 10px; }
-.ap-ok { background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.42); color: #BBF7D0; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; margin-bottom: 10px; }
+.ap-err { color: #FCA5A5; font-size: 13px; font-weight: 500; margin: 0 0 10px; background: none; border: 0; padding: 0; }
+.ap-ok { color: #6EE7B7; font-size: 13px; font-weight: 500; margin: 0 0 10px; background: none; border: 0; padding: 0; }
 .ap-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: rgba(226,232,240,0.85); }
 .ap-field input, .ap-field select {
   width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px;
@@ -1550,6 +1550,15 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .cl-lock-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #FCD34D; margin-left: 6px; }
 .cl-ro-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(148,163,184,0.2); color: #CBD5E1; }
 .cl-updated { font-size: 11px; opacity: 0.68; margin-top: 3px; }
+
+.ap-seg { display: flex; gap: 6px; margin-bottom: 12px; }
+.ap-seg button {
+  flex: 1; padding: 8px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+  color: rgba(226,232,240,0.8); font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
+}
+.ap-seg button.sel { background: rgba(59,130,246,0.26); border-color: rgba(96,165,250,0.6); color: #93C5FD; }
+.mapwrap:not(.is-night) .ap-ok { color: #6EE7B7; }
 
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -8303,6 +8312,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var syncBusy = false;
     var syncError = '';
     var syncNotice = '';
+    var authMode = 'password';
     var otpEmail = '';
     var otpSent = false;
     var rosterAgencyId = null;
@@ -8582,6 +8592,42 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       });
     }
 
+    function handleAuthSession(email, r, j, fallbackErr) {
+      if (!r.ok || !j.access_token) throw new Error(j.msg || j.error_description || j.message || fallbackErr);
+      session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at, user: j.user };
+      otpSent = false;
+      syncNotice = 'Signed in as ' + ((j.user && j.user.email) || email);
+      saveState();
+      updateToolsUI();
+      renderAccountPanel();
+      syncNow();
+    }
+    function signInWithPassword(email, password) {
+      if (!isConfigured()) return;
+      otpEmail = email.trim().toLowerCase();
+      syncError = ''; syncNotice = '';
+      renderAccountPanel();
+      fetch(baseUrl() + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: otpEmail, password: password })
+      }).then(function (r) {
+        return r.json().then(function (j) { handleAuthSession(otpEmail, r, j, 'Invalid email or password'); });
+      }).catch(function (e) { syncError = e.message || 'Sign in failed'; renderAccountPanel(); });
+    }
+    function signUpWithPassword(email, password) {
+      if (!isConfigured()) return;
+      otpEmail = email.trim().toLowerCase();
+      syncError = ''; syncNotice = '';
+      renderAccountPanel();
+      fetch(baseUrl() + '/auth/v1/signup', {
+        method: 'POST',
+        headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: otpEmail, password: password })
+      }).then(function (r) {
+        return r.json().then(function (j) { handleAuthSession(otpEmail, r, j, 'Could not create account'); });
+      }).catch(function (e) { syncError = e.message || 'Could not create account'; renderAccountPanel(); });
+    }
     function sendOtp(email) {
       if (!isConfigured()) return;
       otpEmail = email.trim().toLowerCase();
@@ -8758,14 +8804,21 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         if (!isConfigured()) {
           h += '<div class="ap-warn">Sync server not configured yet. All offline maps, routing, and local Field Pins work 100% offline.</div>';
         }
-        h += '<p class="ap-note">Sign in with a 6-digit email code to sync Personal layers across devices and share Team &amp; Incident layers with your district.</p>';
-        h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="email"></label>';
-        h += '<button type="button" class="ap-btn ap-btn-blue" id="ap-send"' + (!isConfigured() ? ' disabled' : '') + '>Send 6-Digit Code</button>';
-        if (otpSent) {
-          h += '<label class="ap-field">6-Digit Code<input type="text" id="ap-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></label>';
-          h += '<button type="button" class="ap-btn ap-btn-green" id="ap-verify">Verify &amp; Sign In</button>';
+        h += '<div class="ap-seg" role="tablist"><button type="button" id="ap-mode-pwd" class="' + (authMode === 'password' ? 'sel' : '') + '">Password</button><button type="button" id="ap-mode-otp" class="' + (authMode === 'otp' ? 'sel' : '') + '">Email Code</button></div>';
+        h += '<p class="ap-note">' + (authMode === 'password' ? 'Sign in with your email and password to sync Personal layers and share Team &amp; Incident layers with your district.' : 'Sign in with a 6-digit email code to sync Personal layers and share Team &amp; Incident layers with your district.') + '</p>';
+        h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="username"></label>';
+        if (authMode === 'password') {
+          h += '<label class="ap-field">Password<input type="password" id="ap-pass" placeholder="Password" autocomplete="current-password"></label>';
+          h += '<button type="button" class="ap-btn ap-btn-green" id="ap-signin"' + (!isConfigured() ? ' disabled' : '') + '>Sign In</button>';
+          h += '<button type="button" class="ap-btn ap-btn-blue" id="ap-signup"' + (!isConfigured() ? ' disabled' : '') + '>Create Account</button>';
+        } else {
+          h += '<button type="button" class="ap-btn ap-btn-blue" id="ap-send"' + (!isConfigured() ? ' disabled' : '') + '>Send 6-Digit Code</button>';
+          if (otpSent) {
+            h += '<label class="ap-field">6-Digit Code<input type="text" id="ap-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></label>';
+            h += '<button type="button" class="ap-btn ap-btn-green" id="ap-verify">Verify &amp; Sign In</button>';
+          }
         }
-        h += '<button type="button" class="ap-btn ap-btn-ghost" id="ap-offline">Continue Offline</button>';
+        h += '<button type="button" class="ap-btn ap-btn-ghost" id="ap-offline" style="margin-top:4px">Continue Offline</button>';
       } else {
         var ms = getMemberships();
         h += '<div class="ap-card"><div class="ap-user-name">' + esc(displayName()) + '</div><div class="ap-user-email">' + esc(session.user.email || '') + '</div>';
@@ -8815,6 +8868,12 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
       var cl = document.getElementById('ap-close'); if (cl) cl.onclick = closeAccountPanel;
       var off = document.getElementById('ap-offline'); if (off) off.onclick = closeAccountPanel;
+      var mp = document.getElementById('ap-mode-pwd'); if (mp) mp.onclick = function () { authMode = 'password'; syncError = ''; renderAccountPanel(); };
+      var mo = document.getElementById('ap-mode-otp'); if (mo) mo.onclick = function () { authMode = 'otp'; syncError = ''; renderAccountPanel(); };
+      var si = document.getElementById('ap-signin');
+      if (si) si.onclick = function () { var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass'); if (em && pw && em.value.trim() && pw.value) signInWithPassword(em.value, pw.value); };
+      var su = document.getElementById('ap-signup');
+      if (su) su.onclick = function () { var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass'); if (em && pw && em.value.trim() && pw.value.length >= 6) signUpWithPassword(em.value, pw.value); else { syncError = 'Password must be at least 6 characters'; renderAccountPanel(); } };
       var snd = document.getElementById('ap-send');
       if (snd) snd.onclick = function () { var em = document.getElementById('ap-email'); if (em && em.value.trim()) sendOtp(em.value); };
       var ver = document.getElementById('ap-verify');
