@@ -6723,6 +6723,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     nodePath.push(s); nodePath.reverse(); edgePath.reverse();
     var coords = nodePath.map(function (ix) { return [g.nodes[ix].lng, g.nodes[ix].lat]; });
     var gap = rtDist(g.nodes[t], to);
+    var startGap = rtDist(from, g.nodes[s]);
     var total = 0; edgePath.forEach(function (e) { total += e.dist; });
     var gateSet = {}, untagged = 0;
     edgePath.forEach(function (e) { if (e.gate) { if (!e.ids.length) untagged++; else e.ids.forEach(function (id) { gateSet[id] = 1; }); } });
@@ -6737,7 +6738,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     return {
       destName: destName, dest: to, originLabel: originLabel, coords: coords,
       meters: total, minutes: gScore[t] / 60, gateCount: Object.keys(gateSet).length + untagged, steps: steps,
-      gap: gap, connector: gap > 100 ? [[g.nodes[t].lng, g.nodes[t].lat], [to.lng, to.lat]] : []
+      gap: gap, connector: gap > 100 ? [[g.nodes[t].lng, g.nodes[t].lat], [to.lng, to.lat]] : [],
+      startGap: startGap, startConnector: startGap > 100 ? [[from.lng, from.lat], [g.nodes[s].lng, g.nodes[s].lat]] : []
     };
   }
   function rtGps() {
@@ -6767,11 +6769,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     rtEnsureLayers();
     var r = RT.result;
     map.getSource('nfpd-route-src').setData(r && r.coords.length >= 2 ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: r.coords } } : { type: 'FeatureCollection', features: [] });
-    map.getSource('nfpd-route-conn-src').setData(r && r.connector.length >= 2 ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: r.connector } } : { type: 'FeatureCollection', features: [] });
+    var connectors = [];
+    if (r) [r.startConnector || [], r.connector || []].forEach(function (segment) {
+      if (segment.length >= 2) connectors.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: segment } });
+    });
+    map.getSource('nfpd-route-conn-src').setData({ type: 'FeatureCollection', features: connectors });
   }
   function rtFit() {
     var r = RT.result; if (!r) return;
-    var pts = r.coords.concat(r.connector, [[r.dest.lng, r.dest.lat]]);
+    var pts = (r.startConnector || []).concat(r.coords, r.connector, [[r.dest.lng, r.dest.lat]]);
     var b = polyBoundsOf(pts, [Infinity, Infinity, -Infinity, -Infinity]);
     var el = map.getContainer();
     var card = document.getElementById('route-card');
@@ -6921,7 +6927,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       '<div class="rt-from-row"><button type="button" class="rt-from" id="rt-from" aria-label="Change start point"><span class="rt-from-prefix">From:</span> <span class="rt-from-label">' + esc(rtOriginLabel()) + '</span> <span class="rt-chev">\u25be</span></button>' +
       '<button type="button" class="rt-swap" id="rt-swap" aria-label="Swap start and destination" title="Swap start and destination">\u21c4</button></div></div>' +
       '<button type="button" class="mc-btn mc-x" id="rt-close" aria-label="End Route" title="End Route">&times;</button></div>';
-    if (r.gap > 100) html += '<div class="rt-note">\ud83d\udeb6 Ends ~' + esc(fmtDist(r.gap)) + ' from destination</div>';
+    var offRoadNotes = [];
+    if (r.startGap > 100) offRoadNotes.push('Starts ~' + esc(fmtDist(r.startGap)) + ' from road');
+    if (r.gap > 100) offRoadNotes.push('Ends ~' + esc(fmtDist(r.gap)) + ' from destination');
+    if (offRoadNotes.length) html += '<div class="rt-note">\ud83d\udeb6 ' + offRoadNotes.join(' \u00b7 ') + '</div>';
     if (r.gateCount > 0) html += '<div class="rt-gate">\u26a0 Gate Warning: ' + r.gateCount + ' gate' + (r.gateCount === 1 ? '' : 's') + '</div>';
     html += '<div class="rt-modes">' + [['road', 'Road'], ['4wd', '4WD'], ['walk', 'Walk']].map(function (m) {
       return '<button type="button" class="rt-mode' + (RT.profile === m[0] ? ' on' : '') + '" data-prof="' + m[0] + '">' + m[1] + '</button>';
