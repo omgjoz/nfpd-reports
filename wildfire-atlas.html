@@ -2856,6 +2856,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
   // ---- Feature focus camera: fit a selected evac zone / drawn pin, line or shape into the open map area ----
   var polyFocusCam = null, polyFocusKey = null;
+  var baseFocusCounter = 0;
   var polyFocusSeq = 0, polyFocusCleanup = null;
   function polyBoundsOf(coords, b) {
     if (!coords) return b;
@@ -2894,6 +2895,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       top = (w > h && h < 560) ? 24 : 40;
       left = 28;
       right = 82;
+    }
+    if (!editing && polyFocusKey && polyFocusKey.indexOf('base:') === 0) {
+      // Base-map popups sit directly below the selected feature. Use their measured
+      // height as a stable bottom inset so moving the map cannot change the padding.
+      var bp = activePopup && activePopup.getElement();
+      var bh = bp ? (bp.getBoundingClientRect().height || bp.offsetHeight || 0) : 0;
+      bottom = (bh > 0 ? bh + 14 : h * 0.55) + gap;
+      if (bottom > h - top - 80) bottom = Math.max(40, h - top - 80);
+      return { top: top, bottom: bottom, left: left, right: right };
     }
     if (cover && !cover.hidden) {
       var cr = cover.getBoundingClientRect();
@@ -2978,12 +2988,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (polyFocusKey === key && !opts.force) return;
     var b = polyBoundsOf(coords, [Infinity, Infinity, -Infinity, -Infinity]);
     if (!isFinite(b[0])) return;
-    savePolyFocusCamera();
+    if (opts.base) polyFocusCam = null;
+    else savePolyFocusCamera();
     cancelPolyFocusPending();
     polyFocusKey = key;
     var seq = polyFocusSeq;
     var isPin = !!opts.pin;
-    var pinZoom = Math.max(16, map.getZoom());
+    var pinZoom = opts.base ? map.getZoom() : Math.max(16, map.getZoom());
     var timers = [], frames = [], observer = null;
     var lastPad = null, stopped = false;
     function cleanup() {
@@ -3006,6 +3017,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     map.on('touchstart', interrupted);
     function run(initial) {
       if (stopped || seq !== polyFocusSeq || polyFocusKey !== key) return;
+      if (opts.base && (RT.pickingOrigin || geomEdit || measureActive || pinDropActive)) return;
       var p = polyFocusPadding();
       if (!initial && lastPad &&
           Math.abs(p.top - lastPad.top) < 2 && Math.abs(p.bottom - lastPad.bottom) < 2 &&
@@ -3318,77 +3330,112 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
     // Feature tap popups
     map.on('click', function (e) {
-      if (RT.pickingOrigin) return;
-      if (geomEdit) { geomHandleClick(e); return; }
-      if (handleToolClick(e)) return;
-      if (handleMapbookClick(e)) return;
-      if (!measureActive && !pinDropActive) { var clHit = clHitFeature(e.point); if (clHit) { openPinCard(clHit); return; } }
-      if (clActiveFeatId) closePinCard();
-      // Strategic / Tactical grid label pills first (generous touch hit box)
-      var gridHit = gridLabelAt(e.point, e.originalEvent && e.originalEvent.pointerType === 'mouse' ? 6 : 12);
-      if (gridHit) { openGridSheet(gridHit.kind, gridHit.id, e.lngLat); return; }
-      if (!CLICKABLE_LAYERS.length) { closeGridSheet(); return; }
-      var activeClickable = CLICKABLE_LAYERS.filter(function (id) {
-        return map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none';
-      });
-      var feats = map.queryRenderedFeatures(e.point, { layers: activeClickable });
-      var f = feats.length ? feats[0] : null;
-      var defId = f && f.layer && f.layer.metadata && f.layer.metadata.defId;
-      var def = defId ? DEF_BY_ID[defId] : null;
-      var props = f ? Object.assign({}, f.properties) : null;
-      var popupLL = e.lngLat;
+      var previousPopup = activePopup;
+      try {
+        if (RT.pickingOrigin) return;
+        if (geomEdit) { geomHandleClick(e); return; }
+        if (handleToolClick(e)) return;
+        if (handleMapbookClick(e)) return;
+        if (!measureActive && !pinDropActive) { var clHit = clHitFeature(e.point); if (clHit) {
+          if (activePopup && activePopup._atlasCloseOnMapClick && activePopup.isOpen()) activePopup.remove();
+          openPinCard(clHit); return;
+        } }
+        // Strategic / Tactical grid label pills first (generous touch hit box)
+        var gridHit = gridLabelAt(e.point, e.originalEvent && e.originalEvent.pointerType === 'mouse' ? 6 : 12);
+        if (gridHit) {
+          if (clActiveFeatId) closePinCard();
+          openGridSheet(gridHit.kind, gridHit.id, e.lngLat); return;
+        }
+        if (!CLICKABLE_LAYERS.length) {
+          if (clActiveFeatId) closePinCard();
+          closeGridSheet(); return;
+        }
+        var activeClickable = CLICKABLE_LAYERS.filter(function (id) {
+          return map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none';
+        });
+        var feats = map.queryRenderedFeatures(e.point, { layers: activeClickable });
+        var f = feats.length ? feats[0] : null;
+        var defId = f && f.layer && f.layer.metadata && f.layer.metadata.defId;
+        var def = defId ? DEF_BY_ID[defId] : null;
+        var props = f ? Object.assign({}, f.properties) : null;
+        var popupLL = e.lngLat;
 
-      // If no point/icon layer won, tapping a building footprint opens its matching Address card (within 30 m)
-      // instead of raw Pictometry fields; unaddressed sheds/barns fall through cleanly.
-      var hitPointIcon = def && def.kind === 'point';
-      if (!hitPointIcon && map.getLayer('lyr-buildings-fill') && map.getLayoutProperty('lyr-buildings-fill', 'visibility') !== 'none') {
-        var bHits = map.queryRenderedFeatures(e.point, { layers: ['lyr-buildings-fill'] });
-        if (bHits.length && LAYERS.addresses && LAYERS.addresses.features) {
-          var bestAddr = null, bestDist = 30;
-          var arr = LAYERS.addresses.features;
-          for (var ai = 0; ai < arr.length; ai++) {
-            var af = arr[ai];
-            var ac = af.geometry && af.geometry.coordinates;
-            if (!ac || ac.length < 2) continue;
-            if (Math.abs(ac[1] - e.lngLat.lat) > 0.0004 || Math.abs(ac[0] - e.lngLat.lng) > 0.0005) continue;
-            var d = havMeters([e.lngLat.lng, e.lngLat.lat], [ac[0], ac[1]]);
-            if (d <= bestDist) { bestDist = d; bestAddr = af; }
-          }
-          if (bestAddr) {
-            def = DEF_BY_ID['addresses'];
-            props = Object.assign({}, bestAddr.properties || {});
-            popupLL = { lng: bestAddr.geometry.coordinates[0], lat: bestAddr.geometry.coordinates[1] };
-            f = bestAddr;
+        // If no point/icon layer won, tapping a building footprint opens its matching Address card (within 30 m)
+        // instead of raw Pictometry fields; unaddressed sheds/barns fall through cleanly.
+        var hitPointIcon = def && def.kind === 'point';
+        if (!hitPointIcon && map.getLayer('lyr-buildings-fill') && map.getLayoutProperty('lyr-buildings-fill', 'visibility') !== 'none') {
+          var bHits = map.queryRenderedFeatures(e.point, { layers: ['lyr-buildings-fill'] });
+          if (bHits.length && LAYERS.addresses && LAYERS.addresses.features) {
+            var bestAddr = null, bestDist = 30;
+            var arr = LAYERS.addresses.features;
+            for (var ai = 0; ai < arr.length; ai++) {
+              var af = arr[ai];
+              var ac = af.geometry && af.geometry.coordinates;
+              if (!ac || ac.length < 2) continue;
+              if (Math.abs(ac[1] - e.lngLat.lat) > 0.0004 || Math.abs(ac[0] - e.lngLat.lng) > 0.0005) continue;
+              var d = havMeters([e.lngLat.lng, e.lngLat.lat], [ac[0], ac[1]]);
+              if (d <= bestDist) { bestDist = d; bestAddr = af; }
+            }
+            if (bestAddr) {
+              def = DEF_BY_ID['addresses'];
+              props = Object.assign({}, bestAddr.properties || {});
+              popupLL = { lng: bestAddr.geometry.coordinates[0], lat: bestAddr.geometry.coordinates[1] };
+              f = bestAddr;
+            }
           }
         }
-      }
 
-      if (!f || !def) {
-        clearEvacHi();
+        var baseTap = !!(f && def && def.id !== 'evac_boco' && def.id !== 'evac_gilpin');
+        if (baseTap) polyFocusCam = null;
+        if (clActiveFeatId) closePinCard();
+        if (!f || !def) {
+          clearEvacHi();
+          closeGridSheet();
+          return;
+        }
         closeGridSheet();
-        return;
-      }
-      closeGridSheet();
-      if (typeof props.tac_maps === 'string') { try { props.tac_maps = JSON.parse(props.tac_maps); } catch (err) {} }
-      if (typeof props.strat_maps === 'string') { try { props.strat_maps = JSON.parse(props.strat_maps); } catch (err) {} }
+        if (typeof props.tac_maps === 'string') { try { props.tac_maps = JSON.parse(props.tac_maps); } catch (err) {} }
+        if (typeof props.strat_maps === 'string') { try { props.strat_maps = JSON.parse(props.strat_maps); } catch (err) {} }
 
-      if (def.id === 'evac_boco' || def.id === 'evac_gilpin') {
-        // Find full polygon geometry from source data for highlight
-        var srcFc = LAYERS[def.key];
-        var match = srcFc && srcFc.features.find(function (sf) {
-          return def.id === 'evac_boco' ? sf.properties.CODE === props.CODE : sf.properties.Name === props.Name;
-        });
-        if (match) highlightEvac(match, def);
-      } else {
-        clearEvacHi();
-      }
+        if (def.id === 'evac_boco' || def.id === 'evac_gilpin') {
+          // Find full polygon geometry from source data for highlight
+          var srcFc = LAYERS[def.key];
+          var match = srcFc && srcFc.features.find(function (sf) {
+            return def.id === 'evac_boco' ? sf.properties.CODE === props.CODE : sf.properties.Name === props.Name;
+          });
+          if (activePopup && activePopup._atlasCloseOnMapClick) {
+            // Replace the previous popup without discarding the evacuation zone's original camera.
+            activePopup.off('close', clearEvacHi);
+            activePopup.remove();
+            if (polyFocusKey && polyFocusKey.indexOf('base:') === 0) clearEvacHi();
+          }
+          if (locMode !== 0) followPaused = true;
+          if (match) highlightEvac(match, def);
+        } else {
+          clearEvacHi();
+        }
 
-      if (activePopup) activePopup.remove();
-      activePopup = new maplibregl.Popup({ maxWidth: '320px', closeButton: true, closeOnClick: true })
-        .setLngLat(e.lngLat)
-        .setHTML(popupHtml(def, props, (f.geometry && f.geometry.type === 'Point') ? f.geometry.coordinates : [e.lngLat.lng, e.lngLat.lat]))
-        .addTo(map);
-      activePopup.on('close', clearEvacHi);
+        if (activePopup) activePopup.remove();
+        var targetLL = (f.geometry && f.geometry.type === 'Point') ? f.geometry.coordinates : [e.lngLat.lng, e.lngLat.lat];
+        var popupOptions = { maxWidth: '320px', closeButton: true, closeOnClick: false };
+        if (baseTap) {
+          popupOptions.anchor = 'top';
+          popupOptions.offset = 12;
+        }
+        activePopup = new maplibregl.Popup(popupOptions)
+          .setLngLat(baseTap ? targetLL : e.lngLat)
+          .setHTML(popupHtml(def, props, targetLL))
+          .addTo(map);
+        activePopup._atlasCloseOnMapClick = true;
+        activePopup.on('close', clearEvacHi);
+        if (baseTap) {
+          if (locMode !== 0) followPaused = true;
+          baseFocusCounter++;
+          focusPolygon('base:' + baseFocusCounter, [targetLL[0], targetLL[1]], { pin: true, base: true, force: true });
+        }
+      } finally {
+        if (previousPopup && previousPopup._atlasCloseOnMapClick && previousPopup.isOpen()) previousPopup.remove();
+    }
     });
 
     map.on('mousemove', function (e) {
