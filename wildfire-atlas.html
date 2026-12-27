@@ -2854,8 +2854,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   var CLICKABLE_LAYERS = [];
   var EVAC_HI_SOURCE = 'evac-hi-src';
 
-  // ---- Polygon focus camera: fit a selected evac zone / drawn shape into the open map area ----
+  // ---- Feature focus camera: fit a selected evac zone / drawn pin, line or shape into the open map area ----
   var polyFocusCam = null, polyFocusKey = null;
+  var polyFocusSeq = 0, polyFocusCleanup = null;
   function polyBoundsOf(coords, b) {
     if (!coords) return b;
     if (typeof coords[0] === 'number') {
@@ -2866,42 +2867,190 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     coords.forEach(function (c) { polyBoundsOf(c, b); });
     return b;
   }
+  function polyFocusCover() {
+    if (typeof geomEdit !== 'undefined' && geomEdit) return document.getElementById('geom-bar');
+    var ed = document.getElementById('cl-editor');
+    if (ed && !ed.hidden) return ed;
+    var card = document.getElementById('pin-card');
+    if (card && !card.hidden) return card;
+    return (activePopup && activePopup.getElement()) || document.querySelector('.maplibregl-popup');
+  }
+  function polyFocusMeasured() {
+    var cover = polyFocusCover();
+    if (!cover || cover.hidden) return false;
+    var cr = cover.getBoundingClientRect();
+    return cr.height > 0 || cover.offsetHeight > 0;
+  }
   function polyFocusPadding() {
     var el = map.getContainer(), h = el.clientHeight, w = el.clientWidth;
     var rect = el.getBoundingClientRect();
-    var bottom = 60;
-    var card = document.getElementById('pin-card');
-    var pop = document.querySelector('.maplibregl-popup');
-    var cover = (card && !card.hidden) ? card : pop;
-    if (cover) {
-      var cr = cover.getBoundingClientRect();
-      if (cr.height > 0) bottom = Math.max(40, rect.bottom - cr.top) + 40;
-    }
+    var editing = typeof geomEdit !== 'undefined' && !!geomEdit;
+    var gap = editing ? 32 : 40;
+    var cover = polyFocusCover();
+    var bottom = (editing ? 100 : h * 0.55) + gap;
     var top = 84, right = 82, left = 18;
     if (w > h && h < 560) { top = 64; }
+    if (editing) {
+      top = (w > h && h < 560) ? 24 : 40;
+      left = 28;
+      right = 82;
+    }
+    if (cover && !cover.hidden) {
+      var cr = cover.getBoundingClientRect();
+      var ch = cr.height || cover.offsetHeight || 0;
+      if (ch > 0) {
+        var coverTop = cr.height > 0 ? cr.top : rect.bottom - ch - 14;
+        bottom = Math.max(40, rect.bottom - coverTop) + gap;
+        // On a wide desktop map, a narrow card in the lower-right corner can leave
+        // more usable space to its left than above it.
+        if (!editing && (w >= 900 || w > h) && cr.width < w * 0.6 && cr.left - rect.left > w * 0.4) {
+          var sideRight = Math.max(82, rect.right - cr.left + 24);
+          var bottomArea = (w - left - right) * Math.max(0, h - top - bottom);
+          var sideArea = (w - left - sideRight) * Math.max(0, h - top - 40);
+          if (sideArea > bottomArea) {
+            right = sideRight;
+            bottom = 40;
+          }
+        }
+      }
+    }
     if (bottom > h - top - 80) bottom = Math.max(40, h - top - 80);
     return { top: top, bottom: bottom, left: left, right: right };
   }
-  function focusPolygon(key, coords) {
-    if (!map || !coords) return;
-    if (polyFocusKey === key) return;
-    if (!polyFocusCam) {
-      polyFocusCam = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+  function cancelPolyFocusPending() {
+    polyFocusSeq++;
+    if (polyFocusCleanup) { polyFocusCleanup(); polyFocusCleanup = null; }
+  }
+  function savePolyFocusCamera() {
+    if (!polyFocusCam && map) {
+      var p = map.getPadding ? map.getPadding() : null;
+      polyFocusCam = {
+        center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch(),
+        padding: p ? { top: p.top, bottom: p.bottom, left: p.left, right: p.right } : null
+      };
     }
-    polyFocusKey = key;
+  }
+  function applyPolyFocus(coords, isPin, pinZoom) {
+    var el = map.getContainer(), w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    var pad = polyFocusPadding();
+    var pts = [];
+    (function walk(c) {
+      if (!c) return;
+      if (typeof c[0] === 'number') {
+        var lat = Math.max(-85, Math.min(85, c[1]));
+        pts.push([(c[0] + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2]);
+      } else c.forEach(walk);
+    })(coords);
+    if (!pts.length) return;
+    var angle = map.getBearing() * Math.PI / 180, co = Math.cos(angle), si = Math.sin(angle);
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(function (p) {
+      var x = p[0] * co + p[1] * si, y = -p[0] * si + p[1] * co;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    });
+    var aw = Math.max(1, w - pad.left - pad.right), ah = Math.max(1, h - pad.top - pad.bottom);
+    var zoom = isPin ? pinZoom : 17;
+    if (!isPin) {
+      var dx = maxX - minX, dy = maxY - minY;
+      var scale = Math.min(dx > 0 ? aw / dx : Infinity, dy > 0 ? ah / dy : Infinity);
+      if (isFinite(scale)) zoom = Math.min(17, Math.log(scale / 512) / Math.LN2);
+    }
+    zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
+    var world = 512 * Math.pow(2, zoom);
+    var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    var ox = ((pad.left + w - pad.right) / 2 - w / 2) / world;
+    var oy = ((pad.top + h - pad.bottom) / 2 - h / 2) / world;
+    cx -= ox; cy -= oy;
+    var mx = cx * co - cy * si, my = cx * si + cy * co;
+    var lon = mx * 360 - 180;
+    var lat = (2 * Math.atan(Math.exp(Math.PI * (1 - 2 * my))) - Math.PI / 2) * 180 / Math.PI;
+    map.easeTo({
+      center: [lon, lat], zoom: zoom, pitch: 0,
+      padding: { top: 0, bottom: 0, left: 0, right: 0 },
+      duration: 600
+    });
+  }
+  function focusPolygon(key, coords, opts) {
+    if (!map || !coords) return;
+    opts = opts || {};
+    if (polyFocusKey === key && !opts.force) return;
     var b = polyBoundsOf(coords, [Infinity, Infinity, -Infinity, -Infinity]);
     if (!isFinite(b[0])) return;
-    setTimeout(function () {
-      if (polyFocusKey !== key) return;
-      map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: polyFocusPadding(), duration: 600, maxZoom: 17 });
-    }, 60);
+    savePolyFocusCamera();
+    cancelPolyFocusPending();
+    polyFocusKey = key;
+    var seq = polyFocusSeq;
+    var isPin = !!opts.pin;
+    var pinZoom = Math.max(16, map.getZoom());
+    var timers = [], frames = [], observer = null;
+    var lastPad = null, stopped = false;
+    function cleanup() {
+      timers.forEach(clearTimeout);
+      frames.forEach(function (id) { cancelAnimationFrame(id); });
+      if (observer) observer.disconnect();
+      map.off('dragstart', interrupted);
+      map.off('wheel', interrupted);
+      map.off('touchstart', interrupted);
+      if (polyFocusCleanup === cleanup) polyFocusCleanup = null;
+    }
+    function interrupted(e) {
+      if (e && e.type === 'dragstart' && !e.originalEvent) return;
+      stopped = true;
+      cleanup();
+    }
+    polyFocusCleanup = cleanup;
+    map.on('dragstart', interrupted);
+    map.on('wheel', interrupted);
+    map.on('touchstart', interrupted);
+    function run(initial) {
+      if (stopped || seq !== polyFocusSeq || polyFocusKey !== key) return;
+      var p = polyFocusPadding();
+      if (!initial && lastPad &&
+          Math.abs(p.top - lastPad.top) < 2 && Math.abs(p.bottom - lastPad.bottom) < 2 &&
+          Math.abs(p.left - lastPad.left) < 2 && Math.abs(p.right - lastPad.right) < 2) return;
+      lastPad = p;
+      applyPolyFocus(coords, isPin, pinZoom);
+    }
+    var started = false;
+    function first() {
+      if (started || stopped || seq !== polyFocusSeq) return;
+      started = true;
+      run(true);
+      var cover = polyFocusCover();
+      if (cover && typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(function () { run(false); });
+        observer.observe(cover);
+      }
+    }
+    // Force layout after unhiding, then fit once the browser has laid out the card.
+    var coverNow = polyFocusCover();
+    if (coverNow && !coverNow.hidden) void coverNow.offsetHeight;
+    frames.push(requestAnimationFrame(function () {
+      frames.push(requestAnimationFrame(first));
+    }));
+    timers.push(setTimeout(first, 120));
+    [180, 350, 650].forEach(function (ms) {
+      timers.push(setTimeout(function () { if (!started) first(); else run(false); }, ms));
+    });
+    timers.push(setTimeout(cleanup, 1200));
+  }
+  function suspendPolyFocus() {
+    cancelPolyFocusPending();
+    if (polyFocusKey) polyFocusKey = 'editor:' + polyFocusKey.replace(/^editor:/, '');
   }
   function endPolygonFocus() {
+    cancelPolyFocusPending();
     if (!polyFocusKey) return;
     polyFocusKey = null;
     var cam = polyFocusCam;
     polyFocusCam = null;
-    if (cam) map.easeTo({ center: cam.center, zoom: cam.zoom, bearing: cam.bearing, pitch: cam.pitch, duration: 600 });
+    if (cam) {
+      var o = { center: cam.center, zoom: cam.zoom, bearing: cam.bearing, pitch: cam.pitch, duration: 600 };
+      if (cam.padding) o.padding = cam.padding;
+      map.easeTo(o);
+    }
   }
 
   function clearEvacHi() {
@@ -3619,7 +3768,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       if (id === 'addresses') {
         map.addLayer({
           id: 'lyr-addresses-lbl', type: 'symbol', source: srcId, minzoom: 15, metadata: { defId: id },
-          filter: ['any', ['==', ['get', '_dense'], 0], ['>=', ['zoom'], 16]],
+          filter: ['all', ['!=', ['downcase', ['coalesce', ['get', 'Status'], '']], 'no structure'], ['any', ['==', ['get', '_dense'], 0], ['>=', ['zoom'], 16]]],
           layout: {
             'text-field': ['get', '_anum'],
             'text-font': ['Noto Sans Bold'],
@@ -5988,8 +6137,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         (f.kind === 'pin' ? '<button type="button" class="pc-btn" id="pin-copy">Copy</button>' : '') +
         '<button type="button" class="pc-btn" id="cl-edit">Edit</button><button type="button" class="pc-btn" id="cl-share">Share</button><button type="button" class="pc-btn danger" id="pin-delete">Delete</button></div>';
     c.hidden = false;
-    if (f.kind === 'shape') focusPolygon('shape:' + f.id, f.coords);
-    else if (polyFocusKey && polyFocusKey.indexOf('shape:') === 0) endPolygonFocus();
+    focusPolygon(f.kind + ':' + f.id, clDisplayCoords(f), { pin: f.kind === 'pin', force: true });
     document.getElementById('pin-close').addEventListener('click', closePinCard);
     document.getElementById('cl-edit').addEventListener('click', function () {
       var g = clFeatById(clActiveFeatId); if (!g) return;
@@ -6450,7 +6598,16 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!ed) return;
     clEditor = opts;
     clHideToast();
-    closePinCard();
+    if (opts.mode === 'edit' && opts.featId && polyFocusKey) {
+      // Keep the original camera while moving between details, the editor and geometry editing.
+      var editingCard = document.getElementById('pin-card');
+      if (editingCard) editingCard.hidden = true;
+      activePinId = null;
+      clActiveFeatId = null;
+      suspendPolyFocus();
+    } else {
+      closePinCard();
+    }
     var layerSel = opts.layerId;
     var layerId = layerSel && layerSel !== '__new__' && clLayerById(layerSel) ? layerSel : clDefaultLayer().id;
     opts.color = opts.color || clDefaultColor(opts.kind);
@@ -6674,14 +6831,19 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   }
   function geomStart(f, draft) {
     var base = geomStaged[f.id] ? geomStaged[f.id] : f.coords;
+    savePolyFocusCamera();
     geomEdit = { id: f.id, kind: f.kind, coords: geomClone(base), startCoords: geomClone(base), undo: [], selected: null, draft: draft };
-    closePinCard();
+    var detailCard = document.getElementById('pin-card');
+    if (detailCard) detailCard.hidden = true;
+    activePinId = null;
+    clActiveFeatId = null;
     var bar = geomMountBar();
     bar.hidden = false;
     document.body.classList.add('geom-editing');
     geomRenderHandles();
     clRender();
     geomSyncBar();
+    focusPolygon('edit:' + f.id, geomEdit.coords.map(function (c) { return [c[0], c[1]]; }), { pin: f.kind === 'pin', force: true });
   }
   function geomFinish(apply) {
     if (!geomEdit) return;
@@ -6691,6 +6853,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       if (changed) geomStaged[g.id] = geomClone(g.coords); else delete geomStaged[g.id];
     }
     geomEdit = null;
+    cancelPolyFocusPending();
     geomClearHandles();
     var bar = document.getElementById('geom-bar');
     if (bar) bar.hidden = true;
@@ -6700,6 +6863,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     clRender();
     if (draft) {
       clOpenEditor(draft);
+    } else {
+      var finished = clFeatById(g.id);
+      if (finished) openPinCard(finished.id);
+      else endPolygonFocus();
     }
   }
   function geomUndo() {
@@ -7548,7 +7715,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     endPolygonFocusSkipRestore();
     rtRecompute(false, true);
   }
-  function endPolygonFocusSkipRestore() { polyFocusKey = null; polyFocusCam = null; }
+  function endPolygonFocusSkipRestore() { cancelPolyFocusPending(); polyFocusKey = null; polyFocusCam = null; }
   function rtClose(silent) {
     RT.active = false; RT.result = null; RT.dest = null; RT.originOverride = null; RT.resolvedOrigin = null;
     RT.showSteps = false; RT.pickingOrigin = false; rtCloseOriginSheet();
