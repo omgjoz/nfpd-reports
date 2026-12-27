@@ -1481,7 +1481,11 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
   transition: background 120ms ease;
 }
 .td-item:hover { background: rgba(255,255,255,0.11); }
-.td-item.active { background: rgba(59,130,246,0.28); color: #fff; }
+.td-item.active { background: #2563EB; color: #fff; }
+.td-item.active .td-ico, .td-item.active .td-ico svg { color: #fff; stroke: #fff; opacity: 1; }
+.tools-dot { display: none !important; }
+.td-sync-ok { color: #6EE7B7 !important; }
+.td-sync-warn { color: #FCD34D !important; }
 .td-ico { width: 20px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center; opacity: 0.92; }
 .td-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .td-sub { font-size: 11.5px; font-weight: 500; color: rgba(226,232,240,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -8781,7 +8785,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         '<button type="button" class="td-item' + (msOn ? ' active' : '') + '" data-td="measure" role="menuitem"><span class="td-ico">&#128207;</span><span class="td-txt"><span>Measure</span></span>' + (msOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<button type="button" class="td-item' + (pinOn ? ' active' : '') + '" data-td="pins" role="menuitem"><span class="td-ico">&#128205;</span><span class="td-txt"><span>Field Pins &amp; Draw</span></span>' + (pinOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<div class="td-div"></div>' +
-        '<button type="button" class="td-item" data-td="account" role="menuitem"><span class="td-ico">&#128100;</span><span class="td-txt"><span>Account &amp; Sync</span><span class="td-sub">' + esc(syncSubtitle()) + '</span></span></button>';
+        '<button type="button" class="td-item" data-td="account" role="menuitem"><span class="td-ico ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg></span><span class="td-txt"><span>Account &amp; Sync</span><span class="td-sub ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '">' + esc(syncSubtitle()) + '</span></span></button>';
     }
 
     function updateToolsUI() {
@@ -8790,14 +8794,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         var active = expanded || !!mapbookMode || !!measureActive || !!pinDropActive;
         toolsBtn.classList.toggle('tool-on', active);
       }
-      if (toolsDot) {
-        if (!isSignedIn()) {
-          toolsDot.hidden = true;
-        } else {
-          toolsDot.hidden = false;
-          toolsDot.className = 'tools-dot ' + (queue.length || !navigator.onLine ? 'dot-pending' : 'dot-synced');
-        }
-      }
+      if (toolsDot) { toolsDot.hidden = true; }
       if (toolsDrop && !toolsDrop.hidden) renderToolsDropdown();
     }
 
