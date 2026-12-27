@@ -1560,6 +1560,13 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .ap-seg button.sel { background: rgba(59,130,246,0.26); border-color: rgba(96,165,250,0.6); color: #93C5FD; }
 .mapwrap:not(.is-night) .ap-ok { color: #6EE7B7; }
 
+.ap-links { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 4px; font-size: 13px; }
+.ap-link { background: none; border: 0; padding: 3px 4px; color: #93C5FD; font: 500 13px/1.2 system-ui, -apple-system, sans-serif; cursor: pointer; }
+.ap-link:hover { text-decoration: underline; }
+.ap-link-muted { display: block; margin: 6px auto 0; background: none; border: 0; padding: 4px 6px; color: rgba(203,213,225,0.72); font: 400 13px/1.2 system-ui, -apple-system, sans-serif; cursor: pointer; }
+.ap-link-muted:hover { color: #F8FAFC; }
+.ap-footer { text-align: center; font-size: 11.5px; color: rgba(148,163,184,0.78); margin-top: 14px; }
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -8796,7 +8803,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 
     function renderAccountPanel() {
       if (!accPanel || accPanel.hidden) return;
-      var h = '<div class="ap-head"><h3>Account &amp; Sync<span class="ap-ver">v' + ATLAS_VERSION + '</span></h3><button type="button" class="ap-x" id="ap-close" aria-label="Close">&times;</button></div>';
+      var h = '<div class="ap-head"><h3>Account &amp; Sync</h3><button type="button" class="ap-x" id="ap-close" aria-label="Close">&times;</button></div>';
       if (syncError) h += '<div class="ap-err">' + esc(syncError) + '</div>';
       if (syncNotice) h += '<div class="ap-ok">' + esc(syncNotice) + '</div>';
 
@@ -8804,21 +8811,30 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         if (!isConfigured()) {
           h += '<div class="ap-warn">Sync server not configured yet. All offline maps, routing, and local Field Pins work 100% offline.</div>';
         }
-        h += '<div class="ap-seg" role="tablist"><button type="button" id="ap-mode-pwd" class="' + (authMode === 'password' ? 'sel' : '') + '">Password</button><button type="button" id="ap-mode-otp" class="' + (authMode === 'otp' ? 'sel' : '') + '">Email Code</button></div>';
-        h += '<p class="ap-note">' + (authMode === 'password' ? 'Sign in with your email and password to sync Personal layers and share Team &amp; Incident layers with your district.' : 'Sign in with a 6-digit email code to sync Personal layers and share Team &amp; Incident layers with your district.') + '</p>';
-        h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="username"></label>';
         if (authMode === 'password') {
+          h += '<p class="ap-note">Sync personal, team, and incident layers.</p>';
+          h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="username"></label>';
           h += '<label class="ap-field">Password<input type="password" id="ap-pass" placeholder="Password" autocomplete="current-password"></label>';
           h += '<button type="button" class="ap-btn ap-btn-green" id="ap-signin"' + (!isConfigured() ? ' disabled' : '') + '>Sign In</button>';
-          h += '<button type="button" class="ap-btn ap-btn-blue" id="ap-signup"' + (!isConfigured() ? ' disabled' : '') + '>Create Account</button>';
+          h += '<div class="ap-links"><button type="button" class="ap-link" id="ap-mode-create">Create Account</button><span style="opacity:0.45">&middot;</span><button type="button" class="ap-link" id="ap-mode-otp">Use email code</button></div>';
+        } else if (authMode === 'create') {
+          h += '<p class="ap-note">Create your Wildfire Atlas account.</p>';
+          h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="username"></label>';
+          h += '<label class="ap-field">Password (8+ characters)<input type="password" id="ap-pass" placeholder="Password (8+ characters)" autocomplete="new-password"></label>';
+          h += '<label class="ap-field">Confirm Password<input type="password" id="ap-pass2" placeholder="Confirm Password" autocomplete="new-password"></label>';
+          h += '<button type="button" class="ap-btn ap-btn-green" id="ap-signup"' + (!isConfigured() ? ' disabled' : '') + '>Create Account</button>';
+          h += '<div class="ap-links"><button type="button" class="ap-link" id="ap-mode-pwd">Already have an account? Sign In</button></div>';
         } else {
+          h += '<p class="ap-note">Sign in with a 6-digit email code.</p>';
+          h += '<label class="ap-field">Email<input type="email" id="ap-email" value="' + esc(otpEmail) + '" placeholder="you@department.org" autocomplete="email"></label>';
           h += '<button type="button" class="ap-btn ap-btn-blue" id="ap-send"' + (!isConfigured() ? ' disabled' : '') + '>Send 6-Digit Code</button>';
           if (otpSent) {
             h += '<label class="ap-field">6-Digit Code<input type="text" id="ap-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></label>';
             h += '<button type="button" class="ap-btn ap-btn-green" id="ap-verify">Verify &amp; Sign In</button>';
           }
+          h += '<div class="ap-links"><button type="button" class="ap-link" id="ap-mode-pwd">Use password instead</button></div>';
         }
-        h += '<button type="button" class="ap-btn ap-btn-ghost" id="ap-offline" style="margin-top:4px">Continue Offline</button>';
+        h += '<button type="button" class="ap-link-muted" id="ap-offline">Continue offline</button>';
       } else {
         var ms = getMemberships();
         h += '<div class="ap-card"><div class="ap-user-name">' + esc(displayName()) + '</div><div class="ap-user-email">' + esc(session.user.email || '') + '</div>';
@@ -8864,16 +8880,32 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         }
         h += '<button type="button" class="ap-btn ap-btn-red" id="ap-signout">Sign Out</button>';
       }
+      h += '<div class="ap-footer">Wildfire Atlas v' + ATLAS_VERSION + ' &middot; IamIT, LLC</div>';
       accPanel.innerHTML = h;
 
       var cl = document.getElementById('ap-close'); if (cl) cl.onclick = closeAccountPanel;
       var off = document.getElementById('ap-offline'); if (off) off.onclick = closeAccountPanel;
-      var mp = document.getElementById('ap-mode-pwd'); if (mp) mp.onclick = function () { authMode = 'password'; syncError = ''; renderAccountPanel(); };
-      var mo = document.getElementById('ap-mode-otp'); if (mo) mo.onclick = function () { authMode = 'otp'; syncError = ''; renderAccountPanel(); };
+      var mp = document.getElementById('ap-mode-pwd'); if (mp) mp.onclick = function () { authMode = 'password'; syncError = ''; syncNotice = ''; renderAccountPanel(); };
+      var mc = document.getElementById('ap-mode-create'); if (mc) mc.onclick = function () { authMode = 'create'; syncError = ''; syncNotice = ''; renderAccountPanel(); };
+      var mo = document.getElementById('ap-mode-otp'); if (mo) mo.onclick = function () { authMode = 'otp'; syncError = ''; syncNotice = ''; renderAccountPanel(); };
       var si = document.getElementById('ap-signin');
-      if (si) si.onclick = function () { var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass'); if (em && pw && em.value.trim() && pw.value) signInWithPassword(em.value, pw.value); };
+      if (si) si.onclick = function () {
+        var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass');
+        var ev = em ? em.value.trim() : '', pv = pw ? pw.value : '';
+        if (!ev) { syncError = 'Enter your email address.'; renderAccountPanel(); return; }
+        if (!pv) { syncError = 'Enter your password.'; renderAccountPanel(); return; }
+        signInWithPassword(ev, pv);
+      };
       var su = document.getElementById('ap-signup');
-      if (su) su.onclick = function () { var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass'); if (em && pw && em.value.trim() && pw.value.length >= 6) signUpWithPassword(em.value, pw.value); else { syncError = 'Password must be at least 6 characters'; renderAccountPanel(); } };
+      if (su) su.onclick = function () {
+        var em = document.getElementById('ap-email'), pw = document.getElementById('ap-pass'), pw2 = document.getElementById('ap-pass2');
+        var ev = em ? em.value.trim() : '', pv = pw ? pw.value : '', pv2 = pw2 ? pw2.value : '';
+        otpEmail = ev;
+        if (!ev) { syncError = 'Enter your email address.'; renderAccountPanel(); return; }
+        if (pv.length < 8) { syncError = 'Password must be at least 8 characters.'; renderAccountPanel(); return; }
+        if (pv !== pv2) { syncError = 'Passwords do not match.'; renderAccountPanel(); return; }
+        signUpWithPassword(ev, pv);
+      };
       var snd = document.getElementById('ap-send');
       if (snd) snd.onclick = function () { var em = document.getElementById('ap-email'); if (em && em.value.trim()) sendOtp(em.value); };
       var ver = document.getElementById('ap-verify');
