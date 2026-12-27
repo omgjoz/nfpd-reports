@@ -1396,6 +1396,22 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .field-pin.fp-pin .fp-shape{transform-origin:50% 100%}
 .field-pin:not(.fp-pin) .fp-lbl{top:calc(100% + 1px + (var(--fp-scale,1) - 1) * 15px)}
 
+/* Uniform color-swatch hairlines and single-outline shape picker icons. */
+.cl-editor .cl-swatches .cl-sw{
+  --picker-swatch-ring:rgba(255,255,255,0.22);
+  border:1px solid var(--picker-swatch-ring);
+}
+.cl-editor .cl-swatches .cl-sw.sel{
+  border:2px solid #fff;
+  box-shadow:inset 0 0 0 1px var(--picker-swatch-ring),0 0 0 2px rgba(10,132,255,0.95),0 1px 2px rgba(0,0,0,.3);
+}
+.cl-editor .cl-shapes .cl-shp .cl-picker-shape{stroke:rgba(255,255,255,0.72)}
+.cl-editor .cl-shapes .cl-shp .cl-picker-shape.cl-picker-white{stroke:rgb(115,120,128)}
+/* The web editor remains a dark smoked-glass panel over both light and night maps. */
+.mapwrap:not(.is-night) .cl-editor .cl-swatches .cl-sw{--picker-swatch-ring:rgba(255,255,255,0.22)}
+.mapwrap:not(.is-night) .cl-editor .cl-shapes .cl-shp .cl-picker-shape{stroke:rgba(255,255,255,0.72)}
+.mapwrap:not(.is-night) .cl-editor .cl-shapes .cl-shp .cl-picker-shape.cl-picker-white{stroke:rgb(115,120,128)}
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -6289,14 +6305,12 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     shape = clNormShape(shape);
     var isPin = shape === 'pin';
     var b = CL_PICKER_BOUNDS[shape];
-    var scale = (24 - 3.4) * b[4] / Math.max(b[2], b[3]);
+    var scale = (24 - 1.2) * b[4] / Math.max(b[2], b[3]);
     var tx = 12 - b[0] * scale, ty = 12 - b[1] * scale;
-    var join = 'stroke-linejoin="round" stroke-linecap="round" fill="none"';
+    var whiteFill = String(color).toUpperCase() === '#F8FAFC';
     var svg = '<svg width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
       '<g transform="translate(' + tx.toFixed(4) + ' ' + ty.toFixed(4) + ') scale(' + scale.toFixed(5) + ')">' +
-      clShapeGeom(shape, join + ' stroke="rgba(10,20,32,0.55)" stroke-width="' + (3.4 / scale).toFixed(4) + '"') +
-      clShapeGeom(shape, join + ' stroke="#FFFFFF" stroke-width="' + (2.0 / scale).toFixed(4) + '"') +
-      clShapeGeom(shape, 'fill="' + color + '"');
+      clShapeGeom(shape, 'class="cl-picker-shape' + (whiteFill ? ' cl-picker-white' : '') + '" fill="' + color + '" stroke-linejoin="round" stroke-linecap="round" stroke-width="' + (1.2 / scale).toFixed(4) + '"');
     if (isPin) {
       var white = String(color).toUpperCase() === '#F8FAFC';
       svg += '<circle cx="15" cy="14.4" r="4.6" fill="' + (white ? '#334155' : '#FFFFFF') + '"/>';
