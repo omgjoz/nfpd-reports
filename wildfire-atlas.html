@@ -4569,11 +4569,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     watchId = navigator.geolocation.watchPosition(function (pos) {
       lastPos = pos;
       updateGpsDot(pos);
+      rtGPSFixArrived();
       if (!followPaused && map) {
         map.easeTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: Math.max(map.getZoom(), 15), duration: 400 });
       }
       if (locMode === 2) updateHeadingUp();
     }, function (err) {
+      rtGPSFailed(err);
       gpsMsg('Location unavailable: ' + (err && err.message ? err.message : 'permission denied'));
       stopLocation();
     }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
@@ -6806,6 +6808,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   function rtClose(silent) {
     RT.active = false; RT.result = null; RT.dest = null; RT.originOverride = null; RT.resolvedOrigin = null;
     RT.showSteps = false; RT.pickingOrigin = false; rtCloseOriginSheet();
+    rtCancelGPSWait();
     rtDraw();
     var card = document.getElementById('route-card'); if (card) card.hidden = true;
     rtRenderPickBanner();
@@ -6820,13 +6823,53 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     RT.pickingOrigin = false; rtRenderPickBanner();
     rtRecompute(true, true);
   }
+  function rtCancelGPSWait() {
+    RT.awaitingGPS = false;
+    if (RT.gpsWaitTimer) { clearTimeout(RT.gpsWaitTimer); RT.gpsWaitTimer = null; }
+  }
+  // Current Location picked while GPS is off: turn location on (same path as the locate button),
+  // close the sheet, show "Locating...", and route from GPS when the first fix arrives.
+  function rtEnableLocationForOrigin() {
+    rtCloseOriginSheet();
+    if (!navigator.geolocation) { rtToast('Location is not supported in this browser. Route unchanged.'); return; }
+    RT.awaitingGPS = true;
+    if (watchId == null) {
+      followPaused = false;
+      setLocMode(1);
+      startWatch();
+    }
+    rtRenderCard();
+    if (RT.gpsWaitTimer) clearTimeout(RT.gpsWaitTimer);
+    RT.gpsWaitTimer = setTimeout(function () {
+      if (!RT.awaitingGPS) return;
+      RT.awaitingGPS = false; RT.gpsWaitTimer = null;
+      rtRenderCard();
+      rtToast("Couldn't get your location. Route unchanged.");
+    }, 30000);
+  }
+  function rtGPSFixArrived() {
+    if (!RT.awaitingGPS || !rtGps()) return;
+    rtCancelGPSWait();
+    if (!RT.active) { rtRenderCard(); return; }
+    RT.originOverride = { kind: 'gps' };
+    rtRecompute(true, true);
+  }
+  function rtGPSFailed(err) {
+    if (!RT.awaitingGPS) return;
+    rtCancelGPSWait();
+    rtRenderCard();
+    rtToast(err && err.code === 1 ? 'Location permission denied. Route unchanged.' : "Couldn't get your location. Route unchanged.");
+  }
+
   function rtSetOrigin(o) {
+    rtCancelGPSWait();
     RT.originOverride = o;
     RT.pickingOrigin = false;
     rtCloseOriginSheet(); rtRenderPickBanner();
     rtRecompute(true, true);
   }
   function rtOriginLabel() {
+    if (RT.awaitingGPS) return 'Locating...';
     var s = RT.result ? RT.result.originLabel : '';
     return s.indexOf('From ') === 0 ? s.slice(5) : s;
   }
@@ -6941,7 +6984,10 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       });
       return;
     }
-    list.appendChild(rtRow('\u25ce', 'Current Location', rtGps() ? null : 'Location off', function () { rtSetOrigin({ kind: 'gps' }); }));
+    list.appendChild(rtRow('\u25ce', 'Current Location', rtGps() ? null : 'Turn on location', function () {
+      if (!rtGps()) { rtEnableLocationForOrigin(); return; }
+      rtSetOrigin({ kind: 'gps' });
+    }));
     list.appendChild(rtRow('\ud83d\udc46', 'Tap on Map', 'Choose any point on the map', function () {
       rtCloseOriginSheet(); RT.pickingOrigin = true; rtRenderPickBanner();
     }));
