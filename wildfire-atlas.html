@@ -1321,6 +1321,70 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .cl-editor .cl-shapes .cl-shp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;margin:0;line-height:0}
 .cl-editor .cl-shapes .cl-shp svg{display:block;flex:0 0 auto;width:24px;height:24px;max-width:100%;margin:0;padding:0;vertical-align:middle;overflow:hidden}
 
+/* Soft tinted Apple Maps-style action capsules */
+.cl-editor .cl-geom-btn{
+  position:relative;box-sizing:border-box;margin-top:12px;width:100%;height:48px;min-height:48px;
+  padding:0 48px;border:0!important;border-radius:999px!important;
+  background:rgba(10,132,255,0.18)!important;color:#0A84FF!important;
+  font:inherit;font-size:16px;font-weight:600;line-height:1;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  box-shadow:none;cursor:pointer;transition:background-color .15s ease,opacity .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.cl-editor .cl-geom-btn .cl-geom-ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;pointer-events:none}
+.cl-editor .cl-ed-head .cl-ed-savepill,
+.measure-card .mc-btn.mc-save,
+.geom-bar .geom-btn.geom-done{
+  background:rgba(48,209,88,0.20)!important;color:#30D158!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  font-weight:600;justify-content:center;align-items:center;
+  transition:background-color .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent;
+}
+.measure-card .mc-btn#measure-clear,
+.geom-bar .geom-btn#geom-remove,
+.measure-card .mc-seg button[data-measure-mode="area"].sel{
+  background:rgba(255,69,58,0.18)!important;color:#FF6961!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  font-weight:600;transition:background-color .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent;
+}
+.measure-card .mc-seg button.sel:not([data-measure-mode="area"]){
+  background:rgba(10,132,255,0.18)!important;color:#0A84FF!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;font-weight:600;
+}
+.geom-bar .geom-btn{border-radius:999px}
+@media(hover:hover){
+  .cl-editor .cl-geom-btn:hover:not(:disabled),
+  .measure-card .mc-seg button.sel:not([data-measure-mode="area"]):hover{background:rgba(10,132,255,0.26)!important}
+  .cl-editor .cl-ed-head .cl-ed-savepill:hover:not(:disabled),
+  .measure-card .mc-btn.mc-save:hover:not(:disabled),
+  .geom-bar .geom-btn.geom-done:hover:not(:disabled){background:rgba(48,209,88,0.28)!important;background-image:none!important;box-shadow:none!important}
+  .measure-card .mc-btn#measure-clear:hover:not(:disabled),
+  .geom-bar .geom-btn#geom-remove:hover:not(:disabled),
+  .measure-card .mc-seg button[data-measure-mode="area"].sel:hover{background:rgba(255,69,58,0.26)!important;background-image:none!important;box-shadow:none!important}
+}
+.cl-editor .cl-geom-btn:active,
+.cl-editor .cl-ed-head .cl-ed-savepill:active,
+.measure-card .mc-btn.mc-save:active,
+.measure-card .mc-btn#measure-clear:active,
+.geom-bar .geom-btn.geom-done:active,
+.geom-bar .geom-btn#geom-remove:active{opacity:.72}
+.cl-editor .cl-ed-head .cl-ed-savepill:disabled,
+.cl-editor .cl-geom-btn:disabled,
+.measure-card .mc-btn.mc-save:disabled,
+.measure-card .mc-btn#measure-clear:disabled,
+.geom-bar .geom-btn.geom-done:disabled,
+.geom-bar .geom-btn#geom-remove:disabled{opacity:.4;cursor:default}
+.cl-editor .cl-geom-btn:focus-visible,
+.cl-editor .cl-ed-head .cl-ed-savepill:focus-visible,
+.measure-card .mc-btn.mc-save:focus-visible,
+.measure-card .mc-btn#measure-clear:focus-visible,
+.geom-bar .geom-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Gentle zoom scaling. Transform only the inner icon so MapLibre keeps the marker anchor. */
+.field-pin .fp-shape{transform:scale(var(--fp-scale,1));transform-origin:50% 50%}
+.field-pin.fp-pin .fp-shape{transform-origin:50% 100%}
+.field-pin:not(.fp-pin) .fp-lbl{top:calc(100% + 1px + (var(--fp-scale,1) - 1) * 15px)}
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -6266,6 +6330,19 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     return f.color || '#EF4444';
   }
 
+  function clPinZoomScale(z) {
+    if (z <= 12) return 0.65;
+    if (z <= 14) return 0.65 + (z - 12) / 2 * (0.82 - 0.65);
+    if (z <= 16) return 0.82 + (z - 14) / 2 * (1 - 0.82);
+    if (z <= 18) return 1 + (z - 16) / 2 * (1.12 - 1);
+    return 1.12;
+  }
+  var clPinZoomMap = null;
+  function clUpdatePinZoomScale() {
+    if (!map) return;
+    map.getContainer().style.setProperty('--fp-scale', clPinZoomScale(map.getZoom()).toFixed(4));
+  }
+
   makePinMarker = function (pin) {
     var f = clFeatById(pin.id) || pin;
     var shape = clDisplayShape(f);
@@ -6278,6 +6355,11 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     el.setAttribute('aria-label', 'Field pin ' + (f.title || 'Field Pin'));
     el.innerHTML = clShapeMarkerSvg(shape, clDisplayColor(f)) + (f.title ? '<span class="fp-lbl">' + esc(f.title) + '</span>' : '');
     el.addEventListener('click', function (ev) { ev.stopPropagation(); if (!suppressNextToolClick && !geomEdit) openPinCard(f.id); });
+    if (clPinZoomMap !== map) {
+      clPinZoomMap = map;
+      map.on('zoom', clUpdatePinZoomScale);
+      clUpdatePinZoomScale();
+    }
     var mk = new maplibregl.Marker({ element: el, anchor: shape === 'pin' ? 'bottom' : 'center' }).setLngLat([coords[0][0], coords[0][1]]).addTo(map);
     pinMarkers[f.id] = mk;
   };
@@ -6635,7 +6717,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!geomEdit || geomEdit.kind !== 'pin') return false;
     var f = clFeatById(geomEdit.id);
     var sp = map.project(geomEdit.coords[0]);
-    var dy = (f && clDisplayShape(f) === 'pin') ? 14 : 0; // teardrop body sits above its tip
+    var dy = (f && clDisplayShape(f) === 'pin') ? 14 * clPinZoomScale(map.getZoom()) : 0; // teardrop body sits above its tip
     return Math.hypot(sp.x - pt.x, sp.y - dy - pt.y) <= tol + dy;
   }
   function geomInsertAt(m) {
