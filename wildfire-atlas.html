@@ -1760,6 +1760,58 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
  .drawer .base-layer-body,.drawer .base-layer-chevron{transition:none}
 }
 
+/* Build 11: 9 color swatches (Black ring), Line Style row, Measure & Drop Pin chips, Basic|NWCG toggle, expandable layer items & rename */
+.cl-swatches{gap:5px}
+.cl-sw{width:24px;height:24px}
+.cl-sw.is-black{border-color:rgba(255,255,255,0.72)!important;box-shadow:0 0 0 1px rgba(255,255,255,0.35)}
+.cl-ls-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.cl-ls-wrap .cl-select{flex:1;min-width:0}
+.ls-prev-svg{flex:none;display:block}
+.cl-shape-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.cl-shape-seg{display:inline-flex;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:2px;gap:2px}
+.cl-shape-tab{border:0;background:transparent;color:rgba(226,232,240,0.78);font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;cursor:pointer;line-height:1.2}
+.cl-shape-tab.sel{background:#0A84FF;color:#FFFFFF}
+.mc-row3{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+.bar-chip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.1);color:#F8FAFC;font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.bar-chip:hover{background:rgba(255,255,255,0.18)}
+.bar-chip svg{flex:none}
+.bar-chip-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bar-chip-caret{opacity:0.7;font-size:10px;flex:none}
+.mc-layer-chip{flex:1 1 0;max-width:56%}
+.mc-style-chip{flex:0 1 auto}
+.droppin-bar{display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px)}
+.droppin-bar .dp-title{font-weight:700;white-space:nowrap}
+.droppin-bar .dp-layer-chip{flex:0 1 auto;max-width:200px}
+.cl-chip-pop{position:absolute;z-index:1200;min-width:180px;max-width:260px;max-height:240px;overflow-y:auto;background:rgba(15,23,42,0.96);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:5px;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:2px}
+.cl-chip-opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#F8FAFC;font-size:13px;font-weight:500;padding:7px 9px;border-radius:8px;cursor:pointer}
+.cl-chip-opt:hover{background:rgba(255,255,255,0.1)}
+.cl-chip-opt.sel{background:rgba(10,132,255,0.22);color:#FFFFFF;font-weight:600}
+.cl-chip-opt.accent{color:#60A5FA;font-weight:600}
+.cl-chip-opt-ico{flex:none;display:inline-flex;align-items:center}
+.cl-chip-opt-lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-chip-opt-chk{color:#60A5FA;font-weight:700;flex:none}
+.cl-name-btn{flex:1;min-width:0;border:0;background:transparent;color:inherit;text-align:left;padding:2px 0;cursor:pointer;display:flex;align-items:center;font:inherit}
+.cl-name-btn:hover .cl-name{text-decoration:underline}
+.cl-cnt-pill{border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.12);color:inherit;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
+.cl-cnt-pill.is-open{background:rgba(10,132,255,0.18);border-color:rgba(10,132,255,0.45)}
+.cl-rename-row{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.cl-rename-inp{flex:1;min-width:0;padding:4px 7px;border-radius:6px;border:1px solid rgba(10,132,255,0.6);background:rgba(15,23,42,0.85);color:#fff;font-size:13px}
+.cl-items-box{margin:4px 0 6px 22px;padding:6px 8px;border-left:2px solid rgba(148,163,184,0.28);display:flex;flex-direction:column;gap:4px}
+.cl-items-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.cl-mini-btn{border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:inherit;font-size:11px;font-weight:600;padding:3px 8px;border-radius:7px;cursor:pointer}
+.cl-mini-btn.active{background:#0A84FF;border-color:#0A84FF;color:#fff}
+.cl-mini-btn.danger{background:rgba(239,68,68,0.16);border-color:rgba(239,68,68,0.45);color:#FCA5A5}
+.cl-items-locked{font-size:11px;opacity:0.65}
+.cl-move-sel{font-size:11px;font-weight:600;padding:3px 6px;border-radius:7px;border:1px solid rgba(10,132,255,0.5);background:rgba(15,23,42,0.9);color:#fff;max-width:165px}
+.cl-item-row{display:flex;align-items:center;gap:6px;border-radius:7px;padding:2px 4px}
+.cl-item-row:hover{background:rgba(148,163,184,0.12)}
+.cl-item-row.sel{background:rgba(10,132,255,0.18)}
+.cl-item-btn{flex:1;min-width:0;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:7px;text-align:left;padding:3px 2px;cursor:pointer;font-size:12.5px}
+.cl-item-dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,0.35)}
+.cl-item-dot.is-black{border-color:rgba(255,255,255,0.8)}
+.cl-item-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.cl-item-meta{font-size:11px;opacity:0.68;white-space:nowrap;flex:none}
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -1990,7 +2042,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.1.1';
-  var ATLAS_BUILD = '10';
+  var ATLAS_BUILD = '11';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -2073,7 +2125,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       nightPaint: { color: '#F06868', width: 2.5, opacity: 0.9, dash: [4, 2.5] },
       swatch: '<svg width="28" height="18"><rect x="2" y="3" width="24" height="12" fill="none" stroke="#FF0000" stroke-width="2" stroke-dasharray="6,4"/></svg>',
       title: function (p) { return p.CODE ? 'Zone ' + p.CODE : 'Boulder County Evac. Zone'; } },
-    { id: 'evac_gilpin', key: 'evac_gilpin', group: 'Boundaries and grids', name: 'Gilpin County Evac. Zones', kind: 'polygon', on: false, labels: 'gilpin',
+    { id: 'evac_gilpin', key: 'evac_gilpin', group: 'Boundaries and grids', name: 'Gilpin County Evac. Zones', kind: 'polygon', on: true, labels: 'gilpin',
       dayPaint: { color: '#C000C0', width: 2.5, opacity: 0.9, dash: [4, 2.5] },
       nightPaint: { color: '#D870D8', width: 2.5, opacity: 0.9, dash: [4, 2.5] },
       swatch: '<svg width="28" height="18"><rect x="2" y="3" width="24" height="12" fill="none" stroke="#C000C0" stroke-width="2" stroke-dasharray="6,4"/></svg>',
@@ -5925,44 +5977,55 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!map.getSource('nfpd-measure')) {
       map.addSource('nfpd-measure', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'nfpd-measure-area-fill', type: 'fill', source: 'nfpd-measure', filter: ['==', '$type', 'Polygon'],
-        paint: { 'fill-color': '#EF4444', 'fill-opacity': 0.22 } });
-      map.addLayer({ id: 'nfpd-measure-area-line', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['==', 'measureArea', true]],
-        layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#EF4444', 'line-width': 3 } });
-      // Solid bright cyan Measure Line over a subtle dark casing so it pops on Day Topo, Satellite and Night
+        paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.22] } });
       map.addLayer({ id: 'nfpd-measure-line-casing', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['!=', 'measureArea', true]],
+        filter: ['==', '$type', 'LineString'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#0A1420', 'line-width': 5.5, 'line-opacity': 0.6 } });
+        paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.72 } });
       map.addLayer({ id: 'nfpd-measure-line', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['!=', 'measureArea', true]],
+        filter: ['all', ['==', '$type', 'LineString'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#00E5FF', 'line-width': 3.5 } });
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5 } });
+      map.addLayer({ id: 'nfpd-measure-line-dashed', type: 'line', source: 'nfpd-measure',
+        filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5, 'line-dasharray': [4, 2.5] } });
+      map.addLayer({ id: 'nfpd-measure-line-dotted', type: 'line', source: 'nfpd-measure',
+        filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.6, 'line-dasharray': [0.5, 2.2] } });
+      map.addLayer({ id: 'nfpd-measure-line-sym', type: 'symbol', source: 'nfpd-measure',
+        filter: ['all', ['==', '$type', 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
       // Midpoint dots (insert a vertex mid-segment), drawn just below the real vertices
       map.addLayer({ id: 'nfpd-measure-midpoints', type: 'circle', source: 'nfpd-measure',
         filter: ['all', ['==', '$type', 'Point'], ['==', 'measureMidpoint', true]],
-        paint: { 'circle-radius': 4, 'circle-color': ['case', ['==', ['get', 'measureArea'], true], '#EF4444', '#00E5FF'], 'circle-opacity': 0.55,
+        paint: { 'circle-radius': 4, 'circle-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'circle-opacity': 0.6,
           'circle-stroke-color': '#FFFFFF', 'circle-stroke-opacity': 0.85, 'circle-stroke-width': 1.4 } });
       map.addLayer({ id: 'nfpd-measure-points', type: 'circle', source: 'nfpd-measure', filter: ['all', ['==', '$type', 'Point'], ['!=', 'measureMidpoint', true]],
-        paint: { 'circle-radius': 6, 'circle-color': ['case', ['==', ['get', 'measureArea'], true], '#EF4444', '#00E5FF'], 'circle-stroke-color': '#051633', 'circle-stroke-width': 2 } });
+        paint: { 'circle-radius': 6, 'circle-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } });
     }
   }
 
   function renderMeasure() {
     ensureToolLayers();
     var feats = [], area = measureMode === 'area';
+    var col = clMeasureDrawColor();
+    var ls = clNormLineStyle(measureLineStyle);
+    var lsIcon = clEnsureLineStyleSprite(ls, col);
     if (area && measurePts.length >= 3) {
       var ring = measurePts.concat([measurePts[0]]);
-      feats.push({ type: 'Feature', properties: { measureArea: true }, geometry: { type: 'Polygon', coordinates: [ring] } });
-      feats.push({ type: 'Feature', properties: { measureArea: true }, geometry: { type: 'LineString', coordinates: ring } });
+      feats.push({ type: 'Feature', properties: { measureArea: true, color: col, lineStyle: ls, lsIcon: lsIcon }, geometry: { type: 'Polygon', coordinates: [ring] } });
+      feats.push({ type: 'Feature', properties: { measureArea: true, color: col, lineStyle: ls, lsIcon: lsIcon }, geometry: { type: 'LineString', coordinates: ring } });
     } else if (measurePts.length >= 2) {
-      feats.push({ type: 'Feature', properties: { measureArea: area }, geometry: { type: 'LineString', coordinates: measurePts.slice() } });
+      feats.push({ type: 'Feature', properties: { measureArea: area, color: col, lineStyle: ls, lsIcon: lsIcon }, geometry: { type: 'LineString', coordinates: measurePts.slice() } });
     }
-    measurePts.forEach(function (p) { feats.push({ type: 'Feature', properties: { measureArea: area }, geometry: { type: 'Point', coordinates: p } }); });
+    measurePts.forEach(function (p) { feats.push({ type: 'Feature', properties: { measureArea: area, color: col }, geometry: { type: 'Point', coordinates: p } }); });
     measureMidpoints().forEach(function (m) {
-      feats.push({ type: 'Feature', properties: { measureMidpoint: true, measureArea: area, insertIndex: m.insertIndex }, geometry: { type: 'Point', coordinates: m.coord } });
+      feats.push({ type: 'Feature', properties: { measureMidpoint: true, measureArea: area, color: col, insertIndex: m.insertIndex }, geometry: { type: 'Point', coordinates: m.coord } });
     });
     map.getSource('nfpd-measure').setData({ type: 'FeatureCollection', features: feats });
+    clRefreshBarChips();
 
     var main = document.getElementById('measure-main'), sub = document.getElementById('measure-sub');
     if (!main) return;
@@ -6005,7 +6068,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     renderDropPinBar();
   }
 
-  // 1.1.1: compact Drop Pin bottom bar with the frosted circular X (matches Measure).
+  // 1.1.1 (11): compact single-row Drop Pin bottom bar with active layer chip + circular X.
   function renderDropPinBar() {
     var bar = document.getElementById('droppin-bar');
     if (!bar) {
@@ -6013,12 +6076,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       bar = document.createElement('div');
       bar.id = 'droppin-bar'; bar.className = 'tool-card droppin-bar';
       bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Drop Pin');
-      bar.innerHTML = '<span class="dp-ico" aria-hidden="true">&#128205;</span><span class="dp-title">Drop Pin</span>' +
+      bar.innerHTML = '<span class="dp-title">Drop Pin</span>' +
+        '<button type="button" class="bar-chip dp-layer-chip" id="dp-layer-chip" aria-label="Active layer">' + CL_STACKED_LAYERS_SVG + '<span class="bar-chip-txt" id="dp-layer-name"></span><span class="bar-chip-caret">&#9662;</span></button>' +
         '<button type="button" class="mc-btn mc-x" id="droppin-close" aria-label="Close Drop Pin" title="Close Drop Pin">&times;</button>';
       (document.getElementById('mapwrap') || document.body).appendChild(bar);
       document.getElementById('droppin-close').addEventListener('click', function () { setPinDropActive(false); });
+      document.getElementById('dp-layer-chip').addEventListener('click', function () { clOpenLayerChipMenu(this); });
     }
     bar.hidden = !pinDropActive;
+    if (pinDropActive) clRefreshBarChips();
   }
 
   function loadPins() {
@@ -6150,11 +6216,217 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   var CL_KEY = 'nfpd_atlas_custom_v1';
   var CL_COLORS = [
     ['Red', '#EF4444'], ['Orange', '#F97316'], ['Yellow', '#EAB308'], ['Green', '#22C55E'],
-    ['Cyan', '#06B6D4'], ['Blue', '#3B82F6'], ['Purple', '#A855F7'], ['White', '#F8FAFC']
+    ['Cyan', '#06B6D4'], ['Blue', '#3B82F6'], ['Purple', '#A855F7'], ['White', '#F8FAFC'],
+    ['Black', '#141414']
   ];
+  var CL_LINE_STYLES = [
+    ['solid', 'Solid'],
+    ['dashed', 'Dashed'],
+    ['dotted', 'Dotted'],
+    ['fire_edge', 'Fire Edge'],
+    ['dozer_line', 'Dozer Line'],
+    ['hand_line', 'Hand Line']
+  ];
+  function clNormLineStyle(s) {
+    var v = String(s || 'solid').toLowerCase();
+    for (var i = 0; i < CL_LINE_STYLES.length; i++) if (CL_LINE_STYLES[i][0] === v) return v;
+    return 'solid';
+  }
+  function clLineStyleLabel(s) {
+    var v = clNormLineStyle(s);
+    for (var i = 0; i < CL_LINE_STYLES.length; i++) if (CL_LINE_STYLES[i][0] === v) return CL_LINE_STYLES[i][1];
+    return 'Solid';
+  }
+  function clLineStyleDefaultColor(s) {
+    var v = clNormLineStyle(s);
+    if (v === 'fire_edge') return '#EF4444';
+    if (v === 'dozer_line' || v === 'hand_line') return '#141414';
+    return null;
+  }
+  function clLineStylePreviewSvg(style, color) {
+    var st = clNormLineStyle(style);
+    var c = color || '#06B6D4';
+    var halo = c.toUpperCase() === '#141414' ? '#F8FAFC' : 'none';
+    var base = '';
+    if (halo !== 'none') base += '<line x1="2" y1="9" x2="34" y2="9" stroke="' + halo + '" stroke-width="4.4" stroke-linecap="round"/>';
+    if (st === 'dashed') {
+      base += '<line x1="2" y1="9" x2="34" y2="9" stroke="' + c + '" stroke-width="2.4" stroke-dasharray="6,4" stroke-linecap="round"/>';
+    } else if (st === 'dotted') {
+      base += '<line x1="2" y1="9" x2="34" y2="9" stroke="' + c + '" stroke-width="2.6" stroke-dasharray="1.5,4.2" stroke-linecap="round"/>';
+    } else {
+      base += '<line x1="2" y1="9" x2="34" y2="9" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+    if (st === 'fire_edge') {
+      base += '<path d="M7 9v-5M15 9v-5M23 9v-5M31 9v-5" stroke="' + c + '" stroke-width="2" stroke-linecap="round"/>';
+    } else if (st === 'dozer_line') {
+      var xs = [8, 18, 28];
+      xs.forEach(function (x) {
+        if (halo !== 'none') base += '<path d="M' + (x-3) + ' 5.5L' + (x+3) + ' 12.5M' + (x+3) + ' 5.5L' + (x-3) + ' 12.5" stroke="' + halo + '" stroke-width="3.4" stroke-linecap="round"/>';
+        base += '<path d="M' + (x-3) + ' 5.5L' + (x+3) + ' 12.5M' + (x+3) + ' 5.5L' + (x-3) + ' 12.5" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round"/>';
+      });
+    } else if (st === 'hand_line') {
+      var hs = [8, 18, 28];
+      hs.forEach(function (x) {
+        if (halo !== 'none') base += '<path d="M' + (x-2.6) + ' 5v8M' + (x+2.6) + ' 5v8M' + (x-2.6) + ' 9h5.2" stroke="' + halo + '" stroke-width="3.4" stroke-linecap="round"/>';
+        base += '<path d="M' + (x-2.6) + ' 5v8M' + (x+2.6) + ' 5v8M' + (x-2.6) + ' 9h5.2" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round"/>';
+      });
+    }
+    return '<svg class="ls-prev-svg" width="36" height="18" viewBox="0 0 36 18" aria-hidden="true">' + base + '</svg>';
+  }
+  function clEnsureLineStyleSprite(style, color) {
+    var st = clNormLineStyle(style);
+    if (st !== 'fire_edge' && st !== 'dozer_line' && st !== 'hand_line') return '';
+    if (!map) return '';
+    var hex = String(color || '#EF4444').toUpperCase();
+    var id = 'nfpd-ls-' + st + '-' + hex.replace('#', '');
+    if (map.hasImage && map.hasImage(id)) return id;
+    var sz = 32;
+    var cv = document.createElement('canvas');
+    cv.width = sz; cv.height = sz;
+    var ctx = cv.getContext('2d');
+    var isDark = (hex === '#141414' || hex === '#111111' || hex === '#000000');
+    var halo = isDark ? 'rgba(248,250,252,0.95)' : 'rgba(10,20,32,0.85)';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (st === 'fire_edge') {
+      // Perpendicular tick extending up from centerline
+      ctx.strokeStyle = halo; ctx.lineWidth = 6.5;
+      ctx.beginPath(); ctx.moveTo(16, 16); ctx.lineTo(16, 4); ctx.stroke();
+      ctx.strokeStyle = hex; ctx.lineWidth = 3.6;
+      ctx.beginPath(); ctx.moveTo(16, 16); ctx.lineTo(16, 4); ctx.stroke();
+    } else if (st === 'dozer_line') {
+      ctx.strokeStyle = halo; ctx.lineWidth = 6.5;
+      ctx.beginPath(); ctx.moveTo(9, 9); ctx.lineTo(23, 23); ctx.moveTo(23, 9); ctx.lineTo(9, 23); ctx.stroke();
+      ctx.strokeStyle = hex; ctx.lineWidth = 3.4;
+      ctx.beginPath(); ctx.moveTo(9, 9); ctx.lineTo(23, 23); ctx.moveTo(23, 9); ctx.lineTo(9, 23); ctx.stroke();
+    } else if (st === 'hand_line') {
+      ctx.strokeStyle = halo; ctx.lineWidth = 6.2;
+      ctx.beginPath(); ctx.moveTo(10, 7); ctx.lineTo(10, 25); ctx.moveTo(22, 7); ctx.lineTo(22, 25); ctx.moveTo(10, 16); ctx.lineTo(22, 16); ctx.stroke();
+      ctx.strokeStyle = hex; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(10, 7); ctx.lineTo(10, 25); ctx.moveTo(22, 7); ctx.lineTo(22, 25); ctx.moveTo(10, 16); ctx.lineTo(22, 16); ctx.stroke();
+    }
+    try { map.addImage(id, ctx.getImageData(0, 0, sz, sz), { pixelRatio: 2 }); } catch (e) {}
+    return id;
+  }
+  var clActiveLayerId = null;
+  var measureLineStyle = 'solid';
+  function clGetActiveLayerId() {
+    if (clActiveLayerId) {
+      var l = clLayerById(clActiveLayerId);
+      if (l && l.status !== 'archived' && clCanEditLayer(l)) return l.id;
+    }
+    var def = clDefaultLayer();
+    clActiveLayerId = def.id;
+    return def.id;
+  }
+  function clSetActiveLayerId(id) {
+    var l = clLayerById(id);
+    if (l && l.status !== 'archived' && clCanEditLayer(l)) {
+      clActiveLayerId = l.id;
+    } else {
+      clActiveLayerId = clDefaultLayer().id;
+    }
+    clRefreshBarChips();
+  }
+  var CL_STACKED_LAYERS_SVG = '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5L2.5 6.5L10 10.5L17.5 6.5L10 2.5Z"/><path d="M2.5 10.5L10 14.5L17.5 10.5"/><path d="M2.5 14.5L10 18.5L17.5 14.5"/></svg>';
+  function clEditableLayersList() {
+    var editable = clLayers.filter(function (l) { return l.status !== 'archived' && clCanEditLayer(l); });
+    if (!editable.length) editable = [clDefaultLayer()];
+    return editable;
+  }
+  function clMeasureDrawColor() {
+    var auto = clLineStyleDefaultColor(measureLineStyle);
+    if (auto) return auto;
+    return measureMode === 'area' ? '#EF4444' : '#00E5FF';
+  }
+  function clRefreshBarChips() {
+    var active = clLayerById(clGetActiveLayerId()) || clDefaultLayer();
+    var mLbl = document.getElementById('mc-layer-name');
+    if (mLbl) mLbl.textContent = active.name;
+    var dpLbl = document.getElementById('dp-layer-name');
+    if (dpLbl) dpLbl.textContent = active.name;
+    var stPrev = document.getElementById('mc-style-prev');
+    var stName = document.getElementById('mc-style-name');
+    if (stPrev) stPrev.innerHTML = clLineStylePreviewSvg(measureLineStyle, clMeasureDrawColor());
+    if (stName) stName.textContent = clLineStyleLabel(measureLineStyle);
+  }
+  function clOpenChipPopover(anchorEl, items, onPick) {
+    var old = document.getElementById('cl-chip-pop');
+    if (old) old.remove();
+    var pop = document.createElement('div');
+    pop.id = 'cl-chip-pop';
+    pop.className = 'cl-chip-pop';
+    pop.setAttribute('role', 'menu');
+    pop.innerHTML = items.map(function (it, idx) {
+      return '<button type="button" class="cl-chip-opt' + (it.selected ? ' sel' : '') + (it.accent ? ' accent' : '') + '" data-pop-idx="' + idx + '" role="menuitem">' +
+        (it.iconHtml ? '<span class="cl-chip-opt-ico">' + it.iconHtml + '</span>' : '') +
+        '<span class="cl-chip-opt-lbl">' + esc(it.label) + '</span>' +
+        (it.selected ? '<span class="cl-chip-opt-chk">&#10003;</span>' : '') +
+        '</button>';
+    }).join('');
+    (document.getElementById('mapwrap') || document.body).appendChild(pop);
+    var pr = (pop.offsetParent || document.body).getBoundingClientRect();
+    var ar = anchorEl.getBoundingClientRect();
+    var left = Math.max(8, Math.min(ar.left - pr.left, pr.width - pop.offsetWidth - 8));
+    var bottom = Math.max(8, pr.bottom - ar.top + 8);
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.bottom = Math.round(bottom) + 'px';
+    function closePop() {
+      pop.remove();
+      document.removeEventListener('click', onDoc, true);
+      document.removeEventListener('keydown', onKey, true);
+    }
+    function onDoc(e) {
+      if (!pop.contains(e.target) && !anchorEl.contains(e.target)) closePop();
+    }
+    function onKey(e) { if (e.key === 'Escape') closePop(); }
+    pop.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-pop-idx]') : null;
+      if (!b) return;
+      var idx = parseInt(b.getAttribute('data-pop-idx'), 10);
+      closePop();
+      if (items[idx]) onPick(items[idx].value);
+    });
+    setTimeout(function () {
+      document.addEventListener('click', onDoc, true);
+      document.addEventListener('keydown', onKey, true);
+    }, 0);
+  }
+  function clOpenLayerChipMenu(anchorEl) {
+    var cur = clGetActiveLayerId();
+    var editable = clEditableLayersList();
+    var items = editable.map(function (l) {
+      var tag = l.kind === 'incident' ? ' (Incident)' : (l.kind === 'team' ? ' (Team)' : '');
+      return { value: l.id, label: l.name + tag, selected: l.id === cur };
+    });
+    items.push({ value: '__new__', label: '+ New Layer…', accent: true });
+    clOpenChipPopover(anchorEl, items, function (val) {
+      if (val === '__new__') {
+        var nm = window.prompt('New personal layer name:');
+        if (nm && nm.trim()) {
+          var nl = clCreateLayer(nm.trim());
+          clSave(); clRenderDrawer();
+          if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(nl);
+          clSetActiveLayerId(nl.id);
+        }
+      } else {
+        clSetActiveLayerId(val);
+      }
+    });
+  }
+  function clOpenStyleChipMenu(anchorEl) {
+    var items = CL_LINE_STYLES.map(function (st) {
+      var previewCol = clLineStyleDefaultColor(st[0]) || (measureMode === 'area' ? '#EF4444' : '#00E5FF');
+      return { value: st[0], label: st[1], iconHtml: clLineStylePreviewSvg(st[0], previewCol), selected: st[0] === measureLineStyle };
+    });
+    clOpenChipPopover(anchorEl, items, function (val) {
+      measureLineStyle = clNormLineStyle(val);
+      clRefreshBarChips();
+      renderMeasure();
+    });
+  }
   var clLayers = [], clFeats = [], clActiveFeatId = null, clEditor = null, clImportTarget = null;
   var CL_SRC = 'nfpd-custom', CL_LBL_SRC = 'nfpd-custom-labels';
-  var CL_HIT_LAYERS = ['nfpd-custom-fill', 'nfpd-custom-line', 'nfpd-custom-outline'];
+  var CL_HIT_LAYERS = ['nfpd-custom-fill', 'nfpd-custom-line', 'nfpd-custom-line-dashed', 'nfpd-custom-line-dotted', 'nfpd-custom-outline'];
 
   function clUuid() {
     try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
@@ -6276,16 +6548,24 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addSource(CL_SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addSource(CL_LBL_SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'nfpd-custom-fill', type: 'fill', source: CL_SRC, filter: ['==', '$type', 'Polygon'],
-        paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.25 } });
-      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['!=', '$type', 'Polygon'],
+        paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.25] } });
+      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['==', '$type', 'LineString'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#0A1420', 'line-width': 6, 'line-opacity': 0.5 } });
-      map.addLayer({ id: 'nfpd-custom-outline', type: 'line', source: CL_SRC, filter: ['==', '$type', 'Polygon'],
+        paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.65 } });
+      map.addLayer({ id: 'nfpd-custom-outline', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', 'kind', 'shape-border'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['get', 'color'], 'line-width': 3 } });
-      map.addLayer({ id: 'nfpd-custom-line', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', 'kind', 'line']],
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3.2 } });
+      map.addLayer({ id: 'nfpd-custom-line', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', 'kind', 'line'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.5 } });
+      map.addLayer({ id: 'nfpd-custom-line-dashed', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3.4, 'line-dasharray': [4, 2.5] } });
+      map.addLayer({ id: 'nfpd-custom-line-dotted', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3.5, 'line-dasharray': [0.5, 2.2] } });
+      map.addLayer({ id: 'nfpd-custom-line-sym', type: 'symbol', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
       map.addLayer({ id: 'nfpd-custom-labels', type: 'symbol', source: CL_LBL_SRC,
         layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-offset': [0, 0], 'text-allow-overlap': false, 'text-padding': 3 },
         paint: { 'text-color': '#FFFFFF', 'text-halo-color': '#0A1420', 'text-halo-width': 1.6 } });
@@ -6327,6 +6607,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     };
     if (f.kind === 'pin' && isFinite(f.elevationFeet)) props.elevationFeet = f.elevationFeet;
     if (f.kind === 'pin') props.shape = clNormShape(f.shape);
+    if (f.kind !== 'pin') props.lineStyle = clNormLineStyle(f.lineStyle);
     var geom;
     if (f.kind === 'pin') geom = { type: 'Point', coordinates: [f.coords[0][0], f.coords[0][1]] };
     else if (f.kind === 'line') { geom = { type: 'LineString', coordinates: f.coords.map(function (c) { return [c[0], c[1]]; }) }; props.distanceMeters = (f.distanceMeters || lineMeters(f.coords)); }
@@ -6444,6 +6725,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         if (kind === 'shape') { f.areaSqMeters = isFinite(p.areaSqMeters) ? +p.areaSqMeters : polygonAreaM2(item.coords); f.distanceMeters = isFinite(p.distanceMeters) ? +p.distanceMeters : polygonPerimeterM(item.coords); }
         if (kind === 'pin' && isFinite(p.elevationFeet)) f.elevationFeet = +p.elevationFeet;
         if (kind === 'pin') f.shape = clNormShape(p.shape);
+        if (kind !== 'pin') f.lineStyle = clNormLineStyle(p.lineStyle);
         var ex = clFeatById(id);
         if (ex) clFeats[clFeats.indexOf(ex)] = f; else clFeats.push(f);
         nF++;
@@ -6610,17 +6892,27 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     var activeLayers = clLayers.filter(function (l) { return l.status !== 'archived'; });
     var incidents = activeLayers.filter(function (l) { return l.kind === 'incident'; });
-    // A team layer shared from the current user's Personal layers stays under Personal Layers for its owner.
-    var teamLayers = activeLayers.filter(function (l) { return l.kind === 'team' && !clSharedFromMyPersonal(l); });
-    var personalLayers = activeLayers.filter(function (l) { return !l.kind || l.kind === 'personal' || clSharedFromMyPersonal(l); });
+    // Build 11: Team Layers = everything shared with NFPD; Personal Layers = private to you.
+    var teamLayers = activeLayers.filter(function (l) { return l.kind === 'team'; });
+    var personalLayers = activeLayers.filter(function (l) { return !l.kind || l.kind === 'personal'; });
+    if (!window._clExpanded) window._clExpanded = {};
+    if (!window._clSelectLayer) window._clSelectLayer = null;
+    if (!window._clSelectedIds) window._clSelectedIds = {};
+    if (!window._clRenamingId) window._clRenamingId = null;
+    var pencilIco = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 
     function rowHtml(l) {
-      var n = clCountIn(l.id);
+      var layerFeats = clFeats.filter(function (f) { return f.layerId === l.id; });
+      var n = layerFeats.length;
       var isAdmin = clIsAdminForLayer(l);
+      var canEdit = clCanEditLayer(l);
       var canDel = (!l.kind || l.kind === 'personal') || isAdmin;
       var lockBadge = l.locked ? '<span class="cl-lock-pill" title="Locked">&#128274; Locked</span>' : '';
       var lockBtn = (l.kind === 'team' || l.kind === 'incident') && isAdmin
         ? '<button type="button" class="cl-ico" data-cl-lock="' + esc(l.id) + '" aria-label="' + (l.locked ? 'Unlock ' : 'Lock ') + esc(l.name) + '" title="' + (l.locked ? 'Unlock layer' : 'Lock layer') + '">' + (l.locked ? '&#128275;' : '&#128274;') + '</button>'
+        : '';
+      var renameBtn = canEdit
+        ? '<button type="button" class="cl-ico" data-cl-rename="' + esc(l.id) + '" aria-label="Rename ' + esc(l.name) + '" title="Rename layer">' + pencilIco + '</button>'
         : '';
       var teamIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
       var canShareTeam = (!l.kind || l.kind === 'personal') && editableAgencies.length > 0;
@@ -6628,10 +6920,63 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var sharedBtn = showShared
         ? '<button type="button" class="cl-share-team is-shared" data-cl-unshare="' + esc(l.id) + '"' + (clCanUnshare(l) ? '' : ' disabled') + ' aria-label="' + (clCanUnshare(l) ? 'Shared with team. Stop sharing ' : 'Shared with team: ') + esc(l.name) + '">' + teamIco + '<span>Shared</span></button>'
         : '';
-      return '<div class="cl-layer-item"><div class="lrow cl-row" data-cl-row="' + esc(l.id) + '"><label class="cl-rowmain"><input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></label><span class="cnt">' + n + '</span>' +
-        lockBtn +
+      var expanded = !!window._clExpanded[l.id];
+      var isRenaming = window._clRenamingId === l.id;
+      var namePart = isRenaming
+        ? '<div class="cl-rename-row"><input type="text" id="cl-rename-input" class="cl-rename-inp" maxlength="60" value="' + esc(l.name) + '" aria-label="Layer name"><button type="button" class="cl-pill" data-cl-rename-ok="' + esc(l.id) + '">Save</button><button type="button" class="cl-ico" data-cl-rename-cancel="1" aria-label="Cancel">&times;</button></div>'
+        : '<button type="button" class="cl-name-btn" data-cl-zoom="' + esc(l.id) + '" title="Zoom to layer"><span class="cl-name">' + esc(l.name) + lockBadge + '</span></button>';
+      var countPill = '<button type="button" class="cl-cnt-pill' + (expanded ? ' is-open' : '') + '" data-cl-expand="' + esc(l.id) + '" aria-expanded="' + (expanded ? 'true' : 'false') + '">' +
+        n + (n === 1 ? ' item' : ' items') + (n ? ' <span class="cl-cnt-chev">' + (expanded ? '&#9652;' : '&#9662;') + '</span>' : '') + '</button>';
+
+      var itemsHtml = '';
+      if (expanded && n > 0) {
+        var inSel = window._clSelectLayer === l.id;
+        var selCount = 0;
+        if (inSel) layerFeats.forEach(function (f) { if (window._clSelectedIds[f.id]) selCount++; });
+        var moveTargets = clLayers.filter(function (t) { return t.status !== 'archived' && t.id !== l.id && clCanEditLayer(t); });
+        itemsHtml += '<div class="cl-items-box">';
+        itemsHtml += '<div class="cl-items-bar">';
+        if (canEdit) {
+          itemsHtml += '<button type="button" class="cl-mini-btn' + (inSel ? ' active' : '') + '" data-cl-selmode="' + esc(l.id) + '">' + (inSel ? 'Done' : 'Select') + '</button>';
+        } else {
+          itemsHtml += '<span class="cl-items-locked">Locked</span>';
+        }
+        if (inSel && selCount > 0) {
+          if (moveTargets.length) {
+            itemsHtml += '<select class="cl-move-sel" data-cl-move-from="' + esc(l.id) + '" aria-label="Move selected items to layer"><option value="">Move ' + selCount + ' to Layer &#9662;</option>' +
+              moveTargets.map(function (t) {
+                var tag = t.kind === 'incident' ? ' [Incident]' : (t.kind === 'team' ? ' [Team]' : '');
+                return '<option value="' + esc(t.id) + '">' + esc(t.name + tag) + '</option>';
+              }).join('') + '</select>';
+          }
+          itemsHtml += '<button type="button" class="cl-mini-btn danger" data-cl-batch-del="' + esc(l.id) + '">Delete (' + selCount + ')</button>';
+        }
+        itemsHtml += '</div>';
+        layerFeats.forEach(function (f) {
+          var checked = !!(inSel && window._clSelectedIds[f.id]);
+          var col = f.color || '#EF4444';
+          var isBlk = col.toUpperCase() === '#141414';
+          var metric = f.kind === 'pin' ? 'Pin' : clMetricLabel(f);
+          var title = f.title || (f.kind === 'pin' ? 'Field Pin' : (f.kind === 'line' ? 'Line' : 'Shape'));
+          itemsHtml += '<div class="cl-item-row' + (checked ? ' sel' : '') + '">' +
+            (inSel ? '<input type="checkbox" class="cl-item-chk" data-cl-pick="' + esc(f.id) + '"' + (checked ? ' checked' : '') + '>' : '') +
+            '<button type="button" class="cl-item-btn" data-cl-item="' + esc(f.id) + '" data-cl-item-layer="' + esc(l.id) + '">' +
+              '<span class="cl-item-dot' + (isBlk ? ' is-black' : '') + '" style="background:' + esc(col) + '"></span>' +
+              '<span class="cl-item-title">' + esc(title) + '</span>' +
+              '<span class="cl-item-meta">' + esc(metric) + '</span>' +
+            '</button></div>';
+        });
+        itemsHtml += '</div>';
+      }
+
+      return '<div class="cl-layer-item"><div class="lrow cl-row" data-cl-row="' + esc(l.id) + '">' +
+        '<input type="checkbox" data-cl-vis="' + esc(l.id) + '"' + (l.visible !== false ? ' checked' : '') + ' aria-label="Show ' + esc(l.name) + '">' +
+        namePart +
+        (!isRenaming ? (countPill + renameBtn + lockBtn +
         '<button type="button" class="cl-ico" data-cl-share="' + esc(l.id) + '" aria-label="Share or export ' + esc(l.name) + '" title="Share / Export">' + shareIco + '</button>' +
-        (canDel ? '<button type="button" class="cl-ico cl-ico-del" data-cl-del="' + esc(l.id) + '" aria-label="Delete ' + esc(l.name) + '" title="Delete">' + delIco + '</button>' : '') + '</div>' +
+        (canDel ? '<button type="button" class="cl-ico cl-ico-del" data-cl-del="' + esc(l.id) + '" aria-label="Delete ' + esc(l.name) + '" title="Delete">' + delIco + '</button>' : '')) : '') +
+        '</div>' +
+        itemsHtml +
         (canShareTeam ? '<button type="button" class="cl-share-team" data-cl-team="' + esc(l.id) + '" aria-label="Share ' + esc(l.name) + ' to team">' + teamIco + '<span>Share to Team</span></button>' : '') + sharedBtn + '</div>';
     }
 
@@ -6737,15 +7082,140 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var lk = t.getAttribute('data-cl-lock'); if (lk) { var ll = clLayerById(lk); if (ll && clIsAdminForLayer(ll)) { ll.locked = !ll.locked; ll.updatedAt = clNow(); clSave(); clRenderDrawer(); if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(ll); } return; }
       if (t.id === 'cl-newok') { clCommitNew(); return; }
       if (t.id === 'cl-import') { var fi = document.getElementById('cl-file'); if (fi) { fi.value = ''; fi.click(); } return; }
+      var exp = t.getAttribute('data-cl-expand');
+      if (exp) {
+        if (clCountIn(exp) > 0) {
+          window._clExpanded[exp] = !window._clExpanded[exp];
+          if (!window._clExpanded[exp] && window._clSelectLayer === exp) { window._clSelectLayer = null; window._clSelectedIds = {}; }
+          clRenderDrawer();
+        }
+        return;
+      }
+      var zm = t.getAttribute('data-cl-zoom');
+      if (zm) {
+        var pts = [];
+        clFeats.forEach(function (f) { if (f.layerId === zm) f.coords.forEach(function (c) { pts.push(c); }); });
+        if (pts.length && map) {
+          var l0 = clLayerById(zm); if (l0 && l0.visible === false) { l0.visible = true; clSave(); clRender(); clRenderDrawer(); }
+          toggleDrawer(false);
+          if (pts.length === 1) map.flyTo({ center: pts[0], zoom: Math.max(map.getZoom(), 15), duration: 500 });
+          else {
+            var b = new maplibregl.LngLatBounds(pts[0], pts[0]);
+            pts.forEach(function (p) { b.extend(p); });
+            map.fitBounds(b, { padding: 70, maxZoom: 16, duration: 500 });
+          }
+        }
+        return;
+      }
+      var ren = t.getAttribute('data-cl-rename');
+      if (ren) {
+        window._clRenamingId = ren;
+        clRenderDrawer();
+        setTimeout(function () { var ri = document.getElementById('cl-rename-input'); if (ri) { ri.focus(); ri.select(); } }, 20);
+        return;
+      }
+      var renOk = t.getAttribute('data-cl-rename-ok');
+      if (renOk) {
+        var ri = document.getElementById('cl-rename-input');
+        var nv = ri ? ri.value.trim().slice(0, 60) : '';
+        var rl = clLayerById(renOk);
+        if (rl && nv && clCanEditLayer(rl)) {
+          rl.name = nv; rl.updatedAt = clNow();
+          clSave();
+          if (window.AtlasSync) window.AtlasSync.queueUpsertLayer(rl);
+          clRefreshBarChips();
+        }
+        window._clRenamingId = null;
+        clRenderDrawer();
+        return;
+      }
+      if (t.getAttribute('data-cl-rename-cancel')) { window._clRenamingId = null; clRenderDrawer(); return; }
+      var sm = t.getAttribute('data-cl-selmode');
+      if (sm) {
+        if (window._clSelectLayer === sm) { window._clSelectLayer = null; window._clSelectedIds = {}; }
+        else { window._clSelectLayer = sm; window._clSelectedIds = {}; }
+        clRenderDrawer();
+        return;
+      }
+      var bd = t.getAttribute('data-cl-batch-del');
+      if (bd) {
+        var bl = clLayerById(bd);
+        if (!bl || !clCanEditLayer(bl)) return;
+        var ids = Object.keys(window._clSelectedIds).filter(function (id) { return window._clSelectedIds[id]; });
+        if (!ids.length) return;
+        if (!window.confirm('Delete ' + ids.length + (ids.length === 1 ? ' item?' : ' items?'))) return;
+        var doomed = clFeats.filter(function (f) { return f.layerId === bd && ids.indexOf(f.id) >= 0; });
+        clFeats = clFeats.filter(function (f) { return !(f.layerId === bd && ids.indexOf(f.id) >= 0); });
+        window._clSelectedIds = {};
+        if (!clCountIn(bd)) { window._clSelectLayer = null; window._clExpanded[bd] = false; }
+        if (window.AtlasSync) doomed.forEach(function (f) { window.AtlasSync.queueSoftDeleteFeature(f); });
+        clSave(); clRender(); clRenderDrawer();
+        return;
+      }
+      var itemId = t.getAttribute('data-cl-item');
+      if (itemId) {
+        var itemLyr = t.getAttribute('data-cl-item-layer');
+        if (window._clSelectLayer === itemLyr) {
+          window._clSelectedIds[itemId] = !window._clSelectedIds[itemId];
+          clRenderDrawer();
+          return;
+        }
+        var feat = clFeatById(itemId);
+        if (feat && map) {
+          var fl = clLayerById(feat.layerId);
+          if (fl && fl.visible === false) { fl.visible = true; clSave(); clRender(); clRenderDrawer(); }
+          toggleDrawer(false);
+          if (feat.kind === 'pin') map.flyTo({ center: feat.coords[0], zoom: Math.max(map.getZoom(), 16), duration: 500 });
+          else {
+            var fb = new maplibregl.LngLatBounds(feat.coords[0], feat.coords[0]);
+            feat.coords.forEach(function (p) { fb.extend(p); });
+            map.fitBounds(fb, { padding: 80, maxZoom: 16, duration: 500 });
+          }
+          setTimeout(function () { openPinCard(feat.id); }, 250);
+        }
+        return;
+      }
       var s = t.getAttribute('data-cl-share'); if (s) { clShareLayer(s); return; }
       var dl = t.getAttribute('data-cl-del'); if (dl) { clDeleteLayer(dl); return; }
     });
     d.addEventListener('keydown', function (e) {
       if (e.target && e.target.id === 'cl-newname' && e.key === 'Enter') { e.preventDefault(); clCommitNew(); }
       if (e.target && e.target.id === 'cl-newname' && e.key === 'Escape') { clNewOpen = false; clRenderDrawer(); }
+      if (e.target && e.target.id === 'cl-rename-input' && e.key === 'Enter') {
+        e.preventDefault();
+        var okBtn = d.querySelector('[data-cl-rename-ok]');
+        if (okBtn) okBtn.click();
+      }
+      if (e.target && e.target.id === 'cl-rename-input' && e.key === 'Escape') { window._clRenamingId = null; clRenderDrawer(); }
     });
     d.addEventListener('change', function (e) {
       if (e.target && e.target.id === 'cl-newagency') { clNewAgencyId = e.target.value; return; }
+      var pick = e.target && e.target.getAttribute && e.target.getAttribute('data-cl-pick');
+      if (pick) { window._clSelectedIds[pick] = !!e.target.checked; clRenderDrawer(); return; }
+      var mvFrom = e.target && e.target.getAttribute && e.target.getAttribute('data-cl-move-from');
+      if (mvFrom && e.target.value) {
+        var targetId = e.target.value;
+        var srcL = clLayerById(mvFrom), dstL = clLayerById(targetId);
+        if (srcL && dstL && clCanEditLayer(srcL) && clCanEditLayer(dstL)) {
+          var mvIds = Object.keys(window._clSelectedIds).filter(function (id) { return window._clSelectedIds[id]; });
+          var moved = [];
+          clFeats.forEach(function (f) {
+            if (f.layerId === mvFrom && mvIds.indexOf(f.id) >= 0) {
+              f.layerId = dstL.id;
+              f.updatedAt = clNow();
+              moved.push(f);
+            }
+          });
+          window._clSelectedIds = {};
+          window._clSelectLayer = null;
+          if (!clCountIn(mvFrom)) window._clExpanded[mvFrom] = false;
+          dstL.visible = true;
+          clSave(); clRender(); clRenderDrawer();
+          if (window.AtlasSync && moved.length) window.AtlasSync.queueLayerWithFeatures(dstL, moved);
+          clToast('Moved ' + moved.length + (moved.length === 1 ? ' item' : ' items') + ' to ' + dstL.name);
+        }
+        return;
+      }
       var id = e.target && e.target.getAttribute && e.target.getAttribute('data-cl-vis');
       if (!id) return;
       var l = clLayerById(id); if (!l) return;
@@ -6791,7 +7261,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   function clSwatchesHtml(sel) {
     return '<div class="cl-swatches" role="radiogroup" aria-label="Color">' + CL_COLORS.map(function (c) {
       var on = c[1] === sel;
-      return '<button type="button" class="cl-sw' + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-cl-color="' + c[1] + '" aria-label="' + c[0] + '" title="' + c[0] + '" style="background:' + c[1] + '"></button>';
+      var blk = c[1] === '#141414' ? ' is-black' : '';
+      return '<button type="button" class="cl-sw' + blk + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-cl-color="' + c[1] + '" aria-label="' + c[0] + '" title="' + c[0] + '" style="background:' + c[1] + '"></button>';
     }).join('') + '</div>';
   }
   function clLayerSelectHtml(selId) {
@@ -6927,7 +7398,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     var edBtn = document.getElementById('cl-edit');
     if (edBtn) edBtn.addEventListener('click', function () {
       var g = clFeatById(clActiveFeatId); if (!g) return;
-      clOpenEditor({ mode: 'edit', kind: g.kind, featId: g.id, title: g.title, notes: g.notes, color: g.color, layerId: g.layerId });
+      clOpenEditor({ mode: 'edit', kind: g.kind, featId: g.id, title: g.title, notes: g.notes, color: g.color, layerId: g.layerId, lineStyle: g.lineStyle, shape: g.shape });
     });
     document.getElementById('cl-share').addEventListener('click', function () { clShareFeat(clActiveFeatId); });
     var cp = document.getElementById('pin-copy');
@@ -6965,7 +7436,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   };
   dropPin = function (lngLat) {
     clHintHide();
-    clOpenEditor({ mode: 'save', kind: 'pin', coords: [[lngLat.lng, lngLat.lat]], title: '', notes: '', color: '#EF4444', layerId: clDefaultLayer().id });
+    clOpenEditor({ mode: 'save', kind: 'pin', coords: [[lngLat.lng, lngLat.lat]], title: '', notes: '', color: '#EF4444', layerId: clGetActiveLayerId() });
   };
 
   function clMeasureCanSave() {
@@ -6978,7 +7449,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   function clSaveMeasure() {
     if (!clMeasureCanSave()) return;
     var kind = measureMode === 'area' ? 'shape' : 'line';
-    clOpenEditor({ mode: 'save', kind: kind, coords: measurePts.map(function (p) { return [p[0], p[1]]; }), title: '', notes: '', color: clDefaultColor(kind), layerId: clDefaultLayer().id });
+    var ls = clNormLineStyle(measureLineStyle);
+    var col = clLineStyleDefaultColor(ls) || clDefaultColor(kind);
+    clOpenEditor({ mode: 'save', kind: kind, coords: measurePts.map(function (p) { return [p[0], p[1]]; }), title: '', notes: '', color: col, lineStyle: ls, layerId: clGetActiveLayerId() });
   }
   function clHitFeature(point) {
     var ids = CL_HIT_LAYERS.filter(function (id) { return map.getLayer(id); });
@@ -7123,12 +7596,17 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (window.NFPD_ATLAS_MOBILE_LAYOUT) window.NFPD_ATLAS_MOBILE_LAYOUT(); // PBC60
     var card = document.createElement('div');
     card.id = 'measure-card'; card.className = 'tool-card measure-card'; card.hidden = true;
-    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Measure');
-    // Measure bar polish: readout + actions on top, Line | Area toggle on the bottom (iOS / Android parity)
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Measure and Draw');
     card.innerHTML = '<div class="mc-top"><div class="mc-read"><div class="mc-main" id="measure-main">0 ft</div><div class="mc-sub" id="measure-sub"></div></div>' +
-      '<div class="mc-acts"><button type="button" class="mc-btn" id="measure-undo" aria-label="Undo last point" title="Undo">Undo</button><button type="button" class="mc-btn" id="measure-clear" title="Clear">Clear</button><button type="button" class="mc-btn mc-x" id="measure-done" aria-label="Close Measure" title="Close">&times;</button></div></div>' +
-      '<div class="mc-seg" role="radiogroup" aria-label="Line or Area"><button type="button" role="radio" data-measure-mode="line" aria-checked="true" class="sel">Line</button><button type="button" role="radio" data-measure-mode="area" aria-checked="false">Area</button></div>';
+      '<div class="mc-acts"><button type="button" class="mc-btn" id="measure-undo" aria-label="Undo last point" title="Undo">Undo</button><button type="button" class="mc-btn" id="measure-clear" title="Clear">Clear</button><button type="button" class="mc-btn mc-x" id="measure-done" aria-label="Close Measure and Draw" title="Close">&times;</button></div></div>' +
+      '<div class="mc-seg" role="radiogroup" aria-label="Line or Area"><button type="button" role="radio" data-measure-mode="line" aria-checked="true" class="sel">Line</button><button type="button" role="radio" data-measure-mode="area" aria-checked="false">Area</button></div>' +
+      '<div class="mc-row3">' +
+        '<button type="button" class="bar-chip mc-layer-chip" id="mc-layer-chip" aria-label="Active layer">' + CL_STACKED_LAYERS_SVG + '<span class="bar-chip-txt" id="mc-layer-name"></span><span class="bar-chip-caret">&#9662;</span></button>' +
+        '<button type="button" class="bar-chip mc-style-chip" id="mc-style-chip" aria-label="Line style"><span id="mc-style-prev"></span><span class="bar-chip-txt" id="mc-style-name">Solid</span><span class="bar-chip-caret">&#9662;</span></button>' +
+      '</div>';
     wrap.appendChild(card);
+    document.getElementById('mc-layer-chip').addEventListener('click', function () { clOpenLayerChipMenu(this); });
+    document.getElementById('mc-style-chip').addEventListener('click', function () { clOpenStyleChipMenu(this); });
     var pc = document.createElement('div');
     pc.id = 'pin-card'; pc.className = 'tool-card pin-card'; pc.hidden = true;
     pc.setAttribute('role', 'dialog'); pc.setAttribute('aria-label', 'Field Pin');
@@ -7173,14 +7651,29 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   }
 
 
-  // ---------- PBC82: Field Pin shapes (7) + Move Pin / Edit Line / Edit Shape ----------
-  var CL_SHAPES = [
-    ['circle', 'Circle'], ['triangle', 'Triangle'], ['square', 'Square'], ['diamond', 'Diamond'],
-    ['star', 'Star'], ['cross', 'Cross'], ['pin', 'Pin']
+  // ---------- PBC82 + Build 11: Field Pin shapes (7 Basic + 7 NWCG) + Move Pin / Edit Line / Edit Shape ----------
+  var CL_BASIC_SHAPES = [
+    ['pin', 'Pin'], ['circle', 'Circle'], ['triangle', 'Triangle'], ['square', 'Square'],
+    ['diamond', 'Diamond'], ['star', 'Star'], ['cross', 'Cross']
   ];
+  var CL_NWCG_SHAPES = [
+    ['icp', 'ICP', 'ICP'],
+    ['staging', 'Staging', 'S'],
+    ['helispot', 'Helispot', 'H'],
+    ['drop_point', 'Drop Point', 'DP'],
+    ['safety_zone', 'Safety Zone', 'SZ'],
+    ['water_source', 'Water', 'W'],
+    ['spot_fire', 'Spot Fire', '×']
+  ];
+  var CL_SHAPES = CL_BASIC_SHAPES.concat(CL_NWCG_SHAPES.map(function (x) { return [x[0], x[1]]; }));
+  function clNwcgShapeInfo(s) {
+    var v = String(s || '').toLowerCase();
+    for (var i = 0; i < CL_NWCG_SHAPES.length; i++) if (CL_NWCG_SHAPES[i][0] === v) return CL_NWCG_SHAPES[i];
+    return null;
+  }
   function clNormShape(s) {
-    s = String(s || '').toLowerCase();
-    for (var i = 0; i < CL_SHAPES.length; i++) if (CL_SHAPES[i][0] === s) return s;
+    var v = String(s || 'circle').toLowerCase();
+    for (var i = 0; i < CL_SHAPES.length; i++) if (CL_SHAPES[i][0] === v) return v;
     return 'circle';
   }
   function clShapeName(s) {
@@ -7213,8 +7706,23 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   // TRUE uniform strokes: every outline is a stroke of the SAME path (never a scaled copy), so the
   // border width is identical on every edge and in every concave corner (Cross, Star).
   // Map marker: outer dark halo stroke -> middle white stroke -> color fill on top.
+  function clNwcgBadgeSvg(info, color, size, isMap) {
+    var lbl = info[2];
+    var fs = lbl.length >= 3 ? 9.5 : (lbl.length === 2 ? 11 : 13.5);
+    var c = color || '#EF4444';
+    var borderCol = c.toUpperCase() === '#F8FAFC' ? '#334155' : c;
+    var txtCol = c.toUpperCase() === '#F8FAFC' ? '#0F172A' : (c.toUpperCase() === '#EAB308' ? '#854D0E' : c);
+    var halo = isMap ? '<circle cx="16" cy="16" r="14.5" fill="none" stroke="rgba(10,20,32,0.72)" stroke-width="2.4"/>' : '';
+    return '<svg class="fp-shape fp-shape-' + info[0] + '" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true">' +
+      halo +
+      '<circle cx="16" cy="16" r="13.2" fill="#FFFFFF" stroke="' + borderCol + '" stroke-width="2.8"/>' +
+      '<text x="16" y="16.5" text-anchor="middle" dominant-baseline="central" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="' + fs + '" fill="' + txtCol + '">' + esc(lbl) + '</text>' +
+      '</svg>';
+  }
   function clShapeMarkerSvg(shape, color) {
     shape = clNormShape(shape);
+    var nwcg = clNwcgShapeInfo(shape);
+    if (nwcg) return clNwcgBadgeSvg(nwcg, color, 32, true);
     var isPin = shape === 'pin';
     var vb = isPin ? '0 0 30 40' : '0 0 32 32';
     var w = isPin ? 27 : 30, h = isPin ? 36 : 30;
@@ -7243,6 +7751,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   };
   function clShapePickerSvg(shape, color) {
     shape = clNormShape(shape);
+    var nwcg = clNwcgShapeInfo(shape);
+    if (nwcg) return clNwcgBadgeSvg(nwcg, color, 24, false);
     var isPin = shape === 'pin';
     var b = CL_PICKER_BOUNDS[shape];
     var scale = (24 - 1.2) * b[4] / Math.max(b[2], b[3]);
@@ -7257,22 +7767,44 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     return svg + '</g></svg>';
   }
-  function clShapePickerHtml(sel, color) {
+  function clShapePickerHtml(sel, color, tab) {
     sel = clNormShape(sel);
-    return '<div class="pc-lbl cl-ed-shape">Shape<div class="cl-shapes" role="radiogroup" aria-label="Pin shape">' + CL_SHAPES.map(function (s) {
-      var on = s[0] === sel;
-      return '<button type="button" class="cl-shp' + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-cl-shape="' + s[0] + '" aria-label="' + s[1] + '" title="' + s[1] + '">' + clShapePickerSvg(s[0], color) + '</button>';
-    }).join('') + '</div></div>';
+    var activeTab = tab || (clNwcgShapeInfo(sel) ? 'nwcg' : 'basic');
+    var list = activeTab === 'nwcg' ? CL_NWCG_SHAPES : CL_BASIC_SHAPES;
+    return '<div class="pc-lbl cl-ed-shape">' +
+      '<div class="cl-shape-hd"><span>Shape</span><div class="cl-shape-seg" role="tablist" aria-label="Pin symbol set">' +
+        '<button type="button" class="cl-shape-tab' + (activeTab === 'basic' ? ' sel' : '') + '" data-cl-shptab="basic" role="tab" aria-selected="' + (activeTab === 'basic') + '">Basic</button>' +
+        '<button type="button" class="cl-shape-tab' + (activeTab === 'nwcg' ? ' sel' : '') + '" data-cl-shptab="nwcg" role="tab" aria-selected="' + (activeTab === 'nwcg') + '">NWCG</button>' +
+      '</div></div>' +
+      '<div class="cl-shapes" id="cl-shapes-row" role="radiogroup" aria-label="Pin shape">' + list.map(function (s) {
+        var on = s[0] === sel;
+        return '<button type="button" class="cl-shp' + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-cl-shape="' + s[0] + '" aria-label="' + s[1] + '" title="' + s[1] + '">' + clShapePickerSvg(s[0], color) + '</button>';
+      }).join('') + '</div></div>';
   }
   function clRefreshShapePicker(ed) {
     if (!ed || !clEditor) return;
-    Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-shape]'), function (b) {
-      var s = b.getAttribute('data-cl-shape');
-      b.innerHTML = clShapePickerSvg(s, clEditor.color || '#EF4444');
-      var on = s === clNormShape(clEditor.shape);
-      b.classList.toggle('sel', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    var tab = clEditor.shapeTab || (clNwcgShapeInfo(clEditor.shape) ? 'nwcg' : 'basic');
+    var list = tab === 'nwcg' ? CL_NWCG_SHAPES : CL_BASIC_SHAPES;
+    Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-shptab]'), function (tb) {
+      var on = tb.getAttribute('data-cl-shptab') === tab;
+      tb.classList.toggle('sel', on);
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var row = ed.querySelector('#cl-shapes-row');
+    if (row) {
+      row.innerHTML = list.map(function (s) {
+        var on = s[0] === clNormShape(clEditor.shape);
+        return '<button type="button" class="cl-shp' + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-cl-shape="' + s[0] + '" aria-label="' + s[1] + '" title="' + s[1] + '">' + clShapePickerSvg(s[0], clEditor.color || '#EF4444') + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(row.querySelectorAll('[data-cl-shape]'), function (b) {
+        b.addEventListener('click', function () {
+          if (!clEditor) return;
+          clEditor.shape = clNormShape(b.getAttribute('data-cl-shape'));
+          clRefreshShapePicker(ed);
+          if (clEditor.featId) renderPins();
+        });
+      });
+    }
   }
 
   // Display overrides: geometry being edited / staged (Done but not yet Saved) and live shape preview.
@@ -7352,14 +7884,18 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var lbl;
       if (f.kind === 'line') lbl = (f.title ? f.title + ' \u00b7 ' : '') + fmtDist(editingThis || geomStaged[f.id] ? lineMeters(cs) : (f.distanceMeters || lineMeters(cs)));
       else lbl = (f.title ? f.title + ' \u00b7 ' : '') + fmtAcres((editingThis || geomStaged[f.id] ? polygonAreaM2(cs) : (f.areaSqMeters || polygonAreaM2(cs))) / 4046.8564224);
+      var col = clDisplayColor(f);
+      var ls = (clEditor && clEditor.featId === f.id && clEditor.lineStyle) ? clNormLineStyle(clEditor.lineStyle) : clNormLineStyle(f.lineStyle);
+      var lsIcon = clEnsureLineStyleSprite(ls, col);
       if (f.kind === 'shape') {
         if (cs.length < 3) return;
         var ring = cs.concat([cs[0]]);
-        feats.push({ type: 'Feature', properties: { fid: f.id, kind: 'shape', color: f.color }, geometry: { type: 'Polygon', coordinates: [ring] } });
+        feats.push({ type: 'Feature', properties: { fid: f.id, kind: 'shape', color: col, lineStyle: ls }, geometry: { type: 'Polygon', coordinates: [ring] } });
+        feats.push({ type: 'Feature', properties: { fid: f.id, kind: 'shape-border', color: col, lineStyle: ls, lsIcon: lsIcon }, geometry: { type: 'LineString', coordinates: ring } });
         labels.push({ type: 'Feature', properties: { label: lbl }, geometry: { type: 'Point', coordinates: clCentroid(cs) } });
       } else {
         if (cs.length < 2) return;
-        feats.push({ type: 'Feature', properties: { fid: f.id, kind: 'line', color: f.color }, geometry: { type: 'LineString', coordinates: cs } });
+        feats.push({ type: 'Feature', properties: { fid: f.id, kind: 'line', color: col, lineStyle: ls, lsIcon: lsIcon }, geometry: { type: 'LineString', coordinates: cs } });
         labels.push({ type: 'Feature', properties: { label: lbl }, geometry: { type: 'Point', coordinates: cs[Math.floor(cs.length / 2)] } });
       }
     });
@@ -7379,7 +7915,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     return {
       mode: o.mode, kind: o.kind, featId: o.featId, coords: o.coords,
       title: t ? t.value : (o.title || ''), notes: n ? n.value : (o.notes || ''),
-      color: o.color, shape: clNormShape(o.shape),
+      color: o.color, shape: clNormShape(o.shape), lineStyle: clNormLineStyle(o.lineStyle),
       layerId: l ? l.value : o.layerId, newLayerName: nl ? nl.value : ''
     };
   }
@@ -7388,6 +7924,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   clOpenEditor = function (opts) {
     var ed = document.getElementById('cl-editor');
     if (!ed) return;
+    var td = document.getElementById('tools-dropdown');
+    if (td && !td.hidden) { td.hidden = true; var tb = document.getElementById('btn-tools'); if (tb) tb.setAttribute('aria-expanded', 'false'); }
     clEditor = opts;
     clHideToast();
     if (opts.mode === 'edit' && opts.featId && polyFocusKey) {
@@ -7409,6 +7947,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         opts.shape = ef ? clNormShape(ef.shape) : 'circle';
       }
       opts.shape = clNormShape(opts.shape);
+      opts.shapeTab = clNwcgShapeInfo(opts.shape) ? 'nwcg' : 'basic';
+    } else {
+      if (!opts.lineStyle) {
+        var ef2 = opts.featId ? clFeatById(opts.featId) : null;
+        opts.lineStyle = ef2 ? clNormLineStyle(ef2.lineStyle) : 'solid';
+      }
+      opts.lineStyle = clNormLineStyle(opts.lineStyle);
     }
     var head = opts.mode === 'edit' ? 'Edit ' + clKindName(opts.kind) : (opts.kind === 'pin' ? 'New Pin' : 'Save ' + clKindName(opts.kind));
     var geomBtn = '';
@@ -7423,8 +7968,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       '<label class="pc-lbl">Notes<textarea id="cl-ed-notes" rows="2" maxlength="400" placeholder="Add a note">' + esc(opts.notes || '') + '</textarea></label>' +
       '<div class="cl-ed-row"><label class="pc-lbl cl-ed-layer">Layer' + clLayerSelectHtml(layerId) + '</label></div>' +
       '<input type="text" id="cl-ed-newlayer" class="cl-newlayer" maxlength="60" placeholder="New layer name" hidden>' +
+      (opts.kind !== 'pin' ? '<div class="cl-ed-row"><label class="pc-lbl cl-ed-layer">Line Style<span class="cl-ls-wrap"><span id="cl-ed-ls-prev">' + clLineStylePreviewSvg(opts.lineStyle, opts.color) + '</span><select id="cl-ed-linestyle" class="cl-select" aria-label="Line Style">' + CL_LINE_STYLES.map(function (st) { return '<option value="' + st[0] + '"' + (st[0] === opts.lineStyle ? ' selected' : '') + '>' + st[1] + '</option>'; }).join('') + '</select></span></label></div>' : '') +
       '<div class="pc-lbl cl-ed-color">Color' + clSwatchesHtml(opts.color) + '</div>' +
-      (opts.kind === 'pin' ? clShapePickerHtml(opts.shape, opts.color) : '') +
+      (opts.kind === 'pin' ? clShapePickerHtml(opts.shape, opts.color, opts.shapeTab) : '') +
       geomBtn;
     ed.hidden = false;
     ed.setAttribute('aria-label', head);
@@ -7445,7 +7991,34 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         clEditor.color = b.getAttribute('data-cl-color');
         Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-color]'), function (x) { var on = x === b; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
         clRefreshShapePicker(ed);
-        if (clEditor.kind === 'pin' && clEditor.featId) renderPins();
+        var lsp = document.getElementById('cl-ed-ls-prev');
+        if (lsp) lsp.innerHTML = clLineStylePreviewSvg(clEditor.lineStyle, clEditor.color);
+        if (clEditor.featId) clRender();
+      });
+    });
+    var lsSel = document.getElementById('cl-ed-linestyle');
+    if (lsSel) lsSel.addEventListener('change', function () {
+      if (!clEditor) return;
+      clEditor.lineStyle = clNormLineStyle(this.value);
+      // Auto-color rule: ONLY when user actively picks a new line style (never on Edit open)
+      var autoCol = clLineStyleDefaultColor(clEditor.lineStyle);
+      if (autoCol) {
+        clEditor.color = autoCol;
+        Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-color]'), function (x) {
+          var on = x.getAttribute('data-cl-color') === autoCol;
+          x.classList.toggle('sel', on);
+          x.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+      }
+      var lsp = document.getElementById('cl-ed-ls-prev');
+      if (lsp) lsp.innerHTML = clLineStylePreviewSvg(clEditor.lineStyle, clEditor.color);
+      if (clEditor.featId) clRender();
+    });
+    Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-shptab]'), function (tb) {
+      tb.addEventListener('click', function () {
+        if (!clEditor) return;
+        clEditor.shapeTab = tb.getAttribute('data-cl-shptab');
+        clRefreshShapePicker(ed);
       });
     });
     Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-shape]'), function (b) {
@@ -7513,11 +8086,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     f.title = title; f.notes = notes; f.layerId = layer.id;
     f.color = o.color; f.colorName = clColorName(o.color);
+    f.updatedAt = clNow();
     if (o.kind === 'pin') f.shape = clNormShape(o.shape);
+    else f.lineStyle = clNormLineStyle(o.lineStyle);
+    clSetActiveLayerId(layer.id);
     var wasSaveMeasure = o.mode === 'save' && o.kind !== 'pin';
     var ed = document.getElementById('cl-editor');
     if (ed) ed.hidden = true;
     clEditor = null;
+    if (window.AtlasSync) { window.AtlasSync.queueUpsertLayer(layer); window.AtlasSync.queueUpsertFeature(f); }
     clSave(); clRender(); clRenderDrawer();
     if (wasSaveMeasure) { measurePts = []; renderMeasure(); }
     if (o.kind === 'pin' && o.mode === 'save') setPinDropActive(false);
@@ -8857,6 +9434,17 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     function baseUrl() {
       return String(ATLAS_SYNC_CONFIG.SUPABASE_URL || '').replace(/\/+$/, '');
     }
+    var SYNC_TIMEOUT_MS = 6000;
+    function syncFetch(url, opts) {
+      var o = opts ? Object.assign({}, opts) : {};
+      if (typeof AbortController !== 'undefined') {
+        var ac = new AbortController();
+        o.signal = ac.signal;
+        var tid = setTimeout(function () { try { ac.abort(); } catch (e) {} }, SYNC_TIMEOUT_MS);
+        return fetch(url, o).then(function (r) { clearTimeout(tid); return r; }, function (err) { clearTimeout(tid); throw err; });
+      }
+      return fetch(url, o);
+    }
     function isSignedIn() {
       return !!(session && session.access_token && session.user && session.user.id);
     }
@@ -8886,7 +9474,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       if (!isConfigured() || !session || !session.refresh_token) return Promise.resolve(false);
       var exp = session.expires_at ? session.expires_at * 1000 : 0;
       if (exp && Date.now() < exp - 60000) return Promise.resolve(true);
-      return fetch(baseUrl() + '/auth/v1/token?grant_type=refresh_token', {
+      return syncFetch(baseUrl() + '/auth/v1/token?grant_type=refresh_token', {
         method: 'POST',
         headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ refresh_token: session.refresh_token })
@@ -8911,6 +9499,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         properties: {
           kind: f.kind, title: f.title || '', notes: f.notes || '',
           color: f.color || '#EF4444', colorName: f.colorName || '',
+          shape: f.kind === 'pin' ? clNormShape(f.shape) : undefined,
+          lineStyle: f.kind !== 'pin' ? clNormLineStyle(f.lineStyle) : undefined,
           createdAt: f.createdAt || clNow(), updatedAt: f.updatedAt || clNow(),
           updatedByName: f.updatedByName || '',
           distanceMeters: f.distanceMeters, areaSqMeters: f.areaSqMeters, elevationFeet: f.elevationFeet
@@ -8939,6 +9529,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         notes: p.notes || '',
         color: p.color || clDefaultColor(kind),
         colorName: p.colorName || clColorName(p.color || clDefaultColor(kind)),
+        shape: kind === 'pin' ? clNormShape(p.shape) : undefined,
+        lineStyle: kind !== 'pin' ? clNormLineStyle(p.lineStyle) : undefined,
         coords: coords,
         createdAt: p.createdAt || row.updated_at || clNow(),
         updatedAt: row.updated_at || p.updatedAt || clNow(),
@@ -9057,15 +9649,15 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       syncBusy = true; syncError = '';
       updateToolsUI(); renderAccountPanel();
       return refreshIfNeeded().then(function () {
-        return fetch(baseUrl() + '/rest/v1/rpc/accept_my_invites', { method: 'POST', headers: apiHeaders(), body: '{}' }).catch(function () {});
+        return syncFetch(baseUrl() + '/rest/v1/rpc/accept_my_invites', { method: 'POST', headers: apiHeaders(), body: '{}' }).catch(function () {});
       }).then(function () {
         return flushQueue();
       }).then(function () {
         return Promise.all([
-          fetch(baseUrl() + '/rest/v1/profiles?id=eq.' + encodeURIComponent(session.user.id) + '&select=id,email,display_name', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
-          fetch(baseUrl() + '/rest/v1/agency_members?user_id=eq.' + encodeURIComponent(session.user.id) + '&select=agency_id,role,title,agencies(id,name,slug,seat_limit)', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
-          fetch(baseUrl() + '/rest/v1/layers?select=*', { headers: apiHeaders() }).then(function (r) { layersFetchOk = r.ok; return r.ok ? r.json() : []; }),
-          fetch(baseUrl() + '/rest/v1/layer_features?select=*', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; })
+          syncFetch(baseUrl() + '/rest/v1/profiles?id=eq.' + encodeURIComponent(session.user.id) + '&select=id,email,display_name', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
+          syncFetch(baseUrl() + '/rest/v1/agency_members?user_id=eq.' + encodeURIComponent(session.user.id) + '&select=agency_id,role,title,agencies(id,name,slug,seat_limit)', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
+          syncFetch(baseUrl() + '/rest/v1/layers?select=*', { headers: apiHeaders() }).then(function (r) { layersFetchOk = r.ok; return r.ok ? r.json() : []; }),
+          syncFetch(baseUrl() + '/rest/v1/layer_features?select=*', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; })
         ]);
       }).then(function (res) {
         var profs = res[0] || [], mems = res[1] || [], remLayers = res[2] || [], remFeats = res[3] || [];
@@ -9161,7 +9753,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       otpEmail = email.trim().toLowerCase();
       syncError = ''; syncNotice = '';
       renderAccountPanel();
-      fetch(baseUrl() + '/auth/v1/token?grant_type=password', {
+      syncFetch(baseUrl() + '/auth/v1/token?grant_type=password', {
         method: 'POST',
         headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: otpEmail, password: password })
@@ -9174,7 +9766,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       otpEmail = email.trim().toLowerCase();
       syncError = ''; syncNotice = '';
       renderAccountPanel();
-      fetch(baseUrl() + '/auth/v1/signup', {
+      syncFetch(baseUrl() + '/auth/v1/signup', {
         method: 'POST',
         headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: otpEmail, password: password })
@@ -9187,7 +9779,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       otpEmail = email.trim().toLowerCase();
       syncError = ''; syncNotice = '';
       renderAccountPanel();
-      fetch(baseUrl() + '/auth/v1/otp', {
+      syncFetch(baseUrl() + '/auth/v1/otp', {
         method: 'POST',
         headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: otpEmail, create_user: true })
@@ -9205,7 +9797,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     function verifyOtp(code) {
       if (!isConfigured()) return;
       syncError = ''; syncNotice = '';
-      fetch(baseUrl() + '/auth/v1/verify', {
+      syncFetch(baseUrl() + '/auth/v1/verify', {
         method: 'POST',
         headers: { 'apikey': ATLAS_SYNC_CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: otpEmail, token: code.trim(), type: 'email' })
@@ -9242,8 +9834,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       rosterLoading = true;
       renderAccountPanel();
       Promise.all([
-        fetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&select=agency_id,user_id,role,title,profiles(display_name,email)', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
-        fetch(baseUrl() + '/rest/v1/agency_invites?agency_id=eq.' + encodeURIComponent(agencyId) + '&select=id,email,role,created_at', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; })
+        syncFetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&select=agency_id,user_id,role,title,profiles(display_name,email)', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; }),
+        syncFetch(baseUrl() + '/rest/v1/agency_invites?agency_id=eq.' + encodeURIComponent(agencyId) + '&select=id,email,role,created_at', { headers: apiHeaders() }).then(function (r) { return r.ok ? r.json() : []; })
       ]).then(function (res) {
         rosterMembers = res[0] || [];
         rosterInvites = res[1] || [];
@@ -9269,18 +9861,18 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
     function updateMemberRole(agencyId, userId, newRole) {
       if (isSelfRosterId(userId)) return;
-      fetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
+      syncFetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
         method: 'PATCH', headers: apiHeaders(), body: JSON.stringify({ role: newRole })
       }).then(function () { loadRoster(agencyId); });
     }
     function removeMember(agencyId, userId) {
       if (isSelfRosterId(userId)) return;
-      fetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
+      syncFetch(baseUrl() + '/rest/v1/agency_members?agency_id=eq.' + encodeURIComponent(agencyId) + '&user_id=eq.' + encodeURIComponent(userId), {
         method: 'DELETE', headers: apiHeaders()
       }).then(function () { loadRoster(agencyId); });
     }
     function inviteMember(agencyId, email, role) {
-      fetch(baseUrl() + '/rest/v1/agency_invites', {
+      syncFetch(baseUrl() + '/rest/v1/agency_invites', {
         method: 'POST', headers: apiHeaders({ 'Prefer': 'resolution=merge-duplicates' }),
         body: JSON.stringify({ agency_id: agencyId, email: email.trim().toLowerCase(), role: role, invited_by: session.user.id })
       }).then(function (r) {
@@ -9290,7 +9882,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       }).catch(function (e) { syncError = e.message; renderAccountPanel(); });
     }
     function deleteInvite(inviteId) {
-      fetch(baseUrl() + '/rest/v1/agency_invites?id=eq.' + encodeURIComponent(inviteId), {
+      syncFetch(baseUrl() + '/rest/v1/agency_invites?id=eq.' + encodeURIComponent(inviteId), {
         method: 'DELETE', headers: apiHeaders()
       }).then(function () { loadRoster(rosterAgencyId); });
     }
@@ -9300,7 +9892,8 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var ms = getMemberships();
       var prefix = ms.length > 1 ? (ms.length + ' agencies') : (ms[0] ? (ms[0].agencySlug ? ms[0].agencySlug.toUpperCase() : ms[0].agencyName) : 'Personal');
       if (syncBusy) return prefix + ' · Syncing…';
-      if (!navigator.onLine || queue.length) return prefix + ' · ' + (queue.length ? queue.length + ' pending' : 'Offline');
+      if (!navigator.onLine) return queue.length ? ('Offline · ' + queue.length + ' pending') : 'Offline';
+      if (queue.length) return prefix + ' · ' + queue.length + ' pending';
       return prefix + ' · Synced';
     }
 
@@ -9357,7 +9950,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var pinOn = !!pinDropActive;
       toolsDrop.innerHTML =
         '<button type="button" class="td-item' + (mbOn ? ' active' : '') + '" data-td="mapbook" role="menuitem"><span class="td-ico">&#128214;</span><span class="td-txt"><span>Mapbook</span></span>' + (mbOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
-        '<button type="button" class="td-item' + (msOn ? ' active' : '') + '" data-td="measure" role="menuitem"><span class="td-ico">&#128207;</span><span class="td-txt"><span>Measure</span></span>' + (msOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
+        '<button type="button" class="td-item' + (msOn ? ' active' : '') + '" data-td="measure" role="menuitem"><span class="td-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M15 5 5 15"/><path d="M2 8l6-6 14 14-6 6Z" opacity="0.55"/></svg></span><span class="td-txt"><span>Measure &amp; Draw</span></span>' + (msOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<button type="button" class="td-item' + (pinOn ? ' active' : '') + '" data-td="pins" role="menuitem"><span class="td-ico">&#128205;</span><span class="td-txt"><span>Drop Pin</span></span>' + (pinOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<div class="td-div"></div>' +
         '<button type="button" class="td-item" data-td="account" role="menuitem"><span class="td-ico ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg></span><span class="td-txt"><span>Account &amp; Sync</span><span class="td-sub ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '">' + esc(syncSubtitle()) + '</span></span></button>';
@@ -9423,7 +10016,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         }
         h += '</div>';
 
-        var syncTxt = syncBusy ? 'Syncing…' : (queue.length ? ('Offline · ' + queue.length + ' changes waiting') : (meta.lastSyncedAt ? 'Synced' : 'Ready to sync'));
+        var syncTxt = syncBusy ? 'Syncing…' : (!navigator.onLine ? (queue.length ? ('Offline · ' + queue.length + ' pending') : 'Offline') : (queue.length ? (queue.length + ' pending') : (meta.lastSyncedAt ? 'Synced' : 'Ready to sync')));
         var syncStamp = (!syncBusy && !queue.length && meta.lastSyncedAt) ? shortSyncStamp(meta.lastSyncedAt) : '';
         var syncWarn = !!(syncBusy || queue.length || !navigator.onLine);
         h += '<div class="ap-card ap-syncbar"><span class="ap-sync-status ' + (syncWarn ? 'warn' : 'ok') + '"><span class="ap-sync-dot" aria-hidden="true"></span>' + (syncStamp ? '<span class="ap-sync-lines"><span>' + esc(syncTxt) + '</span><span class="ap-sync-stamp">' + esc(syncStamp) + '</span></span>' : esc(syncTxt)) + '</span><button type="button" class="ap-syncbtn" id="ap-syncnow"' + (syncBusy ? ' disabled' : '') + '>Sync Now</button></div>';
@@ -9597,7 +10190,14 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }
 
     window.addEventListener('online', function () { if (isSignedIn()) syncNow(); else updateToolsUI(); });
-    window.addEventListener('offline', updateToolsUI);
+    window.addEventListener('offline', function () { updateToolsUI(); renderAccountPanel(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && isSignedIn() && isConfigured() && navigator.onLine) syncNow();
+    });
+    // Quiet 5-minute foreground refresh while open and online
+    setInterval(function () {
+      if (document.visibilityState === 'visible' && isSignedIn() && isConfigured() && navigator.onLine) syncNow();
+    }, 300000);
 
     window.AtlasSync = {
       isConfigured: isConfigured,
