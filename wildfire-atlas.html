@@ -1835,6 +1835,111 @@ body.theme-light .ap-link-danger { color: #DC2626; }
 body.theme-light .ap-privacy-link { color: #475569; }
 body.theme-light .ap-privacy-link:hover { color: #0F172A; }
 
+/* ===== Wildfire Atlas 1.1.3 (14) parity pass: short-window panel scrolling ===== */
+/* Right-side / floating panels never grow past the map; they scroll inside instead. */
+.mapwrap .stylepanel,
+.mapwrap .offpanel,
+.mapwrap .searchpanel,
+.mapwrap .gridpanel,
+.mapwrap .drawer,
+.mapwrap .account-panel,
+.mapwrap .tools-dropdown,
+.mapwrap .route-origin-sheet {
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.32) transparent;
+}
+.mapwrap .stylepanel { max-height: calc(100% - 80px); }
+.mapwrap .account-panel { max-height: calc(100% - 68px); }
+.mapwrap .tools-dropdown { max-height: calc(100% - 76px); }
+.mapwrap .drawer .dscroll,
+.mapwrap .ros-list,
+.mapwrap .rt-steps,
+.mapwrap .cl-chip-pop,
+.mapwrap .atlas-pop,
+.mapwrap #pin-card {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.32) transparent;
+}
+.mapwrap .stylepanel::-webkit-scrollbar,
+.mapwrap .offpanel::-webkit-scrollbar,
+.mapwrap .searchpanel::-webkit-scrollbar,
+.mapwrap .gridpanel::-webkit-scrollbar,
+.mapwrap .account-panel::-webkit-scrollbar,
+.mapwrap .tools-dropdown::-webkit-scrollbar,
+.mapwrap .drawer .dscroll::-webkit-scrollbar,
+.mapwrap .route-origin-sheet::-webkit-scrollbar,
+.mapwrap .cl-chip-pop::-webkit-scrollbar,
+.mapwrap .atlas-pop::-webkit-scrollbar,
+.mapwrap #pin-card::-webkit-scrollbar { width: 6px; height: 6px; }
+.mapwrap .stylepanel::-webkit-scrollbar-thumb,
+.mapwrap .offpanel::-webkit-scrollbar-thumb,
+.mapwrap .searchpanel::-webkit-scrollbar-thumb,
+.mapwrap .gridpanel::-webkit-scrollbar-thumb,
+.mapwrap .account-panel::-webkit-scrollbar-thumb,
+.mapwrap .tools-dropdown::-webkit-scrollbar-thumb,
+.mapwrap .drawer .dscroll::-webkit-scrollbar-thumb,
+.mapwrap .route-origin-sheet::-webkit-scrollbar-thumb,
+.mapwrap .cl-chip-pop::-webkit-scrollbar-thumb,
+.mapwrap .atlas-pop::-webkit-scrollbar-thumb,
+.mapwrap #pin-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.32); border-radius: 3px; }
+.mapwrap .stylepanel::-webkit-scrollbar-track,
+.mapwrap .offpanel::-webkit-scrollbar-track,
+.mapwrap .searchpanel::-webkit-scrollbar-track,
+.mapwrap .gridpanel::-webkit-scrollbar-track,
+.mapwrap .account-panel::-webkit-scrollbar-track,
+.mapwrap .tools-dropdown::-webkit-scrollbar-track,
+.mapwrap .drawer .dscroll::-webkit-scrollbar-track { background: transparent; }
+
+/* Save/Edit feature sheet is centered; keep it inside short windows and scroll its body.
+   The Line Style menu is a child of the editor, so it stays visible while closed-over space allows;
+   when the editor must scroll, the menu is positioned against the editor's scroll box. */
+.mapwrap .cl-editor {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.32) transparent;
+}
+.mapwrap .cl-editor.ls-menu-open { overflow: visible; }
+
+/* Phone / tablet bottom sheets keep their own 78% / 70% caps. */
+@media (max-width:768px) {
+  .mapwrap .stylepanel,
+  .mapwrap .searchpanel,
+  .mapwrap .drawer,
+  .mapwrap .offpanel { max-height: 78%; }
+  .mapwrap .gridpanel { max-height: 78%; }
+}
+@media (max-height:500px) and (max-width:960px) {
+  .mapwrap .searchpanel, .mapwrap .stylepanel, .mapwrap .drawer, .mapwrap .offpanel {
+    max-height: 100% !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Toggle switches: no stray mouse-click focus box; keyboard focus stays clearly marked. */
+.tglrow input[type=checkbox]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.tglrow:focus:not(:focus-visible) { outline: none; }
+.tglrow input[type=checkbox]:focus-visible { outline: 3px solid #D9A400; outline-offset: 2px; border-radius: 17px; }
+
+
+/* 1.1.3 (14) parity: Locate button uses the iOS location / location.fill / location.north.line.fill glyphs */
+#btn-gps .gps-ico{display:none;vertical-align:middle}
+#btn-gps .gps-off{display:inline-block}
+#btn-gps.on-follow .gps-off,#btn-gps.on-compass .gps-off{display:none}
+#btn-gps.on-follow .gps-follow{display:inline-block}
+#btn-gps.on-compass .gps-compass{display:inline-block}
+#btn-gps{display:flex;align-items:center;justify-content:center}
+
 </style>
 <style>.nav{position:sticky;top:0;z-index:50;background:#051633;border-bottom:3px solid #FFCC00;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,32px);height:64px;display:flex;align-items:center;justify-content:space-between}
@@ -1942,7 +2047,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 <div class="mapbtns">
 <div class="zoomgrp"><button type="button" id="btn-zin" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="btn-zout" title="Zoom out" aria-label="Zoom out">&minus;</button></div>
 <button type="button" id="btn-reset" title="Reset view" aria-label="Reset view"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/><path d="M9.5 20.5v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg></button>
-<button type="button" id="btn-gps" title="My location" aria-label="My location">&#9678;</button>
+<button type="button" id="btn-gps" title="My location" aria-label="My location"><svg class="gps-ico gps-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 3.4 3.9 10.3c-.6.25-.55 1.1.07 1.28l6.2 1.8 1.8 6.2c.18.62 1.03.67 1.28.07L20.6 3.4z"/></svg><svg class="gps-ico gps-follow" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 3.4 3.9 10.3c-.6.25-.55 1.1.07 1.28l6.2 1.8 1.8 6.2c.18.62 1.03.67 1.28.07L20.6 3.4z"/></svg><svg class="gps-ico gps-compass" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2 20.4 21.2 12 17.1 3.6 21.2 12 2.2z"/></svg></button>
 <button type="button" id="compass-rose" class="compass-rose" hidden aria-label="Reset map to north" title="Reset to north"><svg class="needle" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,1 17,13 13,11 9,13" fill="#AB1515"/><polygon points="13,25 17,13 13,15 9,13" fill="#E2E8F0"/></svg><span class="deg">0°</span></button>
 <button type="button" id="btn-fs" title="Fullscreen" aria-label="Fullscreen" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
 </div>
@@ -10209,9 +10314,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       var msOn = !!measureActive;
       var pinOn = !!pinDropActive;
       toolsDrop.innerHTML =
-        '<button type="button" class="td-item' + (mbOn ? ' active' : '') + '" data-td="mapbook" role="menuitem"><span class="td-ico">&#128214;</span><span class="td-txt"><span>Mapbook</span></span>' + (mbOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
+        '<button type="button" class="td-item' + (mbOn ? ' active' : '') + '" data-td="mapbook" role="menuitem"><span class="td-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.3L18.5 8.2V19a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.6 3.6V8.3h4.8"/><path d="M8.3 12h7.2M8.3 15h7.2M8.3 18h4.6"/></svg></span><span class="td-txt"><span>Mapbook</span></span>' + (mbOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<button type="button" class="td-item' + (msOn ? ' active' : '') + '" data-td="measure" role="menuitem"><span class="td-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M15 5 5 15"/><path d="M2 8l6-6 14 14-6 6Z" opacity="0.55"/></svg></span><span class="td-txt"><span>Measure &amp; Draw</span></span>' + (msOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
-        '<button type="button" class="td-item' + (pinOn ? ' active' : '') + '" data-td="pins" role="menuitem"><span class="td-ico">&#128205;</span><span class="td-txt"><span>Drop Pin</span></span>' + (pinOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
+        '<button type="button" class="td-item' + (pinOn ? ' active' : '') + '" data-td="pins" role="menuitem"><span class="td-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c-2.8 0-5 2.2-5 4.9 0 3.6 5 8.4 5 8.4s5-4.8 5-8.4c0-2.7-2.2-4.9-5-4.9z"/><circle cx="12" cy="7.7" r="1.8"/><ellipse cx="12" cy="19" rx="6.4" ry="2.2"/></svg></span><span class="td-txt"><span>Drop Pin</span></span>' + (pinOn ? '<span class="td-badge">On</span>' : '') + '</button>' +
         '<div class="td-div"></div>' +
         '<button type="button" class="td-item" data-td="account" role="menuitem"><span class="td-ico ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg></span><span class="td-txt"><span>Account &amp; Sync</span><span class="td-sub ' + (isSignedIn() ? ((queue.length || syncBusy || !navigator.onLine) ? 'td-sync-warn' : 'td-sync-ok') : '') + '">' + esc(syncSubtitle()) + '</span></span></button>';
     }
@@ -10539,6 +10644,40 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       else if (mq.addListener) mq.addListener(updateInputBlockVisibility);
     });
   } catch (e) {}
+
+// ===== Wildfire Atlas 1.1.3 (14) parity pass: keep panel scrolling from reaching the map =====
+(function () {
+  var PANEL_SEL = '.stylepanel,.drawer,.offpanel,.searchpanel,.gridpanel,.account-panel,.tools-dropdown,' +
+    '.route-origin-sheet,.cl-editor,.pin-card,.tool-card,.atlas-pop,.maplibregl-popup,.cl-chip-pop,.dscroll,.ros-list';
+  function stopIfPanel(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(PANEL_SEL)) e.stopPropagation();
+  }
+  function wire(el) {
+    if (!el || el._atlasScrollIsolated) return;
+    el._atlasScrollIsolated = true;
+    // Bubble phase on the panel itself: children still get the event (native scroll, sheet swipe),
+    // but it never reaches the map container or MapLibre handlers underneath.
+    el.addEventListener('wheel', stopIfPanel, { passive: true });
+    el.addEventListener('touchmove', stopIfPanel, { passive: true });
+    el.addEventListener('gesturestart', stopIfPanel, { passive: true });
+    el.addEventListener('gesturechange', stopIfPanel, { passive: true });
+  }
+  function wireAll() { document.querySelectorAll(PANEL_SEL).forEach(wire); }
+  wireAll();
+  var wrap = document.getElementById('mapwrap') || document.body;
+  if (window.MutationObserver) {
+    try { new MutationObserver(wireAll).observe(wrap, { childList: true, subtree: true }); } catch (e) {}
+  }
+
+  // Save/Edit sheet: let the Line Style menu escape the scroll box while it is open.
+  var ed = document.getElementById('cl-editor');
+  if (ed && window.MutationObserver) {
+    var sync = function () { ed.classList.toggle('ls-menu-open', !!document.getElementById('cl-ed-ls-pop')); };
+    try { new MutationObserver(sync).observe(ed, { childList: true }); } catch (e) {}
+    sync();
+  }
+})();
 
 </script>
 <script>(function(){var s=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);if(!s)return;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var href=a.getAttribute("href");if(!href||href.charAt(0)==="#"||/^(mailto:|tel:|javascript:)/i.test(href))return;var u;try{u=new URL(href,location.href);}catch(err){return;}if(u.origin!==location.origin)return;if((a.getAttribute("target")||"").toLowerCase()==="_blank"){e.preventDefault();location.href=u.href;}},true);})();</script>
