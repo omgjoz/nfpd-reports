@@ -5979,23 +5979,23 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addLayer({ id: 'nfpd-measure-area-fill', type: 'fill', source: 'nfpd-measure', filter: ['==', '$type', 'Polygon'],
         paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.22] } });
       map.addLayer({ id: 'nfpd-measure-line-casing', type: 'line', source: 'nfpd-measure',
-        filter: ['==', '$type', 'LineString'],
+        filter: ['==', ['geometry-type'], 'LineString'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.72 } });
       map.addLayer({ id: 'nfpd-measure-line', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
+        filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5 } });
       map.addLayer({ id: 'nfpd-measure-line-dashed', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
+        filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5, 'line-dasharray': [4, 2.5] } });
       map.addLayer({ id: 'nfpd-measure-line-dotted', type: 'line', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
+        filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.6, 'line-dasharray': [0.5, 2.2] } });
       map.addLayer({ id: 'nfpd-measure-line-sym', type: 'symbol', source: 'nfpd-measure',
-        filter: ['all', ['==', '$type', 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
+        filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
         layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
       // Midpoint dots (insert a vertex mid-segment), drawn just below the real vertices
       map.addLayer({ id: 'nfpd-measure-midpoints', type: 'circle', source: 'nfpd-measure',
@@ -6549,22 +6549,22 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addSource(CL_LBL_SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'nfpd-custom-fill', type: 'fill', source: CL_SRC, filter: ['==', '$type', 'Polygon'],
         paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.25] } });
-      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['==', '$type', 'LineString'],
+      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['==', ['geometry-type'], 'LineString'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.65 } });
-      map.addLayer({ id: 'nfpd-custom-outline', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', 'kind', 'shape-border'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
+      map.addLayer({ id: 'nfpd-custom-outline', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'kind'], 'shape-border'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.2 } });
-      map.addLayer({ id: 'nfpd-custom-line', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', 'kind', 'line'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
+      map.addLayer({ id: 'nfpd-custom-line', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'kind'], 'line'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.5 } });
-      map.addLayer({ id: 'nfpd-custom-line-dashed', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
+      map.addLayer({ id: 'nfpd-custom-line-dashed', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.4, 'line-dasharray': [4, 2.5] } });
-      map.addLayer({ id: 'nfpd-custom-line-dotted', type: 'line', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
+      map.addLayer({ id: 'nfpd-custom-line-dotted', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.5, 'line-dasharray': [0.5, 2.2] } });
-      map.addLayer({ id: 'nfpd-custom-line-sym', type: 'symbol', source: CL_SRC, filter: ['all', ['==', '$type', 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
+      map.addLayer({ id: 'nfpd-custom-line-sym', type: 'symbol', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
         layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
       map.addLayer({ id: 'nfpd-custom-labels', type: 'symbol', source: CL_LBL_SRC,
         layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-offset': [0, 0], 'text-allow-overlap': false, 'text-padding': 3 },
