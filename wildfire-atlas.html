@@ -6266,35 +6266,41 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     } catch (e) {}
     return true;
   }
-  function clLineStyleMenuPreviewColor(style, selectedColor, dark) {
-    var st = clNormLineStyle(style);
-    if (st === 'fire_edge') return '#EF4444';
-    if (st === 'dozer_line' || st === 'hand_line') return dark ? '#E2E8F0' : '#141414';
+  // All 6 previews use the currently selected color. White in Light Mode = true white + subtle dark outline;
+  // Black in Dark Mode = true black + crisp light halo; Yellow in Light Mode = faint dark outline.
+  function clLineStyleMenuPreviewPaint(selectedColor, dark) {
     var h = String(selectedColor || '#06B6D4').toUpperCase();
-    if (!dark && (h === '#F8FAFC' || h === '#FFFFFF' || h === '#FFF')) return '#334155';
-    if (dark && (h === '#141414' || h === '#000000' || h === '#111111')) return '#E2E8F0';
-    if (!dark && h === '#EAB308') return '#CA8A04';
-    return h;
+    var isWhite = (h === '#F8FAFC' || h === '#FFFFFF' || h === '#FFF');
+    var isBlack = (h === '#141414' || h === '#000000' || h === '#111111' || h === '#000');
+    var halo = null;
+    if (!dark && isWhite) halo = 'rgba(15, 23, 42, 0.58)';
+    else if (dark && isBlack) halo = 'rgba(241, 245, 249, 0.78)';
+    else if (!dark && h === '#EAB308') halo = 'rgba(15, 23, 42, 0.28)';
+    return { color: isWhite ? '#FFFFFF' : h, halo: halo };
   }
   function clLineStyleMenuPreviewSvg(style, selectedColor, dark) {
     var st = clNormLineStyle(style);
-    var c = clLineStyleMenuPreviewColor(st, selectedColor, dark);
-    var g = '';
-    var A = ' stroke="' + c + '" stroke-linecap="round" stroke-linejoin="round"';
-    if (st === 'dashed') {
-      [2, 17.5, 33].forEach(function (x) { g += '<line x1="' + x + '" y1="8" x2="' + (x + 9) + '" y2="8"' + A + ' stroke-width="2.2"/>'; });
-    } else if (st === 'dotted') {
-      [3.6, 12.8, 22, 31.2, 40.4].forEach(function (x) { g += '<circle cx="' + x + '" cy="8" r="1.6" fill="' + c + '"/>'; });
-    } else {
-      g += '<line x1="2" y1="8" x2="42" y2="8"' + A + ' stroke-width="2.2"/>';
+    var paint = clLineStyleMenuPreviewPaint(selectedColor, dark);
+    function shapes(c, extra) {
+      var g = '';
+      var A = ' stroke="' + c + '" stroke-linecap="round" stroke-linejoin="round"';
+      if (st === 'dashed') {
+        [2, 17.5, 33].forEach(function (x) { g += '<line x1="' + x + '" y1="8" x2="' + (x + 9) + '" y2="8"' + A + ' stroke-width="' + (2.2 + extra) + '"/>'; });
+      } else if (st === 'dotted') {
+        [3.6, 12.8, 22, 31.2, 40.4].forEach(function (x) { g += '<circle cx="' + x + '" cy="8" r="' + (1.6 + extra / 2) + '" fill="' + c + '"/>'; });
+      } else {
+        g += '<line x1="2" y1="8" x2="42" y2="8"' + A + ' stroke-width="' + (2.2 + extra) + '"/>';
+      }
+      if (st === 'fire_edge') {
+        [11, 22, 33].forEach(function (x) { g += '<line x1="' + x + '" y1="8" x2="' + x + '" y2="2.5"' + A + ' stroke-width="' + (2 + extra) + '"/>'; });
+      } else if (st === 'dozer_line') {
+        [15, 30].forEach(function (x) { g += '<path d="M' + (x - 3.2) + ' 4.4L' + (x + 3.2) + ' 11.6M' + (x + 3.2) + ' 4.4L' + (x - 3.2) + ' 11.6"' + A + ' stroke-width="' + (1.9 + extra) + '"/>'; });
+      } else if (st === 'hand_line') {
+        [15, 30].forEach(function (x) { g += '<path d="M' + (x - 2.8) + ' 3.8v8.4M' + (x + 2.8) + ' 3.8v8.4M' + (x - 2.8) + ' 8h5.6"' + A + ' stroke-width="' + (1.9 + extra) + '"/>'; });
+      }
+      return g;
     }
-    if (st === 'fire_edge') {
-      [11, 22, 33].forEach(function (x) { g += '<line x1="' + x + '" y1="8" x2="' + x + '" y2="2.5"' + A + ' stroke-width="2"/>'; });
-    } else if (st === 'dozer_line') {
-      [15, 30].forEach(function (x) { g += '<path d="M' + (x - 3.2) + ' 4.4L' + (x + 3.2) + ' 11.6M' + (x + 3.2) + ' 4.4L' + (x - 3.2) + ' 11.6"' + A + ' stroke-width="1.9"/>'; });
-    } else if (st === 'hand_line') {
-      [15, 30].forEach(function (x) { g += '<path d="M' + (x - 2.8) + ' 3.8v8.4M' + (x + 2.8) + ' 3.8v8.4M' + (x - 2.8) + ' 8h5.6"' + A + ' stroke-width="1.9"/>'; });
-    }
+    var g = (paint.halo ? shapes(paint.halo, paint.halo.indexOf('0.28') >= 0 ? 1.0 : 1.6) : '') + shapes(paint.color, 0);
     return '<svg class="ls-prev-svg ls-menu-prev" width="44" height="16" viewBox="0 0 44 16" aria-hidden="true">' + g + '</svg>';
   }
   function clLineStylePreviewSvg(style, color) {
