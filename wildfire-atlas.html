@@ -4,17 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>Wildfire Atlas</title>
 <link rel="canonical" href="https://wildfireatlas.app/map/">
 <script>
-  // Wildfire Atlas has moved to wildfireatlas.app/map/. Keep any query string or hash (shared links, map position).
-  location.replace('https://wildfireatlas.app/map/' + location.search + location.hash);
+(async function () {
+  // Members who have unlocked nederlandfire.report can open the NFPD map directly.
+  // Other visitors are sent to the normal agency selection and password screen.
+  var base = 'https://wildfireatlas.app/map/' + location.search;
+  var target = base + location.hash;
+  var signed = '295e9f0248db3fbc714ff44a0858dbfdb36ea09b95777038195c481d6df7df5f1d4b41f67fb68d4c9d6eb128d88bcc0b6e3e120a95f0bde34fe56e28834e99cd8ca8aff4a10f62bbfbd4f365995c6fc1';
+  function bytes(hex) {
+    if (!/^(?:[0-9a-f]{2})+$/i.test(hex)) throw new Error('Invalid data');
+    var out = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+    return out;
+  }
+  try {
+    var saved = localStorage.getItem('staticrypt_passphrase');
+    var expiration = localStorage.getItem('staticrypt_expiration');
+    var expired = expiration && Date.now() > parseInt(expiration, 10);
+    if (saved && !expired && window.crypto && crypto.subtle) {
+      var raw = bytes(saved);
+      var encrypted = signed.slice(64);
+      var hmac = await crypto.subtle.importKey('raw', raw, {name:'HMAC', hash:'SHA-256'}, false, ['verify']);
+      var verified = await crypto.subtle.verify('HMAC', hmac, bytes(signed.slice(0,64)), new TextEncoder().encode(encrypted));
+      if (verified) {
+        var key = await crypto.subtle.importKey('raw', raw, {name:'AES-CBC'}, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({name:'AES-CBC', iv:bytes(encrypted.slice(0,32))}, key, bytes(encrypted.slice(32)));
+        var token = new TextDecoder().decode(plain);
+        if (/^[0-9a-f]{16}$/.test(token)) target = base + '#nfpd=' + token;
+      }
+    }
+  } catch (e) {}
+  var link = document.getElementById('go');
+  if (link) link.href = target;
+  window.nfpdAtlasTarget = target;
+  location.replace(target);
+})();
 </script>
-<meta http-equiv="refresh" content="0; url=https://wildfireatlas.app/map/">
+<noscript><meta http-equiv="refresh" content="0; url=https://wildfireatlas.app/map/"></noscript>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#051633;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}a{color:#D9A400;font-weight:600}</style>
 </head>
 <body>
 <p>Wildfire Atlas has moved to <a id="go" href="https://wildfireatlas.app/map/">wildfireatlas.app/map/</a>.</p>
-<script>document.getElementById('go').href = 'https://wildfireatlas.app/map/' + location.search + location.hash;</script>
+<script>document.getElementById('go').href = window.nfpdAtlasTarget || ('https://wildfireatlas.app/map/' + location.search + location.hash);</script>
 </body>
 </html>
