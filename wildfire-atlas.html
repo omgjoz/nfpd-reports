@@ -8122,9 +8122,9 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       clEditor.lineStyle = clNormLineStyle(v);
       var nm = document.getElementById('cl-ed-ls-name');
       if (nm) nm.textContent = clLineStyleLabel(clEditor.lineStyle);
-      // Auto-color rule: ONLY when user actively picks a new line style (never on Edit open)
+      // Auto-color rule: ONLY when creating a new line/shape; preserve existing colors when editing
       var autoCol = clLineStyleDefaultColor(clEditor.lineStyle);
-      if (autoCol) {
+      if (clEditor.mode === 'save' && autoCol) {
         clEditor.color = autoCol;
         Array.prototype.forEach.call(ed.querySelectorAll('[data-cl-color]'), function (x) {
           var on = x.getAttribute('data-cl-color') === autoCol;
