@@ -1772,12 +1772,18 @@ body.geom-editing #measure-card,body.geom-editing #pin-card{visibility:hidden}
 .cl-shape-tab{border:0;background:transparent;color:rgba(226,232,240,0.78);font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;cursor:pointer;line-height:1.2}
 .cl-shape-tab.sel{background:#0A84FF;color:#FFFFFF}
 .mc-row3{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+.mc-color-btn{flex:none;width:32px;height:32px;margin:0 auto;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mc-color-btn:hover{background:rgba(255,255,255,0.18)}
+.mc-color-dot{display:block;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.75);box-shadow:0 0 0 1px rgba(10,20,32,0.35)}
+.mc-color-dot.is-black{border-color:rgba(255,255,255,0.9)}
+.mc-color-sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,0.45);flex:none}
+.mc-color-sw.is-black{border-color:rgba(255,255,255,0.85)}
 .bar-chip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.1);color:#F8FAFC;font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
 .bar-chip:hover{background:rgba(255,255,255,0.18)}
 .bar-chip svg{flex:none}
 .bar-chip-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .bar-chip-caret{opacity:0.7;font-size:10px;flex:none}
-.mc-layer-chip{flex:1 1 0;max-width:56%}
+.mc-layer-chip{flex:0 1 auto;max-width:52%}
 .mc-style-chip{flex:0 1 auto}
 .droppin-bar{display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px)}
 .droppin-bar .dp-title{font-weight:700;white-space:nowrap}
@@ -2049,7 +2055,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
 (function () {
   'use strict';
   var ATLAS_VERSION = '1.1.1';
-  var ATLAS_BUILD = '11';
+  var ATLAS_BUILD = '12';
   var ATLAS_SYNC_CONFIG = {
     SUPABASE_URL: 'https://ibhjlpxakpalwapypkhz.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_Vuv-54W-ck9GpAhXvL2lrA_lNGX6qeq'
@@ -5980,13 +5986,20 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     }, true);
   }
 
+  var MEASURE_LAYER_IDS = ['nfpd-measure-area-fill', 'nfpd-measure-line-casing', 'nfpd-measure-line',
+    'nfpd-measure-line-dashed', 'nfpd-measure-line-dotted', 'nfpd-measure-line-sym', 'nfpd-measure-midpoints', 'nfpd-measure-points'];
+  // 1.1.1 (12): keep the live drawing above saved custom shapes, lines, and labels.
+  function clRaiseMeasureLayers() {
+    if (!map) return;
+    MEASURE_LAYER_IDS.forEach(function (id) { if (map.getLayer(id)) map.moveLayer(id); });
+  }
   function ensureToolLayers() {
     if (!map.getSource('nfpd-measure')) {
       map.addSource('nfpd-measure', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'nfpd-measure-area-fill', type: 'fill', source: 'nfpd-measure', filter: ['==', '$type', 'Polygon'],
         paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.22] } });
       map.addLayer({ id: 'nfpd-measure-line-casing', type: 'line', source: 'nfpd-measure',
-        filter: ['==', ['geometry-type'], 'LineString'],
+        filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.72 } });
       map.addLayer({ id: 'nfpd-measure-line', type: 'line', source: 'nfpd-measure',
@@ -5996,11 +6009,11 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addLayer({ id: 'nfpd-measure-line-dashed', type: 'line', source: 'nfpd-measure',
         filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5, 'line-dasharray': [4, 2.5] } });
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.5, 'line-dasharray': [2, 1.8] } });
       map.addLayer({ id: 'nfpd-measure-line-dotted', type: 'line', source: 'nfpd-measure',
         filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.6, 'line-dasharray': [0.5, 2.2] } });
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'line-width': 3.6, 'line-dasharray': [0.4, 1.8] } });
       map.addLayer({ id: 'nfpd-measure-line-sym', type: 'symbol', source: 'nfpd-measure',
         filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
         layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
@@ -6012,6 +6025,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addLayer({ id: 'nfpd-measure-points', type: 'circle', source: 'nfpd-measure', filter: ['all', ['==', '$type', 'Point'], ['!=', 'measureMidpoint', true]],
         paint: { 'circle-radius': 6, 'circle-color': ['coalesce', ['get', 'color'], '#00E5FF'], 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 2 } });
     }
+    clRaiseMeasureLayers();
   }
 
   function renderMeasure() {
@@ -6369,6 +6383,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
   }
   var clActiveLayerId = null;
   var measureLineStyle = 'solid';
+  var measureColorOverride = null; // 1.1.1 (12): user-picked live drawing color (hex) or null for auto
   function clGetActiveLayerId() {
     if (clActiveLayerId) {
       var l = clLayerById(clActiveLayerId);
@@ -6394,9 +6409,22 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     return editable;
   }
   function clMeasureDrawColor() {
+    if (measureColorOverride) return measureColorOverride;
     var auto = clLineStyleDefaultColor(measureLineStyle);
     if (auto) return auto;
-    return measureMode === 'area' ? '#EF4444' : '#00E5FF';
+    return measureMode === 'area' ? '#EF4444' : '#06B6D4';
+  }
+  function clOpenColorChipMenu(anchorEl) {
+    var cur = String(clMeasureDrawColor()).toUpperCase();
+    var items = CL_COLORS.map(function (c) {
+      return { value: c[1], label: c[0], selected: String(c[1]).toUpperCase() === cur,
+        iconHtml: '<span class="mc-color-sw' + (c[0] === 'Black' ? ' is-black' : '') + '" style="background:' + c[1] + '"></span>' };
+    });
+    clOpenChipPopover(anchorEl, items, function (val) {
+      measureColorOverride = val;
+      clRefreshBarChips();
+      renderMeasure();
+    });
   }
   function clRefreshBarChips() {
     var active = clLayerById(clGetActiveLayerId()) || clDefaultLayer();
@@ -6404,6 +6432,12 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (mLbl) mLbl.textContent = active.name;
     var dpLbl = document.getElementById('dp-layer-name');
     if (dpLbl) dpLbl.textContent = active.name;
+    var cDot = document.getElementById('mc-color-dot');
+    if (cDot) {
+      var cc = clMeasureDrawColor();
+      cDot.style.background = cc;
+      cDot.classList.toggle('is-black', String(cc).toUpperCase() === '#141414');
+    }
     var stPrev = document.getElementById('mc-style-prev');
     var stName = document.getElementById('mc-style-name');
     if (stPrev) stPrev.innerHTML = clLineStylePreviewSvg(measureLineStyle, clMeasureDrawColor());
@@ -6540,6 +6574,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     });
     clOpenChipPopover(anchorEl, items, function (val) {
       measureLineStyle = clNormLineStyle(val);
+      if (clLineStyleDefaultColor(measureLineStyle)) measureColorOverride = null; // Fire Edge -> Red, Dozer/Hand Line -> Black
       clRefreshBarChips();
       renderMeasure();
     });
@@ -6669,7 +6704,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       map.addSource(CL_LBL_SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({ id: 'nfpd-custom-fill', type: 'fill', source: CL_SRC, filter: ['==', '$type', 'Polygon'],
         paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['case', ['==', ['get', 'color'], '#141414'], 0.10, 0.25] } });
-      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['==', ['geometry-type'], 'LineString'],
+      map.addLayer({ id: 'nfpd-custom-casing', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': ['case', ['==', ['get', 'color'], '#141414'], 'rgba(248,250,252,0.88)', '#0A1420'], 'line-width': 5.8, 'line-opacity': 0.65 } });
       map.addLayer({ id: 'nfpd-custom-outline', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'kind'], 'shape-border'], ['!=', ['get', 'lineStyle'], 'dashed'], ['!=', ['get', 'lineStyle'], 'dotted']],
@@ -6680,15 +6715,16 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
         paint: { 'line-color': ['get', 'color'], 'line-width': 3.5 } });
       map.addLayer({ id: 'nfpd-custom-line-dashed', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dashed']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['get', 'color'], 'line-width': 3.4, 'line-dasharray': [4, 2.5] } });
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3.4, 'line-dasharray': [2, 1.8] } });
       map.addLayer({ id: 'nfpd-custom-line-dotted', type: 'line', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['==', ['get', 'lineStyle'], 'dotted']],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['get', 'color'], 'line-width': 3.5, 'line-dasharray': [0.5, 2.2] } });
+        paint: { 'line-color': ['get', 'color'], 'line-width': 3.5, 'line-dasharray': [0.4, 1.8] } });
       map.addLayer({ id: 'nfpd-custom-line-sym', type: 'symbol', source: CL_SRC, filter: ['all', ['==', ['geometry-type'], 'LineString'], ['!=', ['coalesce', ['get', 'lsIcon'], ''], '']],
         layout: { 'symbol-placement': 'line', 'symbol-spacing': 26, 'icon-image': ['get', 'lsIcon'], 'icon-size': 0.85, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } });
       map.addLayer({ id: 'nfpd-custom-labels', type: 'symbol', source: CL_LBL_SRC,
         layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-offset': [0, 0], 'text-allow-overlap': false, 'text-padding': 3 },
         paint: { 'text-color': '#FFFFFF', 'text-halo-color': '#0A1420', 'text-halo-width': 1.6 } });
+      clRaiseMeasureLayers();
     }
   }
   function clMetricLabel(f) {
@@ -7570,7 +7606,7 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
     if (!clMeasureCanSave()) return;
     var kind = measureMode === 'area' ? 'shape' : 'line';
     var ls = clNormLineStyle(measureLineStyle);
-    var col = clLineStyleDefaultColor(ls) || clDefaultColor(kind);
+    var col = clMeasureDrawColor();
     clOpenEditor({ mode: 'save', kind: kind, coords: measurePts.map(function (p) { return [p[0], p[1]]; }), title: '', notes: '', color: col, lineStyle: ls, layerId: clGetActiveLayerId() });
   }
   function clHitFeature(point) {
@@ -7722,11 +7758,13 @@ window.NFPD_ROAD_GRAPH={"v":1,"classes":["main","paved","fourByFour","trail"],"s
       '<div class="mc-seg" role="radiogroup" aria-label="Line or Area"><button type="button" role="radio" data-measure-mode="line" aria-checked="true" class="sel">Line</button><button type="button" role="radio" data-measure-mode="area" aria-checked="false">Area</button></div>' +
       '<div class="mc-row3">' +
         '<button type="button" class="bar-chip mc-layer-chip" id="mc-layer-chip" aria-label="Active layer">' + CL_STACKED_LAYERS_SVG + '<span class="bar-chip-txt" id="mc-layer-name"></span><span class="bar-chip-caret">&#9662;</span></button>' +
+        '<button type="button" class="mc-color-btn" id="mc-color-btn" aria-label="Drawing color" title="Drawing color"><span class="mc-color-dot" id="mc-color-dot"></span></button>' +
         '<button type="button" class="bar-chip mc-style-chip" id="mc-style-chip" aria-label="Line style"><span id="mc-style-prev"></span><span class="bar-chip-txt" id="mc-style-name">Solid</span><span class="bar-chip-caret">&#9662;</span></button>' +
       '</div>';
     wrap.appendChild(card);
     document.getElementById('mc-layer-chip').addEventListener('click', function () { clOpenLayerChipMenu(this); });
     document.getElementById('mc-style-chip').addEventListener('click', function () { clOpenStyleChipMenu(this); });
+    document.getElementById('mc-color-btn').addEventListener('click', function () { clOpenColorChipMenu(this); });
     var pc = document.createElement('div');
     pc.id = 'pin-card'; pc.className = 'tool-card pin-card'; pc.hidden = true;
     pc.setAttribute('role', 'dialog'); pc.setAttribute('aria-label', 'Field Pin');
